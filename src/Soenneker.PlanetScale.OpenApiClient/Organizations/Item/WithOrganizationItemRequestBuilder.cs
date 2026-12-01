@@ -14,6 +14,7 @@ using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Invitations;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Invoices;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Members;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OauthApplications;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Regions;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ServiceTokens;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso;
@@ -80,6 +81,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OauthApplications.OauthApplicationsRequestBuilder OauthApplications
         {
             get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OauthApplications.OauthApplicationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The postgresVersions property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder PostgresVersions
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The regions property</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Regions.RegionsRequestBuilder Regions

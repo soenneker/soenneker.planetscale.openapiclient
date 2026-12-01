@@ -29,7 +29,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>List of IPv4 CIDR ranges (e.g., [&apos;192.168.1.0/24&apos;, &apos;192.168.1.1/32&apos;]). Only provided fields will be updated.</summary>
+        /// <summary>List of IPv4 CIDR ranges (e.g., [&apos;192.168.1.0/24&apos;, &apos;192.168.1.1/32&apos;]). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Cidrs { get => _explicitNullValueCidrs; set { _explicitNullValueCidrs = value; AdditionalData?.Remove("cidrs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cidrs"); else _explicitNullProperties?.Remove("cidrs"); } }

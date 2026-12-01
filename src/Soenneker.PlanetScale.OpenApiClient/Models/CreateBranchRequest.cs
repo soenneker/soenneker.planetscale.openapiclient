@@ -27,6 +27,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("create_database_if_missing") is { } nullNodeCreateDatabaseIfMissing && nullNodeCreateDatabaseIfMissing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreateDatabaseIfMissing = null;
             if (parseNode.GetChildNode("deletion_protected") is null) { _explicitNullValueDeletionProtected = default!; _explicitNullProperties?.Remove("deletion_protected"); }
             else if (parseNode.GetChildNode("deletion_protected") is { } nullNodeDeletionProtected && nullNodeDeletionProtected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletionProtected = null;
+            if (parseNode.GetChildNode("encryption_key_id") is null) { _explicitNullValueEncryptionKeyId = default!; _explicitNullProperties?.Remove("encryption_key_id"); }
+            else if (parseNode.GetChildNode("encryption_key_id") is { } nullNodeEncryptionKeyId && nullNodeEncryptionKeyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptionKeyId = null;
             if (parseNode.GetChildNode("keyspace_cluster_sizes") is null) { _explicitNullValueKeyspaceClusterSizes = default!; _explicitNullProperties?.Remove("keyspace_cluster_sizes"); }
             else if (parseNode.GetChildNode("keyspace_cluster_sizes") is { } nullNodeKeyspaceClusterSizes && nullNodeKeyspaceClusterSizes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyspaceClusterSizes = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
@@ -89,6 +91,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether deletion protection is enabled for the branch</summary>
         public bool? DeletionProtected { get => _explicitNullValueDeletionProtected; set { _explicitNullValueDeletionProtected = value; AdditionalData?.Remove("deletion_protected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletion_protected"); else _explicitNullProperties?.Remove("deletion_protected"); } }
         private bool? _explicitNullValueDeletionProtected = default!;
+        /// <summary>Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when create_database_if_missing creates the database; for an existing database, it must match the database&apos;s key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }
+        private string? _explicitNullValueEncryptionKeyId = default!;
+#nullable restore
+#else
+        public string EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }
+        private string _explicitNullValueEncryptionKeyId = default!;
+#endif
         /// <summary>For MySQL backup restores, per-keyspace cluster sizes. Each entry is { &quot;keyspace_name&quot;: &quot;main&quot;, &quot;cluster_size&quot;: &quot;PS_40&quot; }. When provided, each restored keyspace must have a size here or via cluster_size.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -201,13 +213,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "backup_id", n => { BackupId = n.GetStringValue(); } },
                 { "cluster_size", n => { ClusterSize = n.GetStringValue(); } },
                 { "configuration_profile_sizes", n => { ConfigurationProfileSizes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "create_database_if_missing", n => { CreateDatabaseIfMissing = n.GetBoolValue(); } },
                 { "deletion_protected", n => { DeletionProtected = n.GetBoolValue(); } },
+                { "encryption_key_id", n => { EncryptionKeyId = n.GetStringValue(); } },
                 { "keyspace_cluster_sizes", n => { KeyspaceClusterSizes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBranchRequestKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
                 { "major_version", n => { MajorVersion = n.GetStringValue(); } },
@@ -233,6 +246,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("configuration_profile_sizes", ConfigurationProfileSizes);
             writer.WriteBoolValue("create_database_if_missing", CreateDatabaseIfMissing);
             writer.WriteBoolValue("deletion_protected", DeletionProtected);
+            writer.WriteStringValue("encryption_key_id", EncryptionKeyId);
             writer.WriteCollectionOfPrimitiveValues<string>("keyspace_cluster_sizes", KeyspaceClusterSizes);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBranchRequestKind>("kind", Kind);
             writer.WriteStringValue("major_version", MajorVersion);

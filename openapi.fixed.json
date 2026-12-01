@@ -21957,6 +21957,117 @@
         }
       }
     },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/postgres-versions": {
+      "get": {
+        "tags": [
+          "BranchPostgresVersions"
+        ],
+        "summary": "List available Postgres versions for a branch",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060, \u0060delete_branch\u0060, \u0060create_branch\u0060, \u0060connect_production_branch\u0060, \u0060connect_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_branches\u0060 |\n| Database | \u0060read_branches\u0060 |\n| Branch | \u0060read_branch\u0060 |",
+        "operationId": "ListBranchPostgresVersions",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the available Postgres versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListBranchPostgresVersions200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/organizations/{organization}/databases/{database}/branches/{branch}/promote": {
       "post": {
         "tags": [
@@ -36373,6 +36484,108 @@
         }
       }
     },
+    "/organizations/{organization}/postgres-versions": {
+      "get": {
+        "tags": [
+          "OrganizationPostgresVersions"
+        ],
+        "summary": "List available Postgres versions for an organization",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_organization\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_organization\u0060 |",
+        "operationId": "ListOrganizationPostgresVersions",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "engine",
+            "in": "query",
+            "description": "The database engine to list Postgres versions for.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/NekiEngine"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the available Postgres versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOrganizationPostgresVersions200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/organizations/{organization}/regions": {
       "get": {
         "tags": [
@@ -39188,7 +39401,7 @@
           "PostgresVersions"
         ],
         "summary": "List available Postgres versions",
-        "description": "List the published Postgres versions available to the requested engine.\n",
+        "description": "Redirect to the available Postgres versions for the default organization.\n",
         "operationId": "ListPostgresVersions",
         "parameters": [
           {
@@ -39213,7 +39426,7 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "Default organization not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -39262,12 +39475,12 @@
               }
             }
           },
-          "200": {
-            "description": "Returns the available Postgres versions",
+          "302": {
+            "description": "Redirects to the default organization\u0027s Postgres versions",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListPostgresVersions200ResponseSchema"
+                  "description": "Fallback media schema"
                 }
               }
             }
@@ -40430,6 +40643,12 @@
             "type": "string",
             "description": "The name of the parent branch from which the branch was created",
             "nullable": true
+          },
+          "encryption_key_id": {
+            "type": "string",
+            "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database\u0027s backups and EBS volumes (on Metal, backups only)",
+            "nullable": true,
+            "x-experimental": true
           },
           "vtgate_options": {
             "$ref": "#/components/schemas/DatabaseBranchVtgateOptionsProperty"
@@ -41978,7 +42197,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of CIDR ranges"
+            "description": "List of IPv4 CIDR ranges (maximum 1500 entries)"
           },
           "description": {
             "type": "string",
@@ -42220,6 +42439,12 @@
           },
           "kind": {
             "$ref": "#/components/schemas/DatabaseKind"
+          },
+          "encryption_key_id": {
+            "type": "string",
+            "description": "Beta: the ARN of the multi-region KMS key that encrypts the database\u0027s backups and EBS volumes (on Metal, backups only)",
+            "nullable": true,
+            "x-experimental": true
           }
         }
       },
@@ -43708,6 +43933,43 @@
           "updated_at": {
             "type": "string",
             "description": "When the configuration profile was last updated"
+          }
+        }
+      },
+      "NekiPostgresVersion": {
+        "required": [
+          "id",
+          "major_version",
+          "minor_version",
+          "version",
+          "default",
+          "preview"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the version"
+          },
+          "major_version": {
+            "type": "string",
+            "description": "The PostgreSQL major version"
+          },
+          "minor_version": {
+            "type": "string",
+            "description": "The PostgreSQL minor version"
+          },
+          "version": {
+            "type": "string",
+            "description": "The full PostgreSQL version"
+          },
+          "default": {
+            "type": "boolean",
+            "description": "Whether this is the default minor version for its PostgreSQL major version"
+          },
+          "preview": {
+            "type": "boolean",
+            "description": "Whether this version is newer than the default PostgreSQL version"
           }
         }
       },
@@ -45373,43 +45635,6 @@
           },
           "actor": {
             "$ref": "#/components/schemas/PostgresSwitchoverActor"
-          }
-        }
-      },
-      "NekiPostgresVersion": {
-        "required": [
-          "id",
-          "major_version",
-          "minor_version",
-          "version",
-          "default",
-          "preview"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the version"
-          },
-          "major_version": {
-            "type": "string",
-            "description": "The PostgreSQL major version"
-          },
-          "minor_version": {
-            "type": "string",
-            "description": "The PostgreSQL minor version"
-          },
-          "version": {
-            "type": "string",
-            "description": "The full PostgreSQL version"
-          },
-          "default": {
-            "type": "boolean",
-            "description": "Whether this is the default minor version for its PostgreSQL major version"
-          },
-          "preview": {
-            "type": "boolean",
-            "description": "Whether this version is newer than the stable Neki update channel\u0027s default PostgreSQL version"
           }
         }
       },
@@ -49414,6 +49639,12 @@
             "description": "The name of the parent branch from which the branch was created",
             "nullable": true
           },
+          "encryption_key_id": {
+            "type": "string",
+            "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database\u0027s backups and EBS volumes (on Metal, backups only)",
+            "nullable": true,
+            "x-experimental": true
+          },
           "vtgate_options": {
             "$ref": "#/components/schemas/PaginatedDatabaseBranchDataItemVtgateOptionsProperty"
           }
@@ -49488,7 +49719,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -49538,6 +49770,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/DatabaseBranchRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -50898,7 +51138,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -50948,6 +51189,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/DatabaseBranchPasswordRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -51025,7 +51274,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -51075,6 +51325,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/DatabaseBranchPasswordWithSecretRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -51148,7 +51406,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of CIDR ranges"
+            "description": "List of IPv4 CIDR ranges (maximum 1500 entries)"
           },
           "description": {
             "type": "string",
@@ -51207,7 +51465,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -51257,6 +51516,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/DatabaseRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -51484,6 +51751,12 @@
           },
           "kind": {
             "$ref": "#/components/schemas/PaginatedDatabaseDataItemKind"
+          },
+          "encryption_key_id": {
+            "type": "string",
+            "description": "Beta: the ARN of the multi-region KMS key that encrypts the database\u0027s backups and EBS volumes (on Metal, backups only)",
+            "nullable": true,
+            "x-experimental": true
           }
         }
       },
@@ -51499,7 +51772,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -51549,6 +51823,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PaginatedPlanetscaleRegionDataItemTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -55610,7 +55892,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -55660,6 +55943,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PostgresReadOnlyReplicaRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -58630,7 +58921,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -58680,6 +58972,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PaginatedDatabaseBranchDataItemRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -59005,7 +59305,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -59055,6 +59356,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PaginatedDatabaseBranchPasswordDataItemRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -59200,7 +59509,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -59250,6 +59560,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PaginatedDatabaseDataItemRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -59317,7 +59635,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -59367,6 +59686,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PaginatedDatabaseBranchReadOnlyRegionDataItemRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -62405,7 +62732,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -62455,6 +62783,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -63750,7 +64086,8 @@
           "current_default",
           "mysql_supported",
           "postgresql_supported",
-          "neki_supported"
+          "neki_supported",
+          "tenancy"
         ],
         "type": "object",
         "properties": {
@@ -63800,6 +64137,14 @@
           "neki_supported": {
             "type": "boolean",
             "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/PaginatedOrganizationTeamMembershipDataItemPasswordsItemRegionTenancy"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Whether new databases can be created in the region",
+            "nullable": true
           },
           "availability_zones": {
             "type": "array",
@@ -64241,6 +64586,11 @@
           },
           "storage": {
             "$ref": "#/components/schemas/CreateDatabaseRequestStorage"
+          },
+          "encryption_key_id": {
+            "type": "string",
+            "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. It encrypts backups and EBS volumes (on Metal, backups only) and can\u0027t be changed after creation.",
+            "x-experimental": true
           }
         }
       },
@@ -64452,6 +64802,11 @@
           },
           "kind": {
             "$ref": "#/components/schemas/CreateBranchRequestKind"
+          },
+          "encryption_key_id": {
+            "type": "string",
+            "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when create_database_if_missing creates the database; for an existing database, it must match the database\u0027s key.",
+            "x-experimental": true
           }
         }
       },
@@ -65592,7 +65947,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of IPv4 CIDR ranges (e.g., [\u0027192.168.1.0/24\u0027, \u0027192.168.1.1/32\u0027]). Must contain at least one valid IPv4 address or range."
+            "description": "List of IPv4 CIDR ranges (e.g., [\u0027192.168.1.0/24\u0027, \u0027192.168.1.1/32\u0027]). Must contain between 1 and 1500 valid IPv4 addresses or ranges."
           },
           "description": {
             "type": "string",
@@ -65616,7 +65971,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of IPv4 CIDR ranges (e.g., [\u0027192.168.1.0/24\u0027, \u0027192.168.1.1/32\u0027]). Only provided fields will be updated."
+            "description": "List of IPv4 CIDR ranges (e.g., [\u0027192.168.1.0/24\u0027, \u0027192.168.1.1/32\u0027]). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated."
           },
           "description": {
             "type": "string",
@@ -65930,6 +66285,9 @@
         }
       },
       "CreateServiceTokenRequest": {
+        "required": [
+          "ttl"
+        ],
         "type": "object",
         "properties": {
           "name": {
@@ -65938,7 +66296,7 @@
           },
           "ttl": {
             "type": "integer",
-            "description": "Time to live (in seconds) for the service token. The token will be invalid when TTL has passed"
+            "description": "Time to live (in seconds) for the service token. The token will expire when the TTL has passed."
           },
           "cidrs": {
             "type": "array",
@@ -65958,8 +66316,7 @@
           },
           "ttl": {
             "type": "integer",
-            "description": "Seconds from now until the service token expires. Omit to leave the expiration unchanged. Null clears the expiration. Must be greater than 0 and at most one year.",
-            "nullable": true
+            "description": "Seconds from now until the service token expires. Omit to leave the expiration unchanged. Must be greater than 0."
           },
           "cidrs": {
             "type": "array",
@@ -65971,6 +66328,9 @@
         }
       },
       "DuplicateServiceTokenRequest": {
+        "required": [
+          "ttl"
+        ],
         "type": "object",
         "properties": {
           "name": {
@@ -65979,7 +66339,7 @@
           },
           "ttl": {
             "type": "integer",
-            "description": "Time to live (in seconds) for the new service token. The token will be invalid when TTL has passed"
+            "description": "Time to live (in seconds) for the service token. The token will expire when the TTL has passed."
           }
         }
       },
@@ -66138,6 +66498,12 @@
           "$ref": "#/components/schemas/PostgresParameter"
         }
       },
+      "ListBranchPostgresVersions200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/NekiPostgresVersion"
+        }
+      },
       "ListRouterSizeSkus200ResponseSchema": {
         "type": "array",
         "items": {
@@ -66156,16 +66522,16 @@
           "$ref": "#/components/schemas/NekiParameter"
         }
       },
+      "ListOrganizationPostgresVersions200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/NekiPostgresVersion"
+        }
+      },
       "ListOrganizationSsoDomains200ResponseSchema": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/OrganizationDomain"
-        }
-      },
-      "ListPostgresVersions200ResponseSchema": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/NekiPostgresVersion"
         }
       },
       "PostgresClusterResizeRequestParametersProperty": {
@@ -69766,6 +70132,33 @@
           ]
         }
       },
+      "DatabaseBranchRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "DatabaseBranchRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
       "PaginatedSchemaLintErrorDataItemSubjectType": {
         "enum": [
           "table_error",
@@ -70241,6 +70634,87 @@
           ]
         }
       },
+      "DatabaseBranchPasswordRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "DatabaseBranchPasswordRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
+      "DatabaseBranchPasswordWithSecretRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "DatabaseBranchPasswordWithSecretRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
+      "DatabaseRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "DatabaseRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
       "PaginatedDatabaseDataItemState": {
         "enum": [
           "pending",
@@ -70311,6 +70785,33 @@
             {
               "value": "neki",
               "name": "Neki"
+            }
+          ]
+        }
+      },
+      "PaginatedPlanetscaleRegionDataItemTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PaginatedPlanetscaleRegionDataItemTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
             }
           ]
         }
@@ -72137,6 +72638,33 @@
           ]
         }
       },
+      "PostgresReadOnlyReplicaRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PostgresReadOnlyReplicaRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
       "PostgresReadOnlyReplicaParametersItemNamespace": {
         "enum": [
           "patroni",
@@ -73229,6 +73757,33 @@
           ]
         }
       },
+      "PaginatedDatabaseBranchDataItemRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PaginatedDatabaseBranchDataItemRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
       "PaginatedDatabaseBranchKeyspaceDataItemStorageDiskScalingStrategy": {
         "enum": [
           "grow",
@@ -73280,6 +73835,87 @@
             {
               "value": "always",
               "name": "Always"
+            }
+          ]
+        }
+      },
+      "PaginatedDatabaseBranchPasswordDataItemRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PaginatedDatabaseBranchPasswordDataItemRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
+      "PaginatedDatabaseDataItemRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PaginatedDatabaseDataItemRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
+      "PaginatedDatabaseBranchReadOnlyRegionDataItemRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PaginatedDatabaseBranchReadOnlyRegionDataItemRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
             }
           ]
         }
@@ -74867,6 +75503,33 @@
           ]
         }
       },
+      "OrganizationTeamMembershipPasswordsItemRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "OrganizationTeamMembershipPasswordsItemRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
+            }
+          ]
+        }
+      },
       "PaginatedTrafficBudgetDataItemRulesItemTagsItemSource": {
         "enum": [
           "sql",
@@ -75048,6 +75711,33 @@
             {
               "value": "error",
               "name": "Error"
+            }
+          ]
+        }
+      },
+      "PaginatedOrganizationTeamMembershipDataItemPasswordsItemRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "PaginatedOrganizationTeamMembershipDataItemPasswordsItemRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
             }
           ]
         }
@@ -81295,6 +81985,10 @@
       "description": "            Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.\n"
     },
     {
+      "name": "Organization region settings",
+      "description": "            Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.\n"
+    },
+    {
       "name": "Organization SSO domains",
       "description": "            Resources for listing and verifying organization email domains used for SSO.\n"
     },
@@ -81738,6 +82432,12 @@
         "$ref": "#/components/schemas/PostgresParameter"
       }
     },
+    "ListBranchPostgresVersions200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/NekiPostgresVersion"
+      }
+    },
     "ListRouterSizeSkus200Response": {
       "type": "array",
       "items": {
@@ -81756,16 +82456,16 @@
         "$ref": "#/components/schemas/NekiParameter"
       }
     },
+    "ListOrganizationPostgresVersions200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/NekiPostgresVersion"
+      }
+    },
     "ListOrganizationSsoDomains200Response": {
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/OrganizationDomain"
-      }
-    },
-    "ListPostgresVersions200Response": {
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/NekiPostgresVersion"
       }
     },
     "ExamplePayload": {

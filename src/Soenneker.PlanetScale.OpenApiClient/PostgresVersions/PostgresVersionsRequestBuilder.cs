@@ -34,9 +34,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.PostgresVersions
         {
         }
         /// <summary>
-        /// List the published Postgres versions available to the requested engine.
+        /// Redirect to the available Postgres versions for the default organization.
         /// </summary>
-        /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ResponseError">When receiving a 401 status code</exception>
@@ -47,11 +46,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.PostgresVersions
         /// <exception cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ResponseError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion>?> GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion>> GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -66,11 +65,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.PostgresVersions
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
-            return collectionResult?.AsList();
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the published Postgres versions available to the requested engine.
+        /// Redirect to the available Postgres versions for the default organization.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +96,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.PostgresVersions
             return new global::Soenneker.PlanetScale.OpenApiClient.PostgresVersions.PostgresVersionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List the published Postgres versions available to the requested engine.
+        /// Redirect to the available Postgres versions for the default organization.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PostgresVersionsRequestBuilderGetQueryParameters 

@@ -49,6 +49,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("development_branches_count") is { } nullNodeDevelopmentBranchesCount && nullNodeDevelopmentBranchesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DevelopmentBranchesCount = null;
             if (parseNode.GetChildNode("development_branches_limit") is null) { _explicitNullValueDevelopmentBranchesLimit = default!; _explicitNullProperties?.Remove("development_branches_limit"); }
             else if (parseNode.GetChildNode("development_branches_limit") is { } nullNodeDevelopmentBranchesLimit && nullNodeDevelopmentBranchesLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DevelopmentBranchesLimit = null;
+            if (parseNode.GetChildNode("encryption_key_id") is null) { _explicitNullValueEncryptionKeyId = default!; _explicitNullProperties?.Remove("encryption_key_id"); }
+            else if (parseNode.GetChildNode("encryption_key_id") is { } nullNodeEncryptionKeyId && nullNodeEncryptionKeyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptionKeyId = null;
             if (parseNode.GetChildNode("foreign_keys_enabled") is null) { _explicitNullValueForeignKeysEnabled = default!; _explicitNullProperties?.Remove("foreign_keys_enabled"); }
             else if (parseNode.GetChildNode("foreign_keys_enabled") is { } nullNodeForeignKeysEnabled && nullNodeForeignKeysEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForeignKeysEnabled = null;
             if (parseNode.GetChildNode("html_url") is null) { _explicitNullValueHtmlUrl = default!; _explicitNullProperties?.Remove("html_url"); }
@@ -176,6 +178,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The current maximum number of development branches. Change it with development_branches_limit on the database PATCH endpoint, up to 5000.</summary>
         public int? DevelopmentBranchesLimit { get => _explicitNullValueDevelopmentBranchesLimit; set { _explicitNullValueDevelopmentBranchesLimit = value; AdditionalData?.Remove("development_branches_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("development_branches_limit"); else _explicitNullProperties?.Remove("development_branches_limit"); } }
         private int? _explicitNullValueDevelopmentBranchesLimit = default!;
+        /// <summary>Beta: the ARN of the multi-region KMS key that encrypts the database&apos;s backups and EBS volumes (on Metal, backups only)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }
+        private string? _explicitNullValueEncryptionKeyId = default!;
+#nullable restore
+#else
+        public string EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }
+        private string _explicitNullValueEncryptionKeyId = default!;
+#endif
         /// <summary>Whether foreign key constraints are enabled</summary>
         public bool? ForeignKeysEnabled { get => _explicitNullValueForeignKeysEnabled; set { _explicitNullValueForeignKeysEnabled = value; AdditionalData?.Remove("foreign_keys_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("foreign_keys_enabled"); else _explicitNullProperties?.Remove("foreign_keys_enabled"); } }
         private bool? _explicitNullValueForeignKeysEnabled = default!;
@@ -350,7 +362,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(43)
+            return new Dictionary<string, Action<IParseNode>>(44)
             {
                 { "allow_data_branching", n => { AllowDataBranching = n.GetBoolValue(); } },
                 { "at_backup_restore_branches_limit", n => { AtBackupRestoreBranchesLimit = n.GetBoolValue(); } },
@@ -368,6 +380,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "deletion_protected", n => { DeletionProtected = n.GetBoolValue(); } },
                 { "development_branches_count", n => { DevelopmentBranchesCount = n.GetIntValue(); } },
                 { "development_branches_limit", n => { DevelopmentBranchesLimit = n.GetIntValue(); } },
+                { "encryption_key_id", n => { EncryptionKeyId = n.GetStringValue(); } },
                 { "foreign_keys_enabled", n => { ForeignKeysEnabled = n.GetBoolValue(); } },
                 { "html_url", n => { HtmlUrl = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -420,6 +433,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("deletion_protected", DeletionProtected);
             writer.WriteIntValue("development_branches_count", DevelopmentBranchesCount);
             writer.WriteIntValue("development_branches_limit", DevelopmentBranchesLimit);
+            writer.WriteStringValue("encryption_key_id", EncryptionKeyId);
             writer.WriteBoolValue("foreign_keys_enabled", ForeignKeysEnabled);
             writer.WriteStringValue("html_url", HtmlUrl);
             writer.WriteStringValue("id", Id);

@@ -66,7 +66,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string MinorVersion { get => _explicitNullValueMinorVersion; set { _explicitNullValueMinorVersion = value; AdditionalData?.Remove("minor_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minor_version"); else _explicitNullProperties?.Remove("minor_version"); } }
         private string _explicitNullValueMinorVersion = default!;
 #endif
-        /// <summary>Whether this version is newer than the stable Neki update channel&apos;s default PostgreSQL version</summary>
+        /// <summary>Whether this version is newer than the default PostgreSQL version</summary>
         public bool? Preview { get => _explicitNullValuePreview; set { _explicitNullValuePreview = value; AdditionalData?.Remove("preview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preview"); else _explicitNullProperties?.Remove("preview"); } }
         private bool? _explicitNullValuePreview = default!;
         /// <summary>The full PostgreSQL version</summary>

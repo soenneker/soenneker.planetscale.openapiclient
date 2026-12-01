@@ -31,6 +31,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("deletion_protected") is { } nullNodeDeletionProtected && nullNodeDeletionProtected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletionProtected = null;
             if (parseNode.GetChildNode("direct_vtgate") is null) { _explicitNullValueDirectVtgate = default!; _explicitNullProperties?.Remove("direct_vtgate"); }
             else if (parseNode.GetChildNode("direct_vtgate") is { } nullNodeDirectVtgate && nullNodeDirectVtgate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DirectVtgate = null;
+            if (parseNode.GetChildNode("encryption_key_id") is null) { _explicitNullValueEncryptionKeyId = default!; _explicitNullProperties?.Remove("encryption_key_id"); }
+            else if (parseNode.GetChildNode("encryption_key_id") is { } nullNodeEncryptionKeyId && nullNodeEncryptionKeyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptionKeyId = null;
             if (parseNode.GetChildNode("has_read_only_replicas") is null) { _explicitNullValueHasReadOnlyReplicas = default!; _explicitNullProperties?.Remove("has_read_only_replicas"); }
             else if (parseNode.GetChildNode("has_read_only_replicas") is { } nullNodeHasReadOnlyReplicas && nullNodeHasReadOnlyReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasReadOnlyReplicas = null;
             if (parseNode.GetChildNode("has_replicas") is null) { _explicitNullValueHasReplicas = default!; _explicitNullProperties?.Remove("has_replicas"); }
@@ -150,6 +152,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>True if the branch allows passwords to connect directly to a vtgate, bypassing load balancers</summary>
         public bool? DirectVtgate { get => _explicitNullValueDirectVtgate; set { _explicitNullValueDirectVtgate = value; AdditionalData?.Remove("direct_vtgate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("direct_vtgate"); else _explicitNullProperties?.Remove("direct_vtgate"); } }
         private bool? _explicitNullValueDirectVtgate = default!;
+        /// <summary>Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database&apos;s backups and EBS volumes (on Metal, backups only)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }
+        private string? _explicitNullValueEncryptionKeyId = default!;
+#nullable restore
+#else
+        public string EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }
+        private string _explicitNullValueEncryptionKeyId = default!;
+#endif
         /// <summary>True if the branch has servers dedicated to read traffic</summary>
         public bool? HasReadOnlyReplicas { get => _explicitNullValueHasReadOnlyReplicas; set { _explicitNullValueHasReadOnlyReplicas = value; AdditionalData?.Remove("has_read_only_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_read_only_replicas"); else _explicitNullProperties?.Remove("has_read_only_replicas"); } }
         private bool? _explicitNullValueHasReadOnlyReplicas = default!;
@@ -377,7 +389,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(40)
+            return new Dictionary<string, Action<IParseNode>>(41)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchActor.CreateFromDiscriminatorValue); } },
                 { "cluster_iops", n => { ClusterIops = n.GetIntValue(); } },
@@ -386,6 +398,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "deleted_at", n => { DeletedAt = n.GetStringValue(); } },
                 { "deletion_protected", n => { DeletionProtected = n.GetBoolValue(); } },
                 { "direct_vtgate", n => { DirectVtgate = n.GetBoolValue(); } },
+                { "encryption_key_id", n => { EncryptionKeyId = n.GetStringValue(); } },
                 { "has_read_only_replicas", n => { HasReadOnlyReplicas = n.GetBoolValue(); } },
                 { "has_replicas", n => { HasReplicas = n.GetBoolValue(); } },
                 { "html_url", n => { HtmlUrl = n.GetStringValue(); } },
@@ -435,6 +448,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("deleted_at", DeletedAt);
             writer.WriteBoolValue("deletion_protected", DeletionProtected);
             writer.WriteBoolValue("direct_vtgate", DirectVtgate);
+            writer.WriteStringValue("encryption_key_id", EncryptionKeyId);
             writer.WriteBoolValue("has_read_only_replicas", HasReadOnlyReplicas);
             writer.WriteBoolValue("has_replicas", HasReplicas);
             writer.WriteStringValue("html_url", HtmlUrl);

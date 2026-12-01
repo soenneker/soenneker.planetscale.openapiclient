@@ -19,6 +19,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("availability_zones") is null) { _explicitNullValueAvailabilityZones = default!; _explicitNullProperties?.Remove("availability_zones"); }
             else if (parseNode.GetChildNode("availability_zones") is { } nullNodeAvailabilityZones && nullNodeAvailabilityZones.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailabilityZones = null;
+            if (parseNode.GetChildNode("available") is null) { _explicitNullValueAvailable = default!; _explicitNullProperties?.Remove("available"); }
+            else if (parseNode.GetChildNode("available") is { } nullNodeAvailable && nullNodeAvailable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Available = null;
             if (parseNode.GetChildNode("current_default") is null) { _explicitNullValueCurrentDefault = default!; _explicitNullProperties?.Remove("current_default"); }
             else if (parseNode.GetChildNode("current_default") is { } nullNodeCurrentDefault && nullNodeCurrentDefault.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentDefault = null;
             if (parseNode.GetChildNode("display_name") is null) { _explicitNullValueDisplayName = default!; _explicitNullProperties?.Remove("display_name"); }
@@ -41,6 +43,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("public_ip_addresses") is { } nullNodePublicIpAddresses && nullNodePublicIpAddresses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublicIpAddresses = null;
             if (parseNode.GetChildNode("slug") is null) { _explicitNullValueSlug = default!; _explicitNullProperties?.Remove("slug"); }
             else if (parseNode.GetChildNode("slug") is { } nullNodeSlug && nullNodeSlug.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Slug = null;
+            if (parseNode.GetChildNode("tenancy") is null) { _explicitNullValueTenancy = default!; _explicitNullProperties?.Remove("tenancy"); }
+            else if (parseNode.GetChildNode("tenancy") is { } nullNodeTenancy && nullNodeTenancy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tenancy = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -55,6 +59,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionAvailabilityZonesItem> AvailabilityZones { get => _explicitNullValueAvailabilityZones; set { _explicitNullValueAvailabilityZones = value; AdditionalData?.Remove("availability_zones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("availability_zones"); else _explicitNullProperties?.Remove("availability_zones"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionAvailabilityZonesItem> _explicitNullValueAvailabilityZones = default!;
 #endif
+        /// <summary>Whether new databases can be created in the region</summary>
+        public bool? Available { get => _explicitNullValueAvailable; set { _explicitNullValueAvailable = value; AdditionalData?.Remove("available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("available"); else _explicitNullProperties?.Remove("available"); } }
+        private bool? _explicitNullValueAvailable = default!;
         /// <summary>True if the region is the default for new branch creation</summary>
         public bool? CurrentDefault { get => _explicitNullValueCurrentDefault; set { _explicitNullValueCurrentDefault = value; AdditionalData?.Remove("current_default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_default"); else _explicitNullProperties?.Remove("current_default"); } }
         private bool? _explicitNullValueCurrentDefault = default!;
@@ -130,6 +137,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Slug { get => _explicitNullValueSlug; set { _explicitNullValueSlug = value; AdditionalData?.Remove("slug"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slug"); else _explicitNullProperties?.Remove("slug"); } }
         private string _explicitNullValueSlug = default!;
 #endif
+        /// <summary>Whether the region is shared, or private to the organization (single or managed)</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionTenancy? Tenancy { get => _explicitNullValueTenancy; set { _explicitNullValueTenancy = value; AdditionalData?.Remove("tenancy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tenancy"); else _explicitNullProperties?.Remove("tenancy"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionTenancy? _explicitNullValueTenancy = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegion"/> and sets the default values.
         /// </summary>
@@ -153,9 +163,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "availability_zones", n => { AvailabilityZones = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionAvailabilityZonesItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionAvailabilityZonesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "available", n => { Available = n.GetBoolValue(); } },
                 { "current_default", n => { CurrentDefault = n.GetBoolValue(); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
@@ -167,6 +178,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "public_ip_addresses", n => { PublicIpAddresses = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
+                { "tenancy", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionTenancy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTenancy = default; _explicitNullProperties?.Remove("tenancy"); AdditionalData["tenancy"] = unknown; } else { Tenancy = parsed; AdditionalData.Remove("tenancy"); } } },
             };
         }
         /// <summary>
@@ -177,6 +189,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionAvailabilityZonesItem>("availability_zones", AvailabilityZones);
+            writer.WriteBoolValue("available", Available);
             writer.WriteBoolValue("current_default", CurrentDefault);
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteBoolValue("enabled", Enabled);
@@ -188,6 +201,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("provider", Provider);
             writer.WriteCollectionOfPrimitiveValues<string>("public_ip_addresses", PublicIpAddresses);
             writer.WriteStringValue("slug", Slug);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegionTenancy>("tenancy", Tenancy);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
