@@ -103,7 +103,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.PostgresVersions
         {
             /// <summary>The database engine to list Postgres versions for.</summary>
             [QueryParameter("engine")]
-            public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiEngine? Engine { get; set; }
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListPostgresVersionsEngineParameter? Engine { get; set; }
         }
     }
 }

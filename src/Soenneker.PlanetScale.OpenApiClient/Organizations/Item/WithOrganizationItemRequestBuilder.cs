@@ -5,6 +5,8 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.PlanetScale.OpenApiClient.Models;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuditLog;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttemptExports;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttempts;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Billing;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ClusterSizeSkus;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.CustomRoles;
@@ -36,6 +38,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuditLog.AuditLogRequestBuilder AuditLog
         {
             get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuditLog.AuditLogRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The authAttemptExports property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttemptExports.AuthAttemptExportsRequestBuilder AuthAttemptExports
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttemptExports.AuthAttemptExportsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The authAttempts property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttempts.AuthAttemptsRequestBuilder AuthAttempts
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttempts.AuthAttemptsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The billing property</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Billing.BillingRequestBuilder Billing

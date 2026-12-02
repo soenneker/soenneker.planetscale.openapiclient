@@ -161,7 +161,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Rationale { get => _explicitNullValueRationale; set { _explicitNullValueRationale = value; AdditionalData?.Remove("rationale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rationale"); else _explicitNullProperties?.Remove("rationale"); } }
         private string _explicitNullValueRationale = default!;
 #endif
-        /// <summary>Whether applying the suggestion restarts or replaces database instances</summary>
+        /// <summary>Whether applying the suggestion restarts the database or fails it over, interrupting open connections</summary>
         public bool? RestartRequired { get => _explicitNullValueRestartRequired; set { _explicitNullValueRestartRequired = value; AdditionalData?.Remove("restart_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restart_required"); else _explicitNullProperties?.Remove("restart_required"); } }
         private bool? _explicitNullValueRestartRequired = default!;
         /// <summary>The agent&apos;s estimate of the change&apos;s risk</summary>
