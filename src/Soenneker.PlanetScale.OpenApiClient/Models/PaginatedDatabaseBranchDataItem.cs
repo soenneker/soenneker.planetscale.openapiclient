@@ -25,6 +25,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("cluster_name") is { } nullNodeClusterName && nullNodeClusterName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClusterName = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("default_configuration_profile") is null) { _explicitNullValueDefaultConfigurationProfile = default!; _explicitNullProperties?.Remove("default_configuration_profile"); }
+            else if (parseNode.GetChildNode("default_configuration_profile") is { } nullNodeDefaultConfigurationProfile && nullNodeDefaultConfigurationProfile.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultConfigurationProfile = null;
             if (parseNode.GetChildNode("deleted_at") is null) { _explicitNullValueDeletedAt = default!; _explicitNullProperties?.Remove("deleted_at"); }
             else if (parseNode.GetChildNode("deleted_at") is { } nullNodeDeletedAt && nullNodeDeletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletedAt = null;
             if (parseNode.GetChildNode("deletion_protected") is null) { _explicitNullValueDeletionProtected = default!; _explicitNullProperties?.Remove("deletion_protected"); }
@@ -135,6 +137,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
+#endif
+        /// <summary>The name of the default configuration profile for a Neki branch</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DefaultConfigurationProfile { get => _explicitNullValueDefaultConfigurationProfile; set { _explicitNullValueDefaultConfigurationProfile = value; AdditionalData?.Remove("default_configuration_profile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_configuration_profile"); else _explicitNullProperties?.Remove("default_configuration_profile"); } }
+        private string? _explicitNullValueDefaultConfigurationProfile = default!;
+#nullable restore
+#else
+        public string DefaultConfigurationProfile { get => _explicitNullValueDefaultConfigurationProfile; set { _explicitNullValueDefaultConfigurationProfile = value; AdditionalData?.Remove("default_configuration_profile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_configuration_profile"); else _explicitNullProperties?.Remove("default_configuration_profile"); } }
+        private string _explicitNullValueDefaultConfigurationProfile = default!;
 #endif
         /// <summary>When the branch was deleted</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -389,12 +401,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(41)
+            return new Dictionary<string, Action<IParseNode>>(42)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDatabaseBranchDataItemActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDatabaseBranchDataItemActor.CreateFromDiscriminatorValue); } },
                 { "cluster_iops", n => { ClusterIops = n.GetIntValue(); } },
                 { "cluster_name", n => { ClusterName = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
+                { "default_configuration_profile", n => { DefaultConfigurationProfile = n.GetStringValue(); } },
                 { "deleted_at", n => { DeletedAt = n.GetStringValue(); } },
                 { "deletion_protected", n => { DeletionProtected = n.GetBoolValue(); } },
                 { "direct_vtgate", n => { DirectVtgate = n.GetBoolValue(); } },
@@ -445,6 +458,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteIntValue("cluster_iops", ClusterIops);
             writer.WriteStringValue("cluster_name", ClusterName);
             writer.WriteStringValue("created_at", CreatedAt);
+            writer.WriteStringValue("default_configuration_profile", DefaultConfigurationProfile);
             writer.WriteStringValue("deleted_at", DeletedAt);
             writer.WriteBoolValue("deletion_protected", DeletionProtected);
             writer.WriteBoolValue("direct_vtgate", DirectVtgate);

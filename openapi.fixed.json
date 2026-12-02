@@ -426,6 +426,462 @@
         }
       }
     },
+    "/organizations/{organization}/auth-attempt-exports": {
+      "post": {
+        "tags": [
+          "AuthAttemptExports"
+        ],
+        "summary": "Create an auth attempt export",
+        "description": "Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "operationId": "CreateAuthAttemptExport",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAuthAttemptExportRequest"
+              }
+            }
+          },
+          "x-bodyName": "body"
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to export auth attempts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request shape or export window is invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Returns the pending auth attempt export and Retry-After: 5 seconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthAttemptExport"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the pending auth attempt export and Retry-After: 5 seconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthAttemptExport"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      }
+    },
+    "/organizations/{organization}/auth-attempt-exports/{id}": {
+      "get": {
+        "tags": [
+          "AuthAttemptExports"
+        ],
+        "summary": "Get an auth attempt export status",
+        "description": "Returns export status. Pending and running exports include Retry-After: 5 seconds.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "operationId": "GetAuthAttemptExportStatus",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the auth attempt export",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The auth attempt export was not found in the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to export auth attempts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the auth attempt export status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthAttemptExport"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The ready auth attempt export expired and must be re-created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/organizations/{organization}/auth-attempt-exports/{id}/download": {
+      "get": {
+        "tags": [
+          "AuthAttemptExports"
+        ],
+        "summary": "Download an auth attempt export",
+        "description": "Redirects to a service URL.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "operationId": "DownloadAuthAttemptExport",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the auth attempt export",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The auth attempt export is not ready or was not found in the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to export auth attempts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Redirects to the auth attempt export attachment URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Fallback media schema"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The ready auth attempt export expired and must be re-created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/organizations/{organization}/auth-attempts": {
+      "get": {
+        "tags": [
+          "AuthAttempts"
+        ],
+        "summary": "Stream auth attempts",
+        "description": "Streams auth attempts in the order they were recorded as newline-delimited JSON (application/x-ndjson). Each row includes a stable id for de-duplication. The final line is {\u0022next_cursor\u0022, \u0022has_more\u0022}; pass next_cursor as cursor to continue, and wait before polling again when has_more is false. A response that ends without that line was interrupted; discard it and retry with the same cursor. Rows become visible about a minute after they are recorded. Each caller can make 5 requests per minute per organization.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "operationId": "ListAuthAttempts",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Resume from the next_cursor of a previous response. Cannot be combined with start_at.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_at",
+            "in": "query",
+            "description": "Start with auth attempts recorded at or after this ISO 8601 timestamp when no cursor is given. Defaults to the start of the retention window.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of rows to return, from 1 to 50000. Defaults to 10000.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to read auth attempts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The cursor, start_at, or limit is invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Streams auth attempt rows followed by a pagination line",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Fallback media schema"
+                }
+              }
+            }
+          }
+        },
+        "x-experimental": true
+      }
+    },
     "/organizations/{organization}/billing/payment-method": {
       "get": {
         "tags": [
@@ -11672,6 +12128,137 @@
         }
       }
     },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicatedReadReplica}/detachment": {
+      "post": {
+        "tags": [
+          "Dedicated read replicas"
+        ],
+        "summary": "Detach a dedicated read replica",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060, \u0060write_database\u0060, \u0060restore_production_branch_backup\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_branches\u0060, \u0060write_databases\u0060, \u0060restore_production_branch_backups\u0060 |\n| Database | \u0060write_branches\u0060, \u0060write_database\u0060, \u0060restore_production_branch_backups\u0060 |",
+        "operationId": "DetachDedicatedReadReplica",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dedicatedReadReplica",
+            "in": "path",
+            "description": "The name of the dedicated read replica",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Returns the detached database branch",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatabaseBranch"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the detached database branch",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatabaseBranch"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      }
+    },
     "/organizations/{organization}/databases/{database}/branches/{branch}/default-configuration-profile": {
       "get": {
         "tags": [
@@ -12140,7 +12727,7 @@
           "api-query_insights"
         ],
         "summary": "List branch queries",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListBranchQueries",
         "parameters": [
           {
@@ -12352,7 +12939,7 @@
           "InsightsAgentRuns"
         ],
         "summary": "List Insights Agent runs",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListInsightsAgentRuns",
         "parameters": [
           {
@@ -12635,7 +13222,7 @@
           "InsightsAgentRuns"
         ],
         "summary": "Get an Insights Agent run",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetInsightsAgentRun",
         "parameters": [
           {
@@ -12875,7 +13462,7 @@
           "InsightsAgentRunFeedback"
         ],
         "summary": "Get your Insights Agent run feedback",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetInsightsAgentRunFeedback",
         "parameters": [
           {
@@ -13123,7 +13710,7 @@
           "Insights Agent schedules"
         ],
         "summary": "List Insights Agent schedules",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_insights_agent\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListInsightsAgentSchedules",
         "parameters": [
           {
@@ -13364,7 +13951,7 @@
           "api-anomalies"
         ],
         "summary": "List branch anomalies",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListBranchAnomalies",
         "parameters": [
           {
@@ -13517,7 +14104,7 @@
           "api-anomalies"
         ],
         "summary": "Retrieve a branch anomaly",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetBranchAnomaly",
         "parameters": [
           {
@@ -13637,7 +14224,7 @@
           "api-query_insights_errors"
         ],
         "summary": "List branch query errors",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListBranchQueryErrors",
         "parameters": [
           {
@@ -13820,7 +14407,7 @@
           "api-query_insights_errors"
         ],
         "summary": "List queries for an error fingerprint",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetBranchQueryError",
         "parameters": [
           {
@@ -13980,7 +14567,7 @@
           "api-query_insights"
         ],
         "summary": "Retrieve a branch query",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetBranchQuery",
         "parameters": [
           {
@@ -14100,7 +14687,7 @@
           "api-query_insights_tags"
         ],
         "summary": "List query tags",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListBranchQueryTags",
         "parameters": [
           {
@@ -14309,7 +14896,7 @@
           "api-query_insights_tags"
         ],
         "summary": "List query statistics grouped by tag",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListBranchQueryTagSummaries",
         "parameters": [
           {
@@ -14532,7 +15119,7 @@
           "api-query_insights_tags"
         ],
         "summary": "Retrieve a query tag",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetBranchQueryTag",
         "parameters": [
           {
@@ -14726,7 +15313,7 @@
           "api-query_insights"
         ],
         "summary": "Retrieve query statistics",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetQueryStatistics",
         "parameters": [
           {
@@ -14895,7 +15482,7 @@
           "api-query_insights"
         ],
         "summary": "Retrieve a summary of query statistics",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_databases\u0060, \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetQuerySummary",
         "parameters": [
           {
@@ -32946,7 +33533,7 @@
           "Schema recommendations"
         ],
         "summary": "List schema recommendations",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "ListSchemaRecommendations",
         "parameters": [
           {
@@ -33082,7 +33669,7 @@
           "Schema recommendations"
         ],
         "summary": "Get a schema recommendation",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060 |\n| Database | \u0060read_database\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_databases\u0060, \u0060read_insights\u0060 |\n| Database | \u0060read_database\u0060, \u0060read_insights\u0060 |",
         "operationId": "GetSchemaRecommendation",
         "parameters": [
           {
@@ -36508,7 +37095,7 @@
             "description": "The database engine to list Postgres versions for.",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/NekiEngine"
+              "$ref": "#/components/schemas/ListOrganizationPostgresVersionsEngineParameter"
             }
           }
         ],
@@ -39410,7 +39997,7 @@
             "description": "The database engine to list Postgres versions for.",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/NekiEngine"
+              "$ref": "#/components/schemas/ListPostgresVersionsEngineParameter"
             }
           }
         ],
@@ -40650,6 +41237,11 @@
             "nullable": true,
             "x-experimental": true
           },
+          "default_configuration_profile": {
+            "type": "string",
+            "description": "The name of the default configuration profile for a Neki branch",
+            "nullable": true
+          },
           "vtgate_options": {
             "$ref": "#/components/schemas/DatabaseBranchVtgateOptionsProperty"
           }
@@ -41007,6 +41599,43 @@
           },
           "actor": {
             "$ref": "#/components/schemas/PostgresParameterActor"
+          }
+        }
+      },
+      "PostgresVersion": {
+        "required": [
+          "id",
+          "major_version",
+          "minor_version",
+          "version",
+          "default",
+          "preview"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the version"
+          },
+          "major_version": {
+            "type": "string",
+            "description": "The PostgreSQL major version"
+          },
+          "minor_version": {
+            "type": "string",
+            "description": "The PostgreSQL minor version"
+          },
+          "version": {
+            "type": "string",
+            "description": "The full PostgreSQL version"
+          },
+          "default": {
+            "type": "boolean",
+            "description": "Whether this is a default PostgreSQL version"
+          },
+          "preview": {
+            "type": "boolean",
+            "description": "Whether this version is newer than the default PostgreSQL version"
           }
         }
       },
@@ -43933,43 +44562,6 @@
           "updated_at": {
             "type": "string",
             "description": "When the configuration profile was last updated"
-          }
-        }
-      },
-      "NekiPostgresVersion": {
-        "required": [
-          "id",
-          "major_version",
-          "minor_version",
-          "version",
-          "default",
-          "preview"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the version"
-          },
-          "major_version": {
-            "type": "string",
-            "description": "The PostgreSQL major version"
-          },
-          "minor_version": {
-            "type": "string",
-            "description": "The PostgreSQL minor version"
-          },
-          "version": {
-            "type": "string",
-            "description": "The full PostgreSQL version"
-          },
-          "default": {
-            "type": "boolean",
-            "description": "Whether this is the default minor version for its PostgreSQL major version"
-          },
-          "preview": {
-            "type": "boolean",
-            "description": "Whether this version is newer than the default PostgreSQL version"
           }
         }
       },
@@ -48078,6 +48670,95 @@
           }
         }
       },
+      "AuthAttemptExport": {
+        "required": [
+          "type",
+          "id",
+          "state",
+          "start_at",
+          "end_at",
+          "filters",
+          "format",
+          "resolved_branch_public_ids",
+          "created_at",
+          "expired"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/AuthAttemptExportType"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the auth attempt export"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AuthAttemptExportState"
+          },
+          "start_at": {
+            "type": "string",
+            "description": "The inclusive UTC start of the export window"
+          },
+          "end_at": {
+            "type": "string",
+            "description": "The exclusive UTC end of the export window"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/AuthAttemptExportFilters"
+          },
+          "format": {
+            "$ref": "#/components/schemas/AuthAttemptExportFormat"
+          },
+          "resolved_branch_public_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Resolved branch public IDs"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the export was created"
+          },
+          "started_at": {
+            "type": "string",
+            "description": "When export execution first started",
+            "nullable": true
+          },
+          "generated_at": {
+            "type": "string",
+            "description": "When export generation started",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "string",
+            "description": "When export generation finished",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "When the generated artifact expires",
+            "nullable": true
+          },
+          "expired": {
+            "type": "boolean",
+            "description": "Whether access to the generated artifact has expired"
+          },
+          "failure_reason": {
+            "$ref": "#/components/schemas/AuthAttemptExportFailureReason"
+          },
+          "failure_detail": {
+            "type": "string",
+            "description": "A sanitized explanation of the failure when failed",
+            "nullable": true
+          },
+          "recovery_hint": {
+            "type": "string",
+            "description": "Actionable recovery guidance when failed or expired",
+            "nullable": true
+          }
+        }
+      },
       "BillingPaymentMethodSetup": {
         "required": [
           "type",
@@ -49644,6 +50325,11 @@
             "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database\u0027s backups and EBS volumes (on Metal, backups only)",
             "nullable": true,
             "x-experimental": true
+          },
+          "default_configuration_profile": {
+            "type": "string",
+            "description": "The name of the default configuration profile for a Neki branch",
+            "nullable": true
           },
           "vtgate_options": {
             "$ref": "#/components/schemas/PaginatedDatabaseBranchDataItemVtgateOptionsProperty"
@@ -52380,7 +53066,7 @@
           },
           "restart_required": {
             "type": "boolean",
-            "description": "Whether applying the suggestion restarts or replaces database instances"
+            "description": "Whether applying the suggestion restarts the database or fails it over, interrupting open connections"
           },
           "monthly_cost_delta_cents": {
             "type": "integer",
@@ -57837,6 +58523,67 @@
           }
         }
       },
+      "AuthAttemptExportFilters": {
+        "type": "object",
+        "properties": {
+          "source_ips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Source IP addresses or CIDR ranges",
+            "nullable": true
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Branch public IDs or database/branch names",
+            "nullable": true
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthAttemptExportFiltersOutcomesItem"
+            },
+            "description": "Authentication outcomes",
+            "nullable": true
+          },
+          "usernames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Authentication usernames",
+            "nullable": true
+          },
+          "startup_databases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Startup database names",
+            "nullable": true
+          },
+          "failure_reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthAttemptExportFiltersFailureReasonsItem"
+            },
+            "description": "Public authentication failure reasons",
+            "nullable": true
+          },
+          "backend_routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthAttemptExportFiltersBackendRoutesItem"
+            },
+            "description": "Authentication backend routes",
+            "nullable": true
+          }
+        }
+      },
       "PaginatedLineItemDataItem": {
         "required": [
           "id",
@@ -59989,7 +60736,7 @@
           },
           "restart_required": {
             "type": "boolean",
-            "description": "Whether applying the suggestion restarts or replaces database instances"
+            "description": "Whether applying the suggestion restarts the database or fails it over, interrupting open connections"
           },
           "monthly_cost_delta_cents": {
             "type": "integer",
@@ -64510,6 +65257,30 @@
           }
         }
       },
+      "CreateAuthAttemptExportRequest": {
+        "required": [
+          "start_at",
+          "end_at"
+        ],
+        "type": "object",
+        "properties": {
+          "start_at": {
+            "type": "string",
+            "description": "The inclusive start of the export window as a timestamp"
+          },
+          "end_at": {
+            "type": "string",
+            "description": "The exclusive end of the export window as a timestamp"
+          },
+          "format": {
+            "type": "string",
+            "description": "The data format inside the ZIP archive"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/CreateAuthAttemptExportRequestFilters"
+          }
+        }
+      },
       "CreateOrganizationCustomRoleRequest": {
         "required": [
           "name",
@@ -66501,7 +67272,7 @@
       "ListBranchPostgresVersions200ResponseSchema": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/NekiPostgresVersion"
+          "$ref": "#/components/schemas/PostgresVersion"
         }
       },
       "ListRouterSizeSkus200ResponseSchema": {
@@ -66525,7 +67296,7 @@
       "ListOrganizationPostgresVersions200ResponseSchema": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/NekiPostgresVersion"
+          "$ref": "#/components/schemas/PostgresVersion"
         }
       },
       "ListOrganizationSsoDomains200ResponseSchema": {
@@ -66878,6 +67649,60 @@
         "type": "object",
         "description": "The request to revert the schema operations in this deployment",
         "nullable": true
+      },
+      "CreateAuthAttemptExportRequestFilters": {
+        "type": "object",
+        "properties": {
+          "source_ips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Source IP addresses or CIDR ranges"
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Branch public IDs or database/branch names"
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Authentication outcomes"
+          },
+          "usernames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Authentication usernames"
+          },
+          "startup_databases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Startup database names"
+          },
+          "failure_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Public authentication failure reasons"
+          },
+          "backend_routes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Authentication backend routes"
+          }
+        }
       },
       "CreateDatabaseRequestStorage": {
         "type": "object",
@@ -69666,6 +70491,105 @@
             {
               "value": "webhook.test",
               "name": "WebhookTest"
+            }
+          ]
+        }
+      },
+      "AuthAttemptExportType": {
+        "enum": [
+          "AuthAttemptExport"
+        ],
+        "type": "string",
+        "description": "The resource type"
+      },
+      "AuthAttemptExportState": {
+        "enum": [
+          "pending",
+          "running",
+          "ready",
+          "failed"
+        ],
+        "type": "string",
+        "description": "The asynchronous export state",
+        "x-ms-enum": {
+          "name": "AuthAttemptExportState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "running",
+              "name": "Running"
+            },
+            {
+              "value": "ready",
+              "name": "Ready"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "AuthAttemptExportFormat": {
+        "enum": [
+          "jsonl",
+          "csv",
+          "parquet"
+        ],
+        "type": "string",
+        "description": "The data format inside the ZIP archive",
+        "x-ms-enum": {
+          "name": "AuthAttemptExportFormat",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "jsonl",
+              "name": "Jsonl"
+            },
+            {
+              "value": "csv",
+              "name": "Csv"
+            },
+            {
+              "value": "parquet",
+              "name": "Parquet"
+            }
+          ]
+        }
+      },
+      "AuthAttemptExportFailureReason": {
+        "enum": [
+          "query_too_large",
+          "too_large",
+          "generation_failed",
+          "storage_failed"
+        ],
+        "type": "string",
+        "description": "The stable failure reason when failed",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "AuthAttemptExportFailureReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "query_too_large",
+              "name": "QueryTooLarge"
+            },
+            {
+              "value": "too_large",
+              "name": "TooLarge"
+            },
+            {
+              "value": "generation_failed",
+              "name": "GenerationFailed"
+            },
+            {
+              "value": "storage_failed",
+              "name": "StorageFailed"
             }
           ]
         }
@@ -73645,6 +74569,94 @@
             {
               "value": "webhook.test",
               "name": "WebhookTest"
+            }
+          ]
+        }
+      },
+      "AuthAttemptExportFiltersOutcomesItem": {
+        "enum": [
+          "allow",
+          "deny"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AuthAttemptExportFiltersOutcomesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "allow",
+              "name": "Allow"
+            },
+            {
+              "value": "deny",
+              "name": "Deny"
+            }
+          ]
+        }
+      },
+      "AuthAttemptExportFiltersFailureReasonsItem": {
+        "enum": [
+          "bad_password",
+          "unknown_user",
+          "authorization_failed",
+          "ip_not_allowed",
+          "other"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AuthAttemptExportFiltersFailureReasonsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bad_password",
+              "name": "BadPassword"
+            },
+            {
+              "value": "unknown_user",
+              "name": "UnknownUser"
+            },
+            {
+              "value": "authorization_failed",
+              "name": "AuthorizationFailed"
+            },
+            {
+              "value": "ip_not_allowed",
+              "name": "IpNotAllowed"
+            },
+            {
+              "value": "other",
+              "name": "Other"
+            }
+          ]
+        }
+      },
+      "AuthAttemptExportFiltersBackendRoutesItem": {
+        "enum": [
+          "postgres",
+          "pgbouncer",
+          "vtgate",
+          "unknown"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AuthAttemptExportFiltersBackendRoutesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "postgres",
+              "name": "Postgres"
+            },
+            {
+              "value": "pgbouncer",
+              "name": "Pgbouncer"
+            },
+            {
+              "value": "vtgate",
+              "name": "Vtgate"
+            },
+            {
+              "value": "unknown",
+              "name": "Unknown"
             }
           ]
         }
@@ -81562,18 +82574,44 @@
           ]
         }
       },
-      "NekiEngine": {
+      "ListOrganizationPostgresVersionsEngineParameter": {
         "enum": [
-          "neki"
+          "neki",
+          "postgresql"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "NekiEngine",
+          "name": "ListOrganizationPostgresVersionsEngineParameter",
           "modelAsString": false,
           "values": [
             {
               "value": "neki",
               "name": "Neki"
+            },
+            {
+              "value": "postgresql",
+              "name": "Postgresql"
+            }
+          ]
+        }
+      },
+      "ListPostgresVersionsEngineParameter": {
+        "enum": [
+          "neki",
+          "postgresql"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListPostgresVersionsEngineParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "neki",
+              "name": "Neki"
+            },
+            {
+              "value": "postgresql",
+              "name": "Postgresql"
             }
           ]
         }
@@ -81662,6 +82700,7 @@
               "database:read_comments": "Read deploy request comments in a database",
               "database:read_database": "Read database information",
               "database:read_deploy_requests": "Read deploy requests in a database",
+              "database:read_insights": "Read Insights query data, schema recommendations, and Insights Agent runs",
               "database:read_live_connections": "Read live connections",
               "database:read_members": "Read members",
               "database:read_production_live_connections": "Read live connections on production branches",
@@ -81700,6 +82739,7 @@
               "organization:read_comments": "Read deploy request comments in an organization",
               "organization:read_databases": "Read organization databases",
               "organization:read_deploy_requests": "Read deploy requests in an organization",
+              "organization:read_insights": "Read Insights query data, schema recommendations, and Insights Agent runs in an organization",
               "organization:read_invoices": "Read organization invoices",
               "organization:read_live_connections": "Read live connections in an organization",
               "organization:read_members": "Read members in an organization",
@@ -81909,12 +82949,12 @@
       "description": "          Resources for downloading query insights data.\n"
     },
     {
-      "name": "Dedicated read replica detachments",
-      "description": "          Resources for detaching Postgres dedicated read replicas.\n"
-    },
-    {
       "name": "Dedicated read replicas",
       "description": "          Resources for managing Postgres dedicated read replicas.\n"
+    },
+    {
+      "name": "Dedicated read replica upgrades",
+      "description": "          Resources for upgrading a Postgres dedicated read replica to a new major version.\n"
     },
     {
       "name": "Roles",
@@ -81963,6 +83003,10 @@
     {
       "name": "AuthAttemptExports",
       "description": "            Resources for creating and downloading organization auth attempt exports.\n"
+    },
+    {
+      "name": "AuthAttempts",
+      "description": "            Resources for reading organization auth attempts.\n"
     },
     {
       "name": "Billing payment method setup",
@@ -82435,7 +83479,7 @@
     "ListBranchPostgresVersions200Response": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/NekiPostgresVersion"
+        "$ref": "#/components/schemas/PostgresVersion"
       }
     },
     "ListRouterSizeSkus200Response": {
@@ -82459,7 +83503,7 @@
     "ListOrganizationPostgresVersions200Response": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/NekiPostgresVersion"
+        "$ref": "#/components/schemas/PostgresVersion"
       }
     },
     "ListOrganizationSsoDomains200Response": {

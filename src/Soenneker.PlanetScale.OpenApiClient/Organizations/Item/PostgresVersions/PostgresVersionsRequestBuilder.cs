@@ -36,7 +36,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
         /// <summary>
         /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_organization`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_organization` |
         /// </summary>
-        /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion&gt;</returns>
+        /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersion&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ResponseError">When receiving a 401 status code</exception>
@@ -47,11 +47,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
         /// <exception cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ResponseError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion>?> GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersion>?> GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion>> GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersion>> GetAsync(Action<RequestConfiguration<global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder.PostgresVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -66,7 +66,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.NekiPostgresVersion.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersion>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersion.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
@@ -105,7 +105,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
         {
             /// <summary>The database engine to list Postgres versions for.</summary>
             [QueryParameter("engine")]
-            public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiEngine? Engine { get; set; }
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListOrganizationPostgresVersionsEngineParameter? Engine { get; set; }
         }
     }
 }

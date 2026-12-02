@@ -5,12 +5,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public enum NekiEngine
+    public enum ListOrganizationPostgresVersionsEngineParameter
     #pragma warning restore CS1591
     {
         [EnumMember(Value = "neki")]
         #pragma warning disable CS1591
         Neki,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "postgresql")]
+        #pragma warning disable CS1591
+        Postgresql,
         #pragma warning restore CS1591
     }
 }
