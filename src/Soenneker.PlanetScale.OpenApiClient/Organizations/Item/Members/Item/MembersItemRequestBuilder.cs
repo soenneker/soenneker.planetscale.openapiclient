@@ -104,7 +104,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Members.Item
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMembership>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMembership.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_organization`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_organization` |
+        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_members`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_members` |
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMembership"/></returns>
         /// <param name="body">The request body</param>
@@ -179,7 +179,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Members.Item
             return requestInfo;
         }
         /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_organization`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_organization` |
+        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_members`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_members` |
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -9,7 +9,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class PaginatedPublicPlanetscaleRegionSerializer : IAdditionalDataHolder, IParsable
+    public partial class PaginatedPublicPlanetscaleRegion : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -43,12 +43,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem>? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem>? _explicitNullValueData = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem>? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem>? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem> _explicitNullValueData = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem> _explicitNullValueData = default!;
 #endif
         /// <summary>The next page number, or null when this is the last page</summary>
         public int? NextPage { get => _explicitNullValueNextPage; set { _explicitNullValueNextPage = value; AdditionalData?.Remove("next_page"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_page"); else _explicitNullProperties?.Remove("next_page"); } }
@@ -90,21 +90,21 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private string _explicitNullValueType = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegion"/> and sets the default values.
         /// </summary>
-        public PaginatedPublicPlanetscaleRegionSerializer()
+        public PaginatedPublicPlanetscaleRegion()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializer"/></returns>
+        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegion"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegion CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializer(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegion(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -115,7 +115,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "current_page", n => { CurrentPage = n.GetIntValue(); } },
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "next_page", n => { NextPage = n.GetIntValue(); } },
                 { "next_page_url", n => { NextPageUrl = n.GetStringValue(); } },
                 { "per_page", n => { PerPage = n.GetIntValue(); } },
@@ -132,7 +132,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("current_page", CurrentPage);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionSerializerDataItem>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPublicPlanetscaleRegionDataItem>("data", Data);
             writer.WriteIntValue("next_page", NextPage);
             writer.WriteStringValue("next_page_url", NextPageUrl);
             writer.WriteIntValue("per_page", PerPage);

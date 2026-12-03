@@ -35,6 +35,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("migration_framework") is { } nullNodeMigrationFramework && nullNodeMigrationFramework.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MigrationFramework = null;
             if (parseNode.GetChildNode("migration_table_name") is null) { _explicitNullValueMigrationTableName = default!; _explicitNullProperties?.Remove("migration_table_name"); }
             else if (parseNode.GetChildNode("migration_table_name") is { } nullNodeMigrationTableName && nullNodeMigrationTableName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MigrationTableName = null;
+            if (parseNode.GetChildNode("multiple_admins_required_for_deletion") is null) { _explicitNullValueMultipleAdminsRequiredForDeletion = default!; _explicitNullProperties?.Remove("multiple_admins_required_for_deletion"); }
+            else if (parseNode.GetChildNode("multiple_admins_required_for_deletion") is { } nullNodeMultipleAdminsRequiredForDeletion && nullNodeMultipleAdminsRequiredForDeletion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MultipleAdminsRequiredForDeletion = null;
             if (parseNode.GetChildNode("new_name") is null) { _explicitNullValueNewName = default!; _explicitNullProperties?.Remove("new_name"); }
             else if (parseNode.GetChildNode("new_name") is { } nullNodeNewName && nullNodeNewName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewName = null;
             if (parseNode.GetChildNode("production_branch_web_console") is null) { _explicitNullValueProductionBranchWebConsole = default!; _explicitNullProperties?.Remove("production_branch_web_console"); }
@@ -95,6 +97,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string MigrationTableName { get => _explicitNullValueMigrationTableName; set { _explicitNullValueMigrationTableName = value; AdditionalData?.Remove("migration_table_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("migration_table_name"); else _explicitNullProperties?.Remove("migration_table_name"); } }
         private string _explicitNullValueMigrationTableName = default!;
 #endif
+        /// <summary>Whether deleting the database needs approval from two admins</summary>
+        public bool? MultipleAdminsRequiredForDeletion { get => _explicitNullValueMultipleAdminsRequiredForDeletion; set { _explicitNullValueMultipleAdminsRequiredForDeletion = value; AdditionalData?.Remove("multiple_admins_required_for_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multiple_admins_required_for_deletion"); else _explicitNullProperties?.Remove("multiple_admins_required_for_deletion"); } }
+        private bool? _explicitNullValueMultipleAdminsRequiredForDeletion = default!;
         /// <summary>The name to update the database to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -137,7 +142,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "allow_data_branching", n => { AllowDataBranching = n.GetBoolValue(); } },
                 { "allow_foreign_key_constraints", n => { AllowForeignKeyConstraints = n.GetBoolValue(); } },
@@ -148,6 +153,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "insights_raw_queries", n => { InsightsRawQueries = n.GetBoolValue(); } },
                 { "migration_framework", n => { MigrationFramework = n.GetStringValue(); } },
                 { "migration_table_name", n => { MigrationTableName = n.GetStringValue(); } },
+                { "multiple_admins_required_for_deletion", n => { MultipleAdminsRequiredForDeletion = n.GetBoolValue(); } },
                 { "new_name", n => { NewName = n.GetStringValue(); } },
                 { "production_branch_web_console", n => { ProductionBranchWebConsole = n.GetBoolValue(); } },
                 { "require_approval_for_deploy", n => { RequireApprovalForDeploy = n.GetBoolValue(); } },
@@ -170,6 +176,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("insights_raw_queries", InsightsRawQueries);
             writer.WriteStringValue("migration_framework", MigrationFramework);
             writer.WriteStringValue("migration_table_name", MigrationTableName);
+            writer.WriteBoolValue("multiple_admins_required_for_deletion", MultipleAdminsRequiredForDeletion);
             writer.WriteStringValue("new_name", NewName);
             writer.WriteBoolValue("production_branch_web_console", ProductionBranchWebConsole);
             writer.WriteBoolValue("require_approval_for_deploy", RequireApprovalForDeploy);

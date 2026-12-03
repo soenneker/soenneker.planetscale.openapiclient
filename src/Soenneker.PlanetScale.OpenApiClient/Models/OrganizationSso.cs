@@ -9,7 +9,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OrganizationSsoSerializer : IAdditionalDataHolder, IParsable
+    public partial class OrganizationSso : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -46,12 +46,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The domains property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem>? Domains { get => _explicitNullValueDomains; set { _explicitNullValueDomains = value; AdditionalData?.Remove("domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domains"); else _explicitNullProperties?.Remove("domains"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem>? _explicitNullValueDomains = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem>? Domains { get => _explicitNullValueDomains; set { _explicitNullValueDomains = value; AdditionalData?.Remove("domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domains"); else _explicitNullProperties?.Remove("domains"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem>? _explicitNullValueDomains = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem> Domains { get => _explicitNullValueDomains; set { _explicitNullValueDomains = value; AdditionalData?.Remove("domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domains"); else _explicitNullProperties?.Remove("domains"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem> _explicitNullValueDomains = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem> Domains { get => _explicitNullValueDomains; set { _explicitNullValueDomains = value; AdditionalData?.Remove("domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domains"); else _explicitNullProperties?.Remove("domains"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem> _explicitNullValueDomains = default!;
 #endif
         /// <summary>URL to open for verifying an email domain, returned when SSO is enabled</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,21 +83,21 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoType? _explicitNullValueType = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSso"/> and sets the default values.
         /// </summary>
-        public OrganizationSsoSerializer()
+        public OrganizationSso()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializer"/></returns>
+        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSso"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSso CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializer(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSso(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -110,7 +110,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "configured", n => { Configured = n.GetBoolValue(); } },
                 { "directory", n => { Directory = n.GetBoolValue(); } },
                 { "domain_verification_url", n => { DomainVerificationUrl = n.GetStringValue(); } },
-                { "domains", n => { Domains = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "domains", n => { Domains = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "has_verified_domain", n => { HasVerifiedDomain = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -126,7 +126,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("configured", Configured);
             writer.WriteBoolValue("directory", Directory);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoSerializerDomainsItem>("domains", Domains);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem>("domains", Domains);
             writer.WriteStringValue("domain_verification_url", DomainVerificationUrl);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteBoolValue("has_verified_domain", HasVerifiedDomain);

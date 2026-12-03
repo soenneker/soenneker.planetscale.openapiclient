@@ -19,6 +19,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("default") is null) { _explicitNullValueDefault = default!; _explicitNullProperties?.Remove("default"); }
             else if (parseNode.GetChildNode("default") is { } nullNodeDefault && nullNodeDefault.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Default = null;
+            if (parseNode.GetChildNode("default_for_major_version") is null) { _explicitNullValueDefaultForMajorVersion = default!; _explicitNullProperties?.Remove("default_for_major_version"); }
+            else if (parseNode.GetChildNode("default_for_major_version") is { } nullNodeDefaultForMajorVersion && nullNodeDefaultForMajorVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultForMajorVersion = null;
+            if (parseNode.GetChildNode("engine") is null) { _explicitNullValueEngine = default!; _explicitNullProperties?.Remove("engine"); }
+            else if (parseNode.GetChildNode("engine") is { } nullNodeEngine && nullNodeEngine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Engine = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("major_version") is null) { _explicitNullValueMajorVersion = default!; _explicitNullProperties?.Remove("major_version"); }
@@ -33,9 +37,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Whether this is a default PostgreSQL version</summary>
+        /// <summary>Whether this is the default PostgreSQL version</summary>
         public bool? Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
         private bool? _explicitNullValueDefault = default!;
+        /// <summary>Whether this version is selected when only its PostgreSQL major version is specified</summary>
+        public bool? DefaultForMajorVersion { get => _explicitNullValueDefaultForMajorVersion; set { _explicitNullValueDefaultForMajorVersion = value; AdditionalData?.Remove("default_for_major_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_for_major_version"); else _explicitNullProperties?.Remove("default_for_major_version"); } }
+        private bool? _explicitNullValueDefaultForMajorVersion = default!;
+        /// <summary>The database engine this version is available for</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersionEngine? Engine { get => _explicitNullValueEngine; set { _explicitNullValueEngine = value; AdditionalData?.Remove("engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("engine"); else _explicitNullProperties?.Remove("engine"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersionEngine? _explicitNullValueEngine = default!;
         /// <summary>The ID of the version</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,9 +112,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "default", n => { Default = n.GetBoolValue(); } },
+                { "default_for_major_version", n => { DefaultForMajorVersion = n.GetBoolValue(); } },
+                { "engine", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersionEngine>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEngine = default; _explicitNullProperties?.Remove("engine"); AdditionalData["engine"] = unknown; } else { Engine = parsed; AdditionalData.Remove("engine"); } } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "major_version", n => { MajorVersion = n.GetStringValue(); } },
                 { "minor_version", n => { MinorVersion = n.GetStringValue(); } },
@@ -120,6 +132,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("default", Default);
+            writer.WriteBoolValue("default_for_major_version", DefaultForMajorVersion);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresVersionEngine>("engine", Engine);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("major_version", MajorVersion);
             writer.WriteStringValue("minor_version", MinorVersion);

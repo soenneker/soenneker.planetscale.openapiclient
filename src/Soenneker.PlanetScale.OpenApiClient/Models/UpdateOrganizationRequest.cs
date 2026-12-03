@@ -25,6 +25,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("invoice_budget_amount") is { } nullNodeInvoiceBudgetAmount && nullNodeInvoiceBudgetAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InvoiceBudgetAmount = null;
             if (parseNode.GetChildNode("mcp_access_level") is null) { _explicitNullValueMcpAccessLevel = default!; _explicitNullProperties?.Remove("mcp_access_level"); }
             else if (parseNode.GetChildNode("mcp_access_level") is { } nullNodeMcpAccessLevel && nullNodeMcpAccessLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpAccessLevel = null;
+            if (parseNode.GetChildNode("multiple_admins_required_for_database_deletion") is null) { _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = default!; _explicitNullProperties?.Remove("multiple_admins_required_for_database_deletion"); }
+            else if (parseNode.GetChildNode("multiple_admins_required_for_database_deletion") is { } nullNodeMultipleAdminsRequiredForDatabaseDeletion && nullNodeMultipleAdminsRequiredForDatabaseDeletion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MultipleAdminsRequiredForDatabaseDeletion = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -55,6 +57,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string McpAccessLevel { get => _explicitNullValueMcpAccessLevel; set { _explicitNullValueMcpAccessLevel = value; AdditionalData?.Remove("mcp_access_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcp_access_level"); else _explicitNullProperties?.Remove("mcp_access_level"); } }
         private string _explicitNullValueMcpAccessLevel = default!;
 #endif
+        /// <summary>Whether deleting any database in the organization needs approval from two admins</summary>
+        public bool? MultipleAdminsRequiredForDatabaseDeletion { get => _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion; set { _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = value; AdditionalData?.Remove("multiple_admins_required_for_database_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multiple_admins_required_for_database_deletion"); else _explicitNullProperties?.Remove("multiple_admins_required_for_database_deletion"); } }
+        private bool? _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.UpdateOrganizationRequest"/> and sets the default values.
         /// </summary>
@@ -78,12 +83,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "billing_email", n => { BillingEmail = n.GetStringValue(); } },
                 { "idp_managed_roles", n => { IdpManagedRoles = n.GetBoolValue(); } },
                 { "invoice_budget_amount", n => { InvoiceBudgetAmount = n.GetIntValue(); } },
                 { "mcp_access_level", n => { McpAccessLevel = n.GetStringValue(); } },
+                { "multiple_admins_required_for_database_deletion", n => { MultipleAdminsRequiredForDatabaseDeletion = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -97,6 +103,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("idp_managed_roles", IdpManagedRoles);
             writer.WriteIntValue("invoice_budget_amount", InvoiceBudgetAmount);
             writer.WriteStringValue("mcp_access_level", McpAccessLevel);
+            writer.WriteBoolValue("multiple_admins_required_for_database_deletion", MultipleAdminsRequiredForDatabaseDeletion);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -9,6 +9,7 @@ using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Bran
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Cidrs;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.DeployQueue;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.DeployRequests;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Events;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.MaintenanceEvents;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.MaintenanceSchedules;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.ReadOnlyRegions;
@@ -56,6 +57,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.DeployRequests.DeployRequestsRequestBuilder DeployRequests
         {
             get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.DeployRequests.DeployRequestsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The events property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Events.EventsRequestBuilder Events
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Events.EventsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The maintenanceEvents property</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.MaintenanceEvents.MaintenanceEventsRequestBuilder MaintenanceEvents

@@ -88,6 +88,22 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         DeployRequestSchemaApplied,
         #pragma warning restore CS1591
+        [EnumMember(Value = "insights_agent_run.completed")]
+        #pragma warning disable CS1591
+        InsightsAgentRunCompleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "insights_agent_run.failed")]
+        #pragma warning disable CS1591
+        InsightsAgentRunFailed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "insights_agent_run.skipped")]
+        #pragma warning disable CS1591
+        InsightsAgentRunSkipped,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "insights_agent_run.canceled")]
+        #pragma warning disable CS1591
+        InsightsAgentRunCanceled,
+        #pragma warning restore CS1591
         [EnumMember(Value = "keyspace.storage")]
         #pragma warning disable CS1591
         KeyspaceStorage,

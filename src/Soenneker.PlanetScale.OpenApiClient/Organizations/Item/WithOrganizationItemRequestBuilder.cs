@@ -21,6 +21,7 @@ using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Regions;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ServiceTokens;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Teams;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Webhooks;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -118,6 +119,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Teams.TeamsRequestBuilder Teams
         {
             get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Teams.TeamsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The webhooks property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Webhooks.WebhooksRequestBuilder Webhooks
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Webhooks.WebhooksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.WithOrganizationItemRequestBuilder"/> and sets the default values.

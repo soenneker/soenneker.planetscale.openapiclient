@@ -19,6 +19,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("docs_url") is null) { _explicitNullValueDocsUrl = default!; _explicitNullProperties?.Remove("docs_url"); }
             else if (parseNode.GetChildNode("docs_url") is { } nullNodeDocsUrl && nullNodeDocsUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocsUrl = null;
+            if (parseNode.GetChildNode("locked_table") is null) { _explicitNullValueLockedTable = default!; _explicitNullProperties?.Remove("locked_table"); }
+            else if (parseNode.GetChildNode("locked_table") is { } nullNodeLockedTable && nullNodeLockedTable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockedTable = null;
+            if (parseNode.GetChildNode("lock_failure_phase") is null) { _explicitNullValueLockFailurePhase = default!; _explicitNullProperties?.Remove("lock_failure_phase"); }
+            else if (parseNode.GetChildNode("lock_failure_phase") is { } nullNodeLockFailurePhase && nullNodeLockFailurePhase.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockFailurePhase = null;
             if (parseNode.GetChildNode("message") is null) { _explicitNullValueMessage = default!; _explicitNullProperties?.Remove("message"); }
             else if (parseNode.GetChildNode("message") is { } nullNodeMessage && nullNodeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Message = null;
             if (parseNode.GetChildNode("shard") is null) { _explicitNullValueShard = default!; _explicitNullProperties?.Remove("shard"); }
@@ -37,6 +41,19 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string DocsUrl { get => _explicitNullValueDocsUrl; set { _explicitNullValueDocsUrl = value; AdditionalData?.Remove("docs_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docs_url"); else _explicitNullProperties?.Remove("docs_url"); } }
         private string _explicitNullValueDocsUrl = default!;
 #endif
+        /// <summary>The table the failed lock wait was for. Null when the failure was not a lock wait timeout</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LockedTable { get => _explicitNullValueLockedTable; set { _explicitNullValueLockedTable = value; AdditionalData?.Remove("locked_table"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked_table"); else _explicitNullProperties?.Remove("locked_table"); } }
+        private string? _explicitNullValueLockedTable = default!;
+#nullable restore
+#else
+        public string LockedTable { get => _explicitNullValueLockedTable; set { _explicitNullValueLockedTable = value; AdditionalData?.Remove("locked_table"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked_table"); else _explicitNullProperties?.Remove("locked_table"); } }
+        private string _explicitNullValueLockedTable = default!;
+#endif
+        /// <summary>The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeploymentDataItemDeployOperationSummariesItemDeployErrorsItemLockFailurePhase? LockFailurePhase { get => _explicitNullValueLockFailurePhase; set { _explicitNullValueLockFailurePhase = value; AdditionalData?.Remove("lock_failure_phase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_failure_phase"); else _explicitNullProperties?.Remove("lock_failure_phase"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeploymentDataItemDeployOperationSummariesItemDeployErrorsItemLockFailurePhase? _explicitNullValueLockFailurePhase = default!;
         /// <summary>The deploy error message</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,9 +97,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "docs_url", n => { DocsUrl = n.GetStringValue(); } },
+                { "lock_failure_phase", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeploymentDataItemDeployOperationSummariesItemDeployErrorsItemLockFailurePhase>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLockFailurePhase = default; _explicitNullProperties?.Remove("lock_failure_phase"); AdditionalData["lock_failure_phase"] = unknown; } else { LockFailurePhase = parsed; AdditionalData.Remove("lock_failure_phase"); } } },
+                { "locked_table", n => { LockedTable = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "shard", n => { Shard = n.GetStringValue(); } },
             };
@@ -95,6 +114,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("docs_url", DocsUrl);
+            writer.WriteStringValue("locked_table", LockedTable);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeploymentDataItemDeployOperationSummariesItemDeployErrorsItemLockFailurePhase>("lock_failure_phase", LockFailurePhase);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("shard", Shard);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

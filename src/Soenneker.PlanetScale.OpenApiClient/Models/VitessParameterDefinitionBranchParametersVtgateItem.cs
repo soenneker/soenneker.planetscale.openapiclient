@@ -33,6 +33,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("override") is { } nullNodeOverride && nullNodeOverride.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Override = null;
             if (parseNode.GetChildNode("parameter_type") is null) { _explicitNullValueParameterType = default!; _explicitNullProperties?.Remove("parameter_type"); }
             else if (parseNode.GetChildNode("parameter_type") is { } nullNodeParameterType && nullNodeParameterType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParameterType = null;
+            if (parseNode.GetChildNode("restart") is null) { _explicitNullValueRestart = default!; _explicitNullProperties?.Remove("restart"); }
+            else if (parseNode.GetChildNode("restart") is { } nullNodeRestart && nullNodeRestart.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Restart = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
             else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
@@ -109,6 +111,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string ParameterType { get => _explicitNullValueParameterType; set { _explicitNullValueParameterType = value; AdditionalData?.Remove("parameter_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameter_type"); else _explicitNullProperties?.Remove("parameter_type"); } }
         private string _explicitNullValueParameterType = default!;
 #endif
+        /// <summary>Whether applying the parameter restarts the affected tablets or VTGates, interrupting open connections</summary>
+        public bool? Restart { get => _explicitNullValueRestart; set { _explicitNullValueRestart = value; AdditionalData?.Remove("restart"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restart"); else _explicitNullProperties?.Remove("restart"); } }
+        private bool? _explicitNullValueRestart = default!;
         /// <summary>The display name of the parameter</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,7 +167,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "component", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.VitessParameterDefinitionBranchParametersVtgateItemComponent>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueComponent = default; _explicitNullProperties?.Remove("component"); AdditionalData["component"] = unknown; } else { Component = parsed; AdditionalData.Remove("component"); } } },
@@ -172,6 +177,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "options", n => { Options = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "override", n => { Override = n.GetBoolValue(); } },
                 { "parameter_type", n => { ParameterType = n.GetStringValue(); } },
+                { "restart", n => { Restart = n.GetBoolValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
@@ -192,6 +198,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("options", Options);
             writer.WriteBoolValue("override", Override);
             writer.WriteStringValue("parameter_type", ParameterType);
+            writer.WriteBoolValue("restart", Restart);
             writer.WriteStringValue("title", Title);
             writer.WriteStringValue("type", Type);
             writer.WriteStringValue("value", Value);

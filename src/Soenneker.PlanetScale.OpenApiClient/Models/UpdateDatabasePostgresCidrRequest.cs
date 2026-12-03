@@ -29,7 +29,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>List of IPv4 CIDR ranges (e.g., [&apos;192.168.1.0/24&apos;, &apos;192.168.1.1/32&apos;]). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated.</summary>
+        /// <summary>List of IPv4 CIDR ranges allowed by this rule (e.g., [&apos;192.168.1.0/24&apos;, &apos;192.168.1.1/32&apos;]). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Cidrs { get => _explicitNullValueCidrs; set { _explicitNullValueCidrs = value; AdditionalData?.Remove("cidrs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cidrs"); else _explicitNullProperties?.Remove("cidrs"); } }
@@ -49,7 +49,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>The PostgreSQL role to restrict access to. Leave empty to allow access for all roles.</summary>
+        /// <summary>The PostgreSQL role this rule allows from these IP ranges. Pass an empty string to match all roles; omit to leave unchanged. Rules are an allowlist: when any rules exist, connections must match at least one rule, so other roles are blocked unless another rule allows them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
@@ -59,7 +59,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private string _explicitNullValueRole = default!;
 #endif
-        /// <summary>The PostgreSQL schema to restrict access to. Leave empty to allow access to all schemas.</summary>
+        /// <summary>The PostgreSQL database name to match, as sent in the connection. This is a database, not a schema within it. Pass an empty string to match all databases; omit to leave unchanged.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }

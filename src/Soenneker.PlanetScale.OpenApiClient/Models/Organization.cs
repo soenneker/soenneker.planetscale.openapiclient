@@ -45,6 +45,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("managed_tenancy") is { } nullNodeManagedTenancy && nullNodeManagedTenancy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManagedTenancy = null;
             if (parseNode.GetChildNode("mcp_access_level") is null) { _explicitNullValueMcpAccessLevel = default!; _explicitNullProperties?.Remove("mcp_access_level"); }
             else if (parseNode.GetChildNode("mcp_access_level") is { } nullNodeMcpAccessLevel && nullNodeMcpAccessLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpAccessLevel = null;
+            if (parseNode.GetChildNode("multiple_admins_required_for_database_deletion") is null) { _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = default!; _explicitNullProperties?.Remove("multiple_admins_required_for_database_deletion"); }
+            else if (parseNode.GetChildNode("multiple_admins_required_for_database_deletion") is { } nullNodeMultipleAdminsRequiredForDatabaseDeletion && nullNodeMultipleAdminsRequiredForDatabaseDeletion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MultipleAdminsRequiredForDatabaseDeletion = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("neki_router_replicas_per_cell_limit") is null) { _explicitNullValueNekiRouterReplicasPerCellLimit = default!; _explicitNullProperties?.Remove("neki_router_replicas_per_cell_limit"); }
@@ -153,6 +155,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string McpAccessLevel { get => _explicitNullValueMcpAccessLevel; set { _explicitNullValueMcpAccessLevel = value; AdditionalData?.Remove("mcp_access_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcp_access_level"); else _explicitNullProperties?.Remove("mcp_access_level"); } }
         private string _explicitNullValueMcpAccessLevel = default!;
 #endif
+        /// <summary>Whether deleting any database in the organization needs approval from two admins</summary>
+        public bool? MultipleAdminsRequiredForDatabaseDeletion { get => _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion; set { _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = value; AdditionalData?.Remove("multiple_admins_required_for_database_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multiple_admins_required_for_database_deletion"); else _explicitNullProperties?.Remove("multiple_admins_required_for_database_deletion"); } }
+        private bool? _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = default!;
         /// <summary>The name of the organization</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -234,7 +239,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "allow_llm_usage", n => { AllowLlmUsage = n.GetBoolValue(); } },
                 { "billing_email", n => { BillingEmail = n.GetStringValue(); } },
@@ -250,6 +255,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "llm_usage_blocked", n => { LlmUsageBlocked = n.GetBoolValue(); } },
                 { "managed_tenancy", n => { ManagedTenancy = n.GetBoolValue(); } },
                 { "mcp_access_level", n => { McpAccessLevel = n.GetStringValue(); } },
+                { "multiple_admins_required_for_database_deletion", n => { MultipleAdminsRequiredForDatabaseDeletion = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "neki_router_replicas_per_cell_limit", n => { NekiRouterReplicasPerCellLimit = n.GetIntValue(); } },
                 { "payment_info_required", n => { PaymentInfoRequired = n.GetBoolValue(); } },
@@ -283,6 +289,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("llm_usage_blocked", LlmUsageBlocked);
             writer.WriteBoolValue("managed_tenancy", ManagedTenancy);
             writer.WriteStringValue("mcp_access_level", McpAccessLevel);
+            writer.WriteBoolValue("multiple_admins_required_for_database_deletion", MultipleAdminsRequiredForDatabaseDeletion);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("neki_router_replicas_per_cell_limit", NekiRouterReplicasPerCellLimit);
             writer.WriteBoolValue("payment_info_required", PaymentInfoRequired);

@@ -22,7 +22,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PostgresVersionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/postgres-versions?engine={engine}", pathParameters)
+        public PostgresVersionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/postgres-versions{?engine*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PostgresVersionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/postgres-versions?engine={engine}", rawUrl)
+        public PostgresVersionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/postgres-versions{?engine*}", rawUrl)
         {
         }
         /// <summary>
@@ -103,7 +103,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersion
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PostgresVersionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>The database engine to list Postgres versions for.</summary>
+            /// <summary>Filter by database engine. Returns both engines when omitted.</summary>
             [QueryParameter("engine")]
             public global::Soenneker.PlanetScale.OpenApiClient.Models.ListOrganizationPostgresVersionsEngineParameter? Engine { get; set; }
         }

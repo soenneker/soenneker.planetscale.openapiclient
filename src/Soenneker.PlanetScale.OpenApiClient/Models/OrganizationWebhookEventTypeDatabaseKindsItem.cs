@@ -3,21 +3,22 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
-    /// <summary>The verification state of the domain</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum OrganizationSsoSerializerDomainsItemState
+    #pragma warning disable CS1591
+    public enum OrganizationWebhookEventTypeDatabaseKindsItem
+    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "pending")]
+        [EnumMember(Value = "mysql")]
         #pragma warning disable CS1591
-        Pending,
+        Mysql,
         #pragma warning restore CS1591
-        [EnumMember(Value = "verified")]
+        [EnumMember(Value = "postgresql")]
         #pragma warning disable CS1591
-        Verified,
+        Postgresql,
         #pragma warning restore CS1591
-        [EnumMember(Value = "failed")]
+        [EnumMember(Value = "neki")]
         #pragma warning disable CS1591
-        Failed,
+        Neki,
         #pragma warning restore CS1591
     }
 }

@@ -27,6 +27,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("explainable") is { } nullNodeExplainable && nullNodeExplainable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Explainable = null;
             if (parseNode.GetChildNode("fingerprint") is null) { _explicitNullValueFingerprint = default!; _explicitNullProperties?.Remove("fingerprint"); }
             else if (parseNode.GetChildNode("fingerprint") is { } nullNodeFingerprint && nullNodeFingerprint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fingerprint = null;
+            if (parseNode.GetChildNode("formatted_highlighted_sql") is null) { _explicitNullValueFormattedHighlightedSql = default!; _explicitNullProperties?.Remove("formatted_highlighted_sql"); }
+            else if (parseNode.GetChildNode("formatted_highlighted_sql") is { } nullNodeFormattedHighlightedSql && nullNodeFormattedHighlightedSql.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FormattedHighlightedSql = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("ingress_bytes") is null) { _explicitNullValueIngressBytes = default!; _explicitNullProperties?.Remove("ingress_bytes"); }
@@ -104,6 +106,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string Fingerprint { get => _explicitNullValueFingerprint; set { _explicitNullValueFingerprint = value; AdditionalData?.Remove("fingerprint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fingerprint"); else _explicitNullProperties?.Remove("fingerprint"); } }
         private string _explicitNullValueFingerprint = default!;
+#endif
+        /// <summary>Formatted syntax highlighted normalized SQL with line numbers, included for individual query executions</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FormattedHighlightedSql { get => _explicitNullValueFormattedHighlightedSql; set { _explicitNullValueFormattedHighlightedSql = value; AdditionalData?.Remove("formatted_highlighted_sql"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("formatted_highlighted_sql"); else _explicitNullProperties?.Remove("formatted_highlighted_sql"); } }
+        private string? _explicitNullValueFormattedHighlightedSql = default!;
+#nullable restore
+#else
+        public string FormattedHighlightedSql { get => _explicitNullValueFormattedHighlightedSql; set { _explicitNullValueFormattedHighlightedSql = value; AdditionalData?.Remove("formatted_highlighted_sql"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("formatted_highlighted_sql"); else _explicitNullProperties?.Remove("formatted_highlighted_sql"); } }
+        private string _explicitNullValueFormattedHighlightedSql = default!;
 #endif
         /// <summary>The ID of the query</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -269,13 +281,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "egress_bytes", n => { EgressBytes = n.GetIntValue(); } },
                 { "error_message", n => { ErrorMessage = n.GetStringValue(); } },
                 { "explainable", n => { Explainable = n.GetBoolValue(); } },
                 { "fingerprint", n => { Fingerprint = n.GetStringValue(); } },
+                { "formatted_highlighted_sql", n => { FormattedHighlightedSql = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "ingress_bytes", n => { IngressBytes = n.GetIntValue(); } },
                 { "keyspace", n => { Keyspace = n.GetStringValue(); } },
@@ -309,6 +322,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("error_message", ErrorMessage);
             writer.WriteBoolValue("explainable", Explainable);
             writer.WriteStringValue("fingerprint", Fingerprint);
+            writer.WriteStringValue("formatted_highlighted_sql", FormattedHighlightedSql);
             writer.WriteStringValue("id", Id);
             writer.WriteIntValue("ingress_bytes", IngressBytes);
             writer.WriteStringValue("keyspace", Keyspace);
