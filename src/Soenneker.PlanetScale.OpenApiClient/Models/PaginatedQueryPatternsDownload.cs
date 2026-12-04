@@ -56,12 +56,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem>? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem>? _explicitNullValueData = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload>? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload>? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem> _explicitNullValueData = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload> _explicitNullValueData = default!;
 #endif
         /// <summary>Whether there is a next page of results</summary>
         public bool? HasNext { get => _explicitNullValueHasNext; set { _explicitNullValueHasNext = value; AdditionalData?.Remove("has_next"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_next"); else _explicitNullProperties?.Remove("has_next"); } }
@@ -106,7 +106,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             {
                 { "cursor_end", n => { CursorEnd = n.GetStringValue(); } },
                 { "cursor_start", n => { CursorStart = n.GetStringValue(); } },
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload>(global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "has_next", n => { HasNext = n.GetBoolValue(); } },
                 { "has_prev", n => { HasPrev = n.GetBoolValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -121,7 +121,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cursor_end", CursorEnd);
             writer.WriteStringValue("cursor_start", CursorStart);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedQueryPatternsDownloadDataItem>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryPatternsDownload>("data", Data);
             writer.WriteBoolValue("has_next", HasNext);
             writer.WriteBoolValue("has_prev", HasPrev);
             writer.WriteStringValue("type", Type);

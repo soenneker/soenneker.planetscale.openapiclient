@@ -43,12 +43,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem>? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem>? _explicitNullValueData = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest>? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest>? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem> _explicitNullValueData = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest> _explicitNullValueData = default!;
 #endif
         /// <summary>The next page number, or null when this is the last page</summary>
         public int? NextPage { get => _explicitNullValueNextPage; set { _explicitNullValueNextPage = value; AdditionalData?.Remove("next_page"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_page"); else _explicitNullProperties?.Remove("next_page"); } }
@@ -115,7 +115,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "current_page", n => { CurrentPage = n.GetIntValue(); } },
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest>(global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "next_page", n => { NextPage = n.GetIntValue(); } },
                 { "next_page_url", n => { NextPageUrl = n.GetStringValue(); } },
                 { "per_page", n => { PerPage = n.GetIntValue(); } },
@@ -132,7 +132,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("current_page", CurrentPage);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedKeyspaceResizeRequestDataItem>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequest>("data", Data);
             writer.WriteIntValue("next_page", NextPage);
             writer.WriteStringValue("next_page_url", NextPageUrl);
             writer.WriteIntValue("per_page", PerPage);
