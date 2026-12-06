@@ -29,6 +29,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("cost") is { } nullNodeCost && nullNodeCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cost = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("deploy_request_error") is null) { _explicitNullValueDeployRequestError = default!; _explicitNullProperties?.Remove("deploy_request_error"); }
+            else if (parseNode.GetChildNode("deploy_request_error") is { } nullNodeDeployRequestError && nullNodeDeployRequestError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeployRequestError = null;
             if (parseNode.GetChildNode("failure_message") is null) { _explicitNullValueFailureMessage = default!; _explicitNullProperties?.Remove("failure_message"); }
             else if (parseNode.GetChildNode("failure_message") is { } nullNodeFailureMessage && nullNodeFailureMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailureMessage = null;
             if (parseNode.GetChildNode("feedback") is null) { _explicitNullValueFeedback = default!; _explicitNullProperties?.Remove("feedback"); }
@@ -131,6 +133,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
+#endif
+        /// <summary>Why no deploy request could be opened for the migration in the run&apos;s pull request</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DeployRequestError { get => _explicitNullValueDeployRequestError; set { _explicitNullValueDeployRequestError = value; AdditionalData?.Remove("deploy_request_error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_request_error"); else _explicitNullProperties?.Remove("deploy_request_error"); } }
+        private string? _explicitNullValueDeployRequestError = default!;
+#nullable restore
+#else
+        public string DeployRequestError { get => _explicitNullValueDeployRequestError; set { _explicitNullValueDeployRequestError = value; AdditionalData?.Remove("deploy_request_error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_request_error"); else _explicitNullProperties?.Remove("deploy_request_error"); } }
+        private string _explicitNullValueDeployRequestError = default!;
 #endif
         /// <summary>Why the run failed or was cancelled</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -350,7 +362,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(29)
+            return new Dictionary<string, Action<IParseNode>>(30)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunActor.CreateFromDiscriminatorValue); } },
                 { "agent_model", n => { AgentModel = n.GetStringValue(); } },
@@ -358,6 +370,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "branch", n => { Branch = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunBranch>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunBranch.CreateFromDiscriminatorValue); } },
                 { "cost", n => { Cost = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
+                { "deploy_request_error", n => { DeployRequestError = n.GetStringValue(); } },
                 { "failure_message", n => { FailureMessage = n.GetStringValue(); } },
                 { "feedback", n => { Feedback = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackProperty.CreateFromDiscriminatorValue); } },
                 { "feedback_requested", n => { FeedbackRequested = n.GetBoolValue(); } },
@@ -396,6 +409,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunBranch>("branch", Branch);
             writer.WriteStringValue("cost", Cost);
             writer.WriteStringValue("created_at", CreatedAt);
+            writer.WriteStringValue("deploy_request_error", DeployRequestError);
             writer.WriteStringValue("failure_message", FailureMessage);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackProperty>("feedback", Feedback);
             writer.WriteBoolValue("feedback_requested", FeedbackRequested);
