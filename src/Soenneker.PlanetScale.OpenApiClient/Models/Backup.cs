@@ -129,8 +129,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public bool? Emergency { get => _explicitNullValueEmergency; set { _explicitNullValueEmergency = value; AdditionalData?.Remove("emergency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emergency"); else _explicitNullProperties?.Remove("emergency"); } }
         private bool? _explicitNullValueEmergency = default!;
         /// <summary>The tablet type a MySQL clone backup was taken from</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource? EmergencySource { get => _explicitNullValueEmergencySource; set { _explicitNullValueEmergencySource = value; AdditionalData?.Remove("emergency_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emergency_source"); else _explicitNullProperties?.Remove("emergency_source"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource? _explicitNullValueEmergencySource = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource EmergencySource { get => _explicitNullValueEmergencySource; set { _explicitNullValueEmergencySource = value; AdditionalData?.Remove("emergency_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emergency_source"); else _explicitNullProperties?.Remove("emergency_source"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource _explicitNullValueEmergencySource = default!;
+#endif
         /// <summary>The estimated storage cost of the backup</summary>
         public double? EstimatedStorageCost { get => _explicitNullValueEstimatedStorageCost; set { _explicitNullValueEstimatedStorageCost = value; AdditionalData?.Remove("estimated_storage_cost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("estimated_storage_cost"); else _explicitNullProperties?.Remove("estimated_storage_cost"); } }
         private double? _explicitNullValueEstimatedStorageCost = default!;
@@ -254,7 +261,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "database_branch", n => { DatabaseBranch = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupDatabaseBranch>(global::Soenneker.PlanetScale.OpenApiClient.Models.BackupDatabaseBranch.CreateFromDiscriminatorValue); } },
                 { "deleted_at", n => { DeletedAt = n.GetStringValue(); } },
                 { "emergency", n => { Emergency = n.GetBoolValue(); } },
-                { "emergency_source", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEmergencySource = default; _explicitNullProperties?.Remove("emergency_source"); AdditionalData["emergency_source"] = unknown; } else { EmergencySource = parsed; AdditionalData.Remove("emergency_source"); } } },
+                { "emergency_source", n => { EmergencySource = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource>(global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource.CreateFromDiscriminatorValue); } },
                 { "estimated_storage_cost", n => { EstimatedStorageCost = n.GetDoubleValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -285,7 +292,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupDatabaseBranch>("database_branch", DatabaseBranch);
             writer.WriteStringValue("deleted_at", DeletedAt);
             writer.WriteBoolValue("emergency", Emergency);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource>("emergency_source", EmergencySource);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupEmergencySource>("emergency_source", EmergencySource);
             writer.WriteDoubleValue("estimated_storage_cost", EstimatedStorageCost);
             writer.WriteStringValue("expires_at", ExpiresAt);
             writer.WriteStringValue("id", Id);

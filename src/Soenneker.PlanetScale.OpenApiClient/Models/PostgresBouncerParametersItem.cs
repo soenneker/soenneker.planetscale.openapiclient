@@ -195,9 +195,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether the parameter is required</summary>
         public bool? Required { get => _explicitNullValueRequired; set { _explicitNullValueRequired = value; AdditionalData?.Remove("required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required"); else _explicitNullProperties?.Remove("required"); } }
         private bool? _explicitNullValueRequired = default!;
-        /// <summary>The update required before the extension can be used</summary>
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterRequiresUpdate? RequiresUpdate { get => _explicitNullValueRequiresUpdate; set { _explicitNullValueRequiresUpdate = value; AdditionalData?.Remove("requires_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_update"); else _explicitNullProperties?.Remove("requires_update"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterRequiresUpdate? _explicitNullValueRequiresUpdate = default!;
+        /// <summary>The update required before the parameter can be configured</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate? RequiresUpdate { get => _explicitNullValueRequiresUpdate; set { _explicitNullValueRequiresUpdate = value; AdditionalData?.Remove("requires_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_update"); else _explicitNullProperties?.Remove("requires_update"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate? _explicitNullValueRequiresUpdate = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate RequiresUpdate { get => _explicitNullValueRequiresUpdate; set { _explicitNullValueRequiresUpdate = value; AdditionalData?.Remove("requires_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_update"); else _explicitNullProperties?.Remove("requires_update"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate _explicitNullValueRequiresUpdate = default!;
+#endif
         /// <summary>Whether processes require a server restart after the parameter changes</summary>
         public bool? Restart { get => _explicitNullValueRestart; set { _explicitNullValueRestart = value; AdditionalData?.Remove("restart"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restart"); else _explicitNullProperties?.Remove("restart"); } }
         private bool? _explicitNullValueRestart = default!;
@@ -283,7 +290,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "options", n => { Options = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "parameter_type", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemParameterType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueParameterType = default; _explicitNullProperties?.Remove("parameter_type"); AdditionalData["parameter_type"] = unknown; } else { ParameterType = parsed; AdditionalData.Remove("parameter_type"); } } },
                 { "required", n => { Required = n.GetBoolValue(); } },
-                { "requires_update", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterRequiresUpdate>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequiresUpdate = default; _explicitNullProperties?.Remove("requires_update"); AdditionalData["requires_update"] = unknown; } else { RequiresUpdate = parsed; AdditionalData.Remove("requires_update"); } } },
+                { "requires_update", n => { RequiresUpdate = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate.CreateFromDiscriminatorValue); } },
                 { "restart", n => { Restart = n.GetBoolValue(); } },
                 { "units", n => { Units = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
@@ -315,7 +322,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("options", Options);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemParameterType>("parameter_type", ParameterType);
             writer.WriteBoolValue("required", Required);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterRequiresUpdate>("requires_update", RequiresUpdate);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerParametersItemRequiresUpdate>("requires_update", RequiresUpdate);
             writer.WriteBoolValue("restart", Restart);
             writer.WriteCollectionOfPrimitiveValues<string>("units", Units);
             writer.WriteStringValue("updated_at", UpdatedAt);

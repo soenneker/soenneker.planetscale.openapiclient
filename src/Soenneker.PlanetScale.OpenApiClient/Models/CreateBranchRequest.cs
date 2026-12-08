@@ -91,7 +91,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether deletion protection is enabled for the branch</summary>
         public bool? DeletionProtected { get => _explicitNullValueDeletionProtected; set { _explicitNullValueDeletionProtected = value; AdditionalData?.Remove("deletion_protected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletion_protected"); else _explicitNullProperties?.Remove("deletion_protected"); } }
         private bool? _explicitNullValueDeletionProtected = default!;
-        /// <summary>Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when create_database_if_missing creates the database; for an existing database, it must match the database&apos;s key.</summary>
+        /// <summary>Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. Used when create_database_if_missing creates the database; for an existing database, it must match the database&apos;s key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }

@@ -47,7 +47,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string ClusterSize { get => _explicitNullValueClusterSize; set { _explicitNullValueClusterSize = value; AdditionalData?.Remove("cluster_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cluster_size"); else _explicitNullProperties?.Remove("cluster_size"); } }
         private string _explicitNullValueClusterSize = default!;
 #endif
-        /// <summary>Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. It encrypts backups and EBS volumes (on Metal, backups only) and can&apos;t be changed after creation.</summary>
+        /// <summary>Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. It encrypts backups and EBS volumes (on Metal, backups only) and can&apos;t be changed after creation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EncryptionKeyId { get => _explicitNullValueEncryptionKeyId; set { _explicitNullValueEncryptionKeyId = value; AdditionalData?.Remove("encryption_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encryption_key_id"); else _explicitNullProperties?.Remove("encryption_key_id"); } }

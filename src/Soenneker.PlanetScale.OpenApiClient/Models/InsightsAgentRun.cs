@@ -211,8 +211,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public int? Number { get => _explicitNullValueNumber; set { _explicitNullValueNumber = value; AdditionalData?.Remove("number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("number"); else _explicitNullProperties?.Remove("number"); } }
         private int? _explicitNullValueNumber = default!;
         /// <summary>What a completed run produced: changed code, branch tuning suggestions, or no change</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome? Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome? _explicitNullValueOutcome = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome _explicitNullValueOutcome = default!;
+#endif
         /// <summary>The pull_request property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -379,7 +386,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "html_url", n => { HtmlUrl = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetIntValue(); } },
-                { "outcome", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOutcome = default; _explicitNullProperties?.Remove("outcome"); AdditionalData["outcome"] = unknown; } else { Outcome = parsed; AdditionalData.Remove("outcome"); } } },
+                { "outcome", n => { Outcome = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome.CreateFromDiscriminatorValue); } },
                 { "pull_request", n => { PullRequest = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequest>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequest.CreateFromDiscriminatorValue); } },
                 { "query_patterns", n => { QueryPatterns = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunQueryPatternsItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunQueryPatternsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "repository", n => { Repository = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunRepositoryProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunRepositoryProperty.CreateFromDiscriminatorValue); } },
@@ -418,7 +425,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("html_url", HtmlUrl);
             writer.WriteStringValue("id", Id);
             writer.WriteIntValue("number", Number);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome>("outcome", Outcome);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome>("outcome", Outcome);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequest>("pull_request", PullRequest);
             writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunQueryPatternsItem>("query_patterns", QueryPatterns);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunRepositoryProperty>("repository", Repository);

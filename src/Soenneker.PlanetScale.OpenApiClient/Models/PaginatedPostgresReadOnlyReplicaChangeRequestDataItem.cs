@@ -257,8 +257,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public int? StorageThroughputMibs { get => _explicitNullValueStorageThroughputMibs; set { _explicitNullValueStorageThroughputMibs = value; AdditionalData?.Remove("storage_throughput_mibs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_throughput_mibs"); else _explicitNullProperties?.Remove("storage_throughput_mibs"); } }
         private int? _explicitNullValueStorageThroughputMibs = default!;
         /// <summary>The new storage type</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType? StorageType { get => _explicitNullValueStorageType; set { _explicitNullValueStorageType = value; AdditionalData?.Remove("storage_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_type"); else _explicitNullProperties?.Remove("storage_type"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType? _explicitNullValueStorageType = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType StorageType { get => _explicitNullValueStorageType; set { _explicitNullValueStorageType = value; AdditionalData?.Remove("storage_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_type"); else _explicitNullProperties?.Remove("storage_type"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType _explicitNullValueStorageType = default!;
+#endif
         /// <summary>When the change request was last updated</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -322,7 +329,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "storage_autoscaling", n => { StorageAutoscaling = n.GetBoolValue(); } },
                 { "storage_iops", n => { StorageIops = n.GetIntValue(); } },
                 { "storage_throughput_mibs", n => { StorageThroughputMibs = n.GetIntValue(); } },
-                { "storage_type", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStorageType = default; _explicitNullProperties?.Remove("storage_type"); AdditionalData["storage_type"] = unknown; } else { StorageType = parsed; AdditionalData.Remove("storage_type"); } } },
+                { "storage_type", n => { StorageType = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
         }
@@ -361,7 +368,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("storage_autoscaling", StorageAutoscaling);
             writer.WriteIntValue("storage_iops", StorageIops);
             writer.WriteIntValue("storage_throughput_mibs", StorageThroughputMibs);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType>("storage_type", StorageType);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType>("storage_type", StorageType);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

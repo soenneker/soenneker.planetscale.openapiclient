@@ -55,8 +55,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyRating? Rating { get => _explicitNullValueRating; set { _explicitNullValueRating = value; AdditionalData?.Remove("rating"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rating"); else _explicitNullProperties?.Remove("rating"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyRating? _explicitNullValueRating = default!;
         /// <summary>Why the run was not useful</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason? Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason? _explicitNullValueReason = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason _explicitNullValueReason = default!;
+#endif
         /// <summary>When the feedback was last changed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,7 +104,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "rating", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyRating>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRating = default; _explicitNullProperties?.Remove("rating"); AdditionalData["rating"] = unknown; } else { Rating = parsed; AdditionalData.Remove("rating"); } } },
-                { "reason", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueReason = default; _explicitNullProperties?.Remove("reason"); AdditionalData["reason"] = unknown; } else { Reason = parsed; AdditionalData.Remove("reason"); } } },
+                { "reason", n => { Reason = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
         }
@@ -111,7 +118,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("note", Note);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyRating>("rating", Rating);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason>("reason", Reason);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackPropertyReason>("reason", Reason);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

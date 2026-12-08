@@ -450,8 +450,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousStorage _explicitNullValuePreviousStorage = default!;
 #endif
         /// <summary>The previous type of server the bouncer targets</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget? PreviousTarget { get => _explicitNullValuePreviousTarget; set { _explicitNullValuePreviousTarget = value; AdditionalData?.Remove("previous_target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_target"); else _explicitNullProperties?.Remove("previous_target"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget? _explicitNullValuePreviousTarget = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget PreviousTarget { get => _explicitNullValuePreviousTarget; set { _explicitNullValuePreviousTarget = value; AdditionalData?.Remove("previous_target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_target"); else _explicitNullProperties?.Remove("previous_target"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget _explicitNullValuePreviousTarget = default!;
+#endif
         /// <summary>The previous target average CPU utilization percentage</summary>
         public int? PreviousTargetCpuUtilization { get => _explicitNullValuePreviousTargetCpuUtilization; set { _explicitNullValuePreviousTargetCpuUtilization = value; AdditionalData?.Remove("previous_target_cpu_utilization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_target_cpu_utilization"); else _explicitNullProperties?.Remove("previous_target_cpu_utilization"); } }
         private int? _explicitNullValuePreviousTargetCpuUtilization = default!;
@@ -508,8 +515,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestStorage _explicitNullValueStorage = default!;
 #endif
         /// <summary>The type of server the bouncer targets</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget? _explicitNullValueTarget = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget _explicitNullValueTarget = default!;
+#endif
         /// <summary>The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70</summary>
         public int? TargetCpuUtilization { get => _explicitNullValueTargetCpuUtilization; set { _explicitNullValueTargetCpuUtilization = value; AdditionalData?.Remove("target_cpu_utilization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_cpu_utilization"); else _explicitNullProperties?.Remove("target_cpu_utilization"); } }
         private int? _explicitNullValueTargetCpuUtilization = default!;
@@ -615,7 +629,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "previous_router_size_display_name", n => { PreviousRouterSizeDisplayName = n.GetStringValue(); } },
                 { "previous_shards", n => { PreviousShards = n.GetIntValue(); } },
                 { "previous_storage", n => { PreviousStorage = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousStorage>(global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousStorage.CreateFromDiscriminatorValue); } },
-                { "previous_target", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePreviousTarget = default; _explicitNullProperties?.Remove("previous_target"); AdditionalData["previous_target"] = unknown; } else { PreviousTarget = parsed; AdditionalData.Remove("previous_target"); } } },
+                { "previous_target", n => { PreviousTarget = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget>(global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget.CreateFromDiscriminatorValue); } },
                 { "previous_target_cpu_utilization", n => { PreviousTargetCpuUtilization = n.GetIntValue(); } },
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
                 { "replicas_per_cell", n => { ReplicasPerCell = n.GetIntValue(); } },
@@ -625,7 +639,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "started_at", n => { StartedAt = n.GetStringValue(); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
                 { "storage", n => { Storage = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestStorage>(global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestStorage.CreateFromDiscriminatorValue); } },
-                { "target", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTarget = default; _explicitNullProperties?.Remove("target"); AdditionalData["target"] = unknown; } else { Target = parsed; AdditionalData.Remove("target"); } } },
+                { "target", n => { Target = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget>(global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget.CreateFromDiscriminatorValue); } },
                 { "target_cpu_utilization", n => { TargetCpuUtilization = n.GetIntValue(); } },
                 { "target_id", n => { TargetId = n.GetStringValue(); } },
                 { "target_name", n => { TargetName = n.GetStringValue(); } },
@@ -682,7 +696,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("previous_router_size_display_name", PreviousRouterSizeDisplayName);
             writer.WriteIntValue("previous_shards", PreviousShards);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousStorage>("previous_storage", PreviousStorage);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget>("previous_target", PreviousTarget);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestPreviousTarget>("previous_target", PreviousTarget);
             writer.WriteIntValue("previous_target_cpu_utilization", PreviousTargetCpuUtilization);
             writer.WriteIntValue("replicas", Replicas);
             writer.WriteIntValue("replicas_per_cell", ReplicasPerCell);
@@ -692,7 +706,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("started_at", StartedAt);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestState>("state", State);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestStorage>("storage", Storage);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget>("target", Target);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTarget>("target", Target);
             writer.WriteIntValue("target_cpu_utilization", TargetCpuUtilization);
             writer.WriteStringValue("target_id", TargetId);
             writer.WriteStringValue("target_name", TargetName);

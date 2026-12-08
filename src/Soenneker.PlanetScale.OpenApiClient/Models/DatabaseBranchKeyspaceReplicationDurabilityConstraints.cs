@@ -24,8 +24,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The replication durability strategy</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy? Strategy { get => _explicitNullValueStrategy; set { _explicitNullValueStrategy = value; AdditionalData?.Remove("strategy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("strategy"); else _explicitNullProperties?.Remove("strategy"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy? _explicitNullValueStrategy = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy Strategy { get => _explicitNullValueStrategy; set { _explicitNullValueStrategy = value; AdditionalData?.Remove("strategy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("strategy"); else _explicitNullProperties?.Remove("strategy"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy _explicitNullValueStrategy = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraints"/> and sets the default values.
         /// </summary>
@@ -51,7 +58,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "strategy", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStrategy = default; _explicitNullProperties?.Remove("strategy"); AdditionalData["strategy"] = unknown; } else { Strategy = parsed; AdditionalData.Remove("strategy"); } } },
+                { "strategy", n => { Strategy = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy>(global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -61,7 +68,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy>("strategy", Strategy);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy>("strategy", Strategy);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -77,8 +77,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionParametersItem> _explicitNullValueParameters = default!;
 #endif
         /// <summary>The update required before the extension can be used</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate? RequiresUpdate { get => _explicitNullValueRequiresUpdate; set { _explicitNullValueRequiresUpdate = value; AdditionalData?.Remove("requires_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_update"); else _explicitNullProperties?.Remove("requires_update"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate? _explicitNullValueRequiresUpdate = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate RequiresUpdate { get => _explicitNullValueRequiresUpdate; set { _explicitNullValueRequiresUpdate = value; AdditionalData?.Remove("requires_update"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requires_update"); else _explicitNullProperties?.Remove("requires_update"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate _explicitNullValueRequiresUpdate = default!;
+#endif
         /// <summary>The URL of the extension</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,7 +127,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "internal", n => { Internal = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "parameters", n => { Parameters = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionParametersItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionParametersItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "requires_update", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequiresUpdate = default; _explicitNullProperties?.Remove("requires_update"); AdditionalData["requires_update"] = unknown; } else { RequiresUpdate = parsed; AdditionalData.Remove("requires_update"); } } },
+                { "requires_update", n => { RequiresUpdate = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate>(global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate.CreateFromDiscriminatorValue); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -137,7 +144,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("internal", Internal);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionParametersItem>("parameters", Parameters);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate>("requires_update", RequiresUpdate);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiExtensionRequiresUpdate>("requires_update", RequiresUpdate);
             writer.WriteStringValue("url", Url);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

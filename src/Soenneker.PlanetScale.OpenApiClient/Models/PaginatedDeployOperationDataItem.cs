@@ -140,8 +140,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private string _explicitNullValueLockedTable = default!;
 #endif
         /// <summary>The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase? LockFailurePhase { get => _explicitNullValueLockFailurePhase; set { _explicitNullValueLockFailurePhase = value; AdditionalData?.Remove("lock_failure_phase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_failure_phase"); else _explicitNullProperties?.Remove("lock_failure_phase"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase? _explicitNullValueLockFailurePhase = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase LockFailurePhase { get => _explicitNullValueLockFailurePhase; set { _explicitNullValueLockFailurePhase = value; AdditionalData?.Remove("lock_failure_phase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_failure_phase"); else _explicitNullProperties?.Remove("lock_failure_phase"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase _explicitNullValueLockFailurePhase = default!;
+#endif
         /// <summary>The operation name of the deploy operation</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -257,7 +264,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "eta_seconds", n => { EtaSeconds = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "keyspace_name", n => { KeyspaceName = n.GetStringValue(); } },
-                { "lock_failure_phase", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLockFailurePhase = default; _explicitNullProperties?.Remove("lock_failure_phase"); AdditionalData["lock_failure_phase"] = unknown; } else { LockFailurePhase = parsed; AdditionalData.Remove("lock_failure_phase"); } } },
+                { "lock_failure_phase", n => { LockFailurePhase = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase.CreateFromDiscriminatorValue); } },
                 { "locked_table", n => { LockedTable = n.GetStringValue(); } },
                 { "operation_name", n => { OperationName = n.GetStringValue(); } },
                 { "progress_percentage", n => { ProgressPercentage = n.GetDoubleValue(); } },
@@ -288,7 +295,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("keyspace_name", KeyspaceName);
             writer.WriteStringValue("locked_table", LockedTable);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase>("lock_failure_phase", LockFailurePhase);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedDeployOperationDataItemLockFailurePhase>("lock_failure_phase", LockFailurePhase);
             writer.WriteStringValue("operation_name", OperationName);
             writer.WriteDoubleValue("progress_percentage", ProgressPercentage);
             writer.WriteCollectionOfPrimitiveValues<string>("removed_foreign_key_names", RemovedForeignKeyNames);

@@ -99,8 +99,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private string _explicitNullValueFailureDetail = default!;
 #endif
         /// <summary>The stable failure reason when failed</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason? FailureReason { get => _explicitNullValueFailureReason; set { _explicitNullValueFailureReason = value; AdditionalData?.Remove("failure_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failure_reason"); else _explicitNullProperties?.Remove("failure_reason"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason? _explicitNullValueFailureReason = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason FailureReason { get => _explicitNullValueFailureReason; set { _explicitNullValueFailureReason = value; AdditionalData?.Remove("failure_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failure_reason"); else _explicitNullProperties?.Remove("failure_reason"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason _explicitNullValueFailureReason = default!;
+#endif
         /// <summary>The filters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -220,7 +227,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "expired", n => { Expired = n.GetBoolValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetStringValue(); } },
                 { "failure_detail", n => { FailureDetail = n.GetStringValue(); } },
-                { "failure_reason", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFailureReason = default; _explicitNullProperties?.Remove("failure_reason"); AdditionalData["failure_reason"] = unknown; } else { FailureReason = parsed; AdditionalData.Remove("failure_reason"); } } },
+                { "failure_reason", n => { FailureReason = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason>(global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason.CreateFromDiscriminatorValue); } },
                 { "filters", n => { Filters = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFilters>(global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFilters.CreateFromDiscriminatorValue); } },
                 { "finished_at", n => { FinishedAt = n.GetStringValue(); } },
                 { "format", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFormat = default; _explicitNullProperties?.Remove("format"); AdditionalData["format"] = unknown; } else { Format = parsed; AdditionalData.Remove("format"); } } },
@@ -246,7 +253,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("expired", Expired);
             writer.WriteStringValue("expires_at", ExpiresAt);
             writer.WriteStringValue("failure_detail", FailureDetail);
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason>("failure_reason", FailureReason);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFailureReason>("failure_reason", FailureReason);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFilters>("filters", Filters);
             writer.WriteStringValue("finished_at", FinishedAt);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExportFormat>("format", Format);
