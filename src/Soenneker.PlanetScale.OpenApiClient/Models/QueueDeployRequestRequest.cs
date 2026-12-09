@@ -19,6 +19,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("instant_ddl") is null) { _explicitNullValueInstantDdl = default!; _explicitNullProperties?.Remove("instant_ddl"); }
             else if (parseNode.GetChildNode("instant_ddl") is { } nullNodeInstantDdl && nullNodeInstantDdl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstantDdl = null;
+            if (parseNode.GetChildNode("strategy") is null) { _explicitNullValueStrategy = default!; _explicitNullProperties?.Remove("strategy"); }
+            else if (parseNode.GetChildNode("strategy") is { } nullNodeStrategy && nullNodeStrategy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Strategy = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -26,6 +28,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not to deploy the request with instant DDL. Defaults to false.</summary>
         public bool? InstantDdl { get => _explicitNullValueInstantDdl; set { _explicitNullValueInstantDdl = value; AdditionalData?.Remove("instant_ddl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instant_ddl"); else _explicitNullProperties?.Remove("instant_ddl"); } }
         private bool? _explicitNullValueInstantDdl = default!;
+        /// <summary>Deployment strategy: serial joins the deploy queue; parallel runs outside the queue. Defaults to serial.</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.QueueDeployRequestRequestStrategy? Strategy { get => _explicitNullValueStrategy; set { _explicitNullValueStrategy = value; AdditionalData?.Remove("strategy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("strategy"); else _explicitNullProperties?.Remove("strategy"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.QueueDeployRequestRequestStrategy? _explicitNullValueStrategy = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.QueueDeployRequestRequest"/> and sets the default values.
         /// </summary>
@@ -52,6 +57,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "instant_ddl", n => { InstantDdl = n.GetBoolValue(); } },
+                { "strategy", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.QueueDeployRequestRequestStrategy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStrategy = default; _explicitNullProperties?.Remove("strategy"); AdditionalData["strategy"] = unknown; } else { Strategy = parsed; AdditionalData.Remove("strategy"); } } },
             };
         }
         /// <summary>
@@ -62,6 +68,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("instant_ddl", InstantDdl);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.QueueDeployRequestRequestStrategy>("strategy", Strategy);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

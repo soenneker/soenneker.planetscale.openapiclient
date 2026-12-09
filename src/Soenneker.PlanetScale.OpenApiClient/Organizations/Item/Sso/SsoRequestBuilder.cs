@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.PlanetScale.OpenApiClient.Models;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Configure;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.DirectoryNamespace;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains;
@@ -20,6 +21,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SsoRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The changes property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes.ChangesRequestBuilder Changes
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes.ChangesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The configure property</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Configure.ConfigureRequestBuilder Configure
         {
