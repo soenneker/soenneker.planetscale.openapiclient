@@ -22,7 +22,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChangesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/sso/changes{?ending_before*,kind*,limit*,starting_after*,user_id*}", pathParameters)
+        public ChangesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/sso/changes{?ending_before*,exclude_no_changes*,kind*,limit*,starting_after*,user_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChangesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/sso/changes{?ending_before*,kind*,limit*,starting_after*,user_id*}", rawUrl)
+        public ChangesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/sso/changes{?ending_before*,exclude_no_changes*,kind*,limit*,starting_after*,user_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -95,6 +95,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes
             [QueryParameter("ending_before")]
             public string EndingBefore { get; set; }
 #endif
+            /// <summary>Leave out syncs that changed nothing (`no_changes` is true)</summary>
+            [QueryParameter("exclude_no_changes")]
+            public bool? ExcludeNoChanges { get; set; }
             /// <summary>Only role changes or only team changes</summary>
             [QueryParameter("kind")]
             public global::Soenneker.PlanetScale.OpenApiClient.Models.ListOrganizationSsoChangesKindParameter? Kind { get; set; }

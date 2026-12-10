@@ -459,7 +459,7 @@
           "Authentication attempts"
         ],
         "summary": "Create an auth attempt export",
-        "description": "Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "description": "Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_auth_attempts\u0060 |",
         "operationId": "CreateAuthAttemptExport",
         "parameters": [
           {
@@ -524,6 +524,11 @@
         },
         "security": [
           {
+            "oauth2": [
+              "organization:read_auth_attempts"
+            ]
+          },
+          {
             "service_token": [
               "read_auth_attempts"
             ]
@@ -537,7 +542,7 @@
           "Authentication attempts"
         ],
         "summary": "Get an auth attempt export status",
-        "description": "Returns export status. Pending and running exports include Retry-After: 5 seconds.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "description": "Returns export status. Pending and running exports include Retry-After: 5 seconds.\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_auth_attempts\u0060 |",
         "operationId": "GetAuthAttemptExportStatus",
         "parameters": [
           {
@@ -594,6 +599,11 @@
         },
         "security": [
           {
+            "oauth2": [
+              "organization:read_auth_attempts"
+            ]
+          },
+          {
             "service_token": [
               "read_auth_attempts"
             ]
@@ -607,7 +617,7 @@
           "Authentication attempts"
         ],
         "summary": "Download an auth attempt export",
-        "description": "Redirects to a service URL.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "description": "Redirects to a service URL.\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_auth_attempts\u0060 |",
         "operationId": "DownloadAuthAttemptExport",
         "parameters": [
           {
@@ -657,6 +667,11 @@
         },
         "security": [
           {
+            "oauth2": [
+              "organization:read_auth_attempts"
+            ]
+          },
+          {
             "service_token": [
               "read_auth_attempts"
             ]
@@ -670,7 +685,7 @@
           "Authentication attempts"
         ],
         "summary": "Stream auth attempts",
-        "description": "Streams auth attempts in the order they were recorded as newline-delimited JSON (application/x-ndjson). Each row includes a stable id for de-duplication. The final line is {\u0022next_cursor\u0022, \u0022has_more\u0022}; pass next_cursor as cursor to continue, and wait before polling again when has_more is false. A response that ends without that line was interrupted; discard it and retry with the same cursor. Rows become visible about a minute after they are recorded. Each caller can make 5 requests per minute per organization.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n",
+        "description": "Streams auth attempts in the order they were recorded as newline-delimited JSON (application/x-ndjson). Each row includes a stable id for de-duplication. The final line is {\u0022next_cursor\u0022, \u0022has_more\u0022}; pass next_cursor as cursor to continue, and wait before polling again when has_more is false. A response that ends without that line was interrupted; discard it and retry with the same cursor. Rows become visible about a minute after they are recorded. Each caller can make 5 requests per minute per organization.\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_auth_attempts\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_auth_attempts\u0060 |",
         "operationId": "ListAuthAttempts",
         "parameters": [
           {
@@ -731,6 +746,11 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "organization:read_auth_attempts"
+            ]
+          },
           {
             "service_token": [
               "read_auth_attempts"
@@ -2886,7 +2906,7 @@
           "Database branches"
         ],
         "summary": "List branches",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060, \u0060delete_branch\u0060, \u0060create_branch\u0060, \u0060connect_production_branch\u0060, \u0060connect_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_branches\u0060 |\n| Database | \u0060read_branches\u0060 |\n| Branch | \u0060read_branch\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060, \u0060delete_branch\u0060, \u0060create_branch\u0060, \u0060connect_production_branch\u0060, \u0060connect_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_branches\u0060 |\n| Database | \u0060read_branches\u0060 |",
         "operationId": "ListBranches",
         "parameters": [
           {
@@ -2989,11 +3009,6 @@
           }
         },
         "security": [
-          {
-            "oauth2": [
-              "branch:read_branch"
-            ]
-          },
           {
             "oauth2": [
               "database:read_branches"
@@ -6832,7 +6847,7 @@
           "Database branches"
         ],
         "summary": "Change a branch cluster configuration",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_databases\u0060 |\n| Database | \u0060write_database\u0060 |",
         "operationId": "UpdateBranchClusterConfig",
         "parameters": [
           {
@@ -6896,6 +6911,16 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
           {
             "service_token": [
               "write_database"
@@ -7045,7 +7070,7 @@
           "Branch config changes"
         ],
         "summary": "Create a branch config change request",
-        "description": "Creates a draft change to the VTGate parameters of a branch. Nothing is applied until the draft is submitted with the \u0022submit_branch_config_change_requests\u0022 endpoint.\nA branch can have one unfinished VTGate change at a time. Use the \u0022list_branch_vitess_parameters\u0022 endpoint to see the parameters you can change.\n\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "Creates a draft change to the VTGate parameters of a branch. Nothing is applied until the draft is submitted with the \u0022submit_branch_config_change_requests\u0022 endpoint.\nA branch can have one unfinished VTGate change at a time. Use the \u0022list_branch_vitess_parameters\u0022 endpoint to see the parameters you can change.\n\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "CreateBranchConfigChangeRequest",
         "parameters": [
           {
@@ -7128,6 +7153,31 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
+          {
             "service_token": [
               "create_branch"
             ]
@@ -7141,7 +7191,7 @@
           "Branch config changes"
         ],
         "summary": "Submit draft config change requests",
-        "description": "Submits draft config change requests for the branch and its keyspaces together. Each ID must belong to a draft created with the \u0022create_branch_config_change_request\u0022 or \u0022create_keyspace_config_change_request\u0022 endpoint.\nIf any draft fails validation, none of them are submitted.\n\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "Submits draft config change requests for the branch and its keyspaces together. Each ID must belong to a draft created with the \u0022create_branch_config_change_request\u0022 or \u0022create_keyspace_config_change_request\u0022 endpoint.\nIf any draft fails validation, none of them are submitted.\n\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "SubmitBranchConfigChangeRequests",
         "parameters": [
           {
@@ -7212,6 +7262,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
           {
             "service_token": [
               "create_branch"
@@ -7344,7 +7419,7 @@
           "Branch config changes"
         ],
         "summary": "Cancel a draft or pending branch config change request",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "CancelBranchConfigChangeRequest",
         "parameters": [
           {
@@ -7408,6 +7483,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
           {
             "service_token": [
               "create_branch"
@@ -9855,7 +9955,7 @@
           "Data topology"
         ],
         "summary": "Set the data topology for a Neki branch",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_branch_vschema\u0060, \u0060write_production_branch_vschema\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_branch_vschema\u0060, \u0060write_production_branch_vschema\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_branch_vschemas\u0060, \u0060write_production_branch_vschemas\u0060 |\n| Database | \u0060write_branch_vschemas\u0060, \u0060write_production_branch_vschemas\u0060 |\n| Branch | \u0060write_vschema\u0060 |",
         "operationId": "UpdateDataTopology",
         "parameters": [
           {
@@ -9926,6 +10026,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:write_vschema"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:write_branch_vschemas"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:write_production_branch_vschemas"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_branch_vschemas"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_production_branch_vschemas"
+            ]
+          },
           {
             "service_token": [
               "write_branch_vschema"
@@ -11394,6 +11519,30 @@
             "description": "Only return runs for the schema recommendation with this number",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Only return runs in one of these states",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ListInsightsAgentRunsStateParameterItem"
+              }
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "description": "Only return completed runs with one of these outcomes. Runs that are not completed are not filtered by outcome",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ListInsightsAgentRunsOutcomeParameterItem"
+              }
             }
           },
           {
@@ -14012,7 +14161,7 @@
           "Keyspaces"
         ],
         "summary": "Create a keyspace",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "CreateKeyspace",
         "parameters": [
           {
@@ -14083,6 +14232,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
           {
             "service_token": [
               "create_branch"
@@ -14195,7 +14369,7 @@
           "Keyspaces"
         ],
         "summary": "Configure keyspace settings",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "UpdateKeyspace",
         "parameters": [
           {
@@ -14276,6 +14450,31 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
+          {
             "service_token": [
               "create_branch"
             ]
@@ -14287,7 +14486,7 @@
           "Keyspaces"
         ],
         "summary": "Delete a keyspace",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060delete_branch\u0060, \u0060delete_production_branch\u0060\n\n",
+        "description": "Deletes a keyspace, or requests approval when deletion requires a second\nuser. Another request, from a second user, approves the pending deletion\nand deletes the keyspace.\n\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060delete_branch\u0060, \u0060delete_production_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060delete_branch_keyspaces\u0060, \u0060delete_production_branch_keyspaces\u0060 |\n| Database | \u0060delete_branch_keyspaces\u0060, \u0060delete_production_branch_keyspaces\u0060 |\n| Branch | \u0060delete_branch_keyspace\u0060 |",
         "operationId": "DeleteKeyspace",
         "parameters": [
           {
@@ -14348,9 +14547,55 @@
           },
           "204": {
             "description": "Delete a keyspace"
+          },
+          "202": {
+            "description": "Returns a pending keyspace deletion request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequest"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns a pending keyspace deletion request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRequest"
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:delete_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:delete_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:delete_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:delete_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:delete_production_branch_keyspaces"
+            ]
+          },
           {
             "service_token": [
               "delete_branch"
@@ -14370,7 +14615,7 @@
           "Keyspace approval requests"
         ],
         "summary": "List approval requests",
-        "description": "List the open requests to delete a keyspace\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060\n\n",
+        "description": "List the open requests to delete a keyspace\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_branches\u0060 |\n| Database | \u0060read_branches\u0060 |\n| Branch | \u0060read_branch\u0060 |",
         "operationId": "ListKeyspaceApprovalRequests",
         "parameters": [
           {
@@ -14460,6 +14705,21 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
             "service_token": [
               "read_branch"
             ]
@@ -14474,7 +14734,7 @@
           "Keyspace approval requests"
         ],
         "summary": "Cancel a request",
-        "description": "The requester or a database admin can cancel a request\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060delete_branch\u0060, \u0060delete_production_branch\u0060\n\n",
+        "description": "The requester or a database admin can cancel a request\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060delete_branch\u0060, \u0060delete_production_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060delete_branch_keyspaces\u0060, \u0060delete_production_branch_keyspaces\u0060 |\n| Database | \u0060delete_branch_keyspaces\u0060, \u0060delete_production_branch_keyspaces\u0060 |\n| Branch | \u0060delete_branch_keyspace\u0060 |",
         "operationId": "CancelKeyspaceApprovalRequest",
         "parameters": [
           {
@@ -14547,6 +14807,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:delete_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:delete_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:delete_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:delete_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:delete_production_branch_keyspaces"
+            ]
+          },
           {
             "service_token": [
               "delete_branch"
@@ -14703,7 +14988,7 @@
           "Keyspace config changes"
         ],
         "summary": "Create a keyspace config change request",
-        "description": "Creates a draft change to the VTTablet or MySQL parameters of a keyspace. Nothing is applied until the draft is submitted with the \u0022submit_branch_config_change_requests\u0022 endpoint.\nA keyspace can have one unfinished change of each type at a time. Use the \u0022list_branch_vitess_parameters\u0022 endpoint to see the parameters you can change.\n\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "Creates a draft change to the VTTablet or MySQL parameters of a keyspace. Nothing is applied until the draft is submitted with the \u0022submit_branch_config_change_requests\u0022 endpoint.\nA keyspace can have one unfinished change of each type at a time. Use the \u0022list_branch_vitess_parameters\u0022 endpoint to see the parameters you can change.\n\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "CreateKeyspaceConfigChangeRequest",
         "parameters": [
           {
@@ -14794,6 +15079,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
           {
             "service_token": [
               "create_branch"
@@ -14935,7 +15245,7 @@
           "Keyspace config changes"
         ],
         "summary": "Cancel a draft or pending keyspace config change request",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060create_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "CancelKeyspaceConfigChangeRequest",
         "parameters": [
           {
@@ -15009,6 +15319,31 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
+          {
             "service_token": [
               "create_branch"
             ]
@@ -15022,7 +15357,7 @@
           "Keyspace resizes"
         ],
         "summary": "Get keyspace resize requests",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_branches\u0060 |\n| Database | \u0060read_branches\u0060 |\n| Branch | \u0060read_branch\u0060 |",
         "operationId": "ListKeyspaceResizeRequests",
         "parameters": [
           {
@@ -15120,6 +15455,21 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
             "service_token": [
               "read_branch"
             ]
@@ -15131,7 +15481,7 @@
           "Keyspace resizes"
         ],
         "summary": "Upsert a resize request",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "UpdateKeyspaceResizeRequest",
         "parameters": [
           {
@@ -15212,6 +15562,31 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
+          {
             "service_token": [
               "write_database"
             ]
@@ -15223,7 +15598,7 @@
           "Keyspace resizes"
         ],
         "summary": "Cancel a resize request",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Database | \u0060create_branch_keyspaces\u0060, \u0060create_production_branch_keyspaces\u0060 |\n| Branch | \u0060create_branch_keyspace\u0060 |",
         "operationId": "CancelKeyspaceResizeRequest",
         "parameters": [
           {
@@ -15288,6 +15663,31 @@
         },
         "security": [
           {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
+          {
             "service_token": [
               "write_database"
             ]
@@ -15301,7 +15701,7 @@
           "Keyspace resizes"
         ],
         "summary": "Get a keyspace resize request",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060read_branch\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060read_branches\u0060 |\n| Database | \u0060read_branches\u0060 |\n| Branch | \u0060read_branch\u0060 |",
         "operationId": "GetKeyspaceResizeRequest",
         "parameters": [
           {
@@ -15381,6 +15781,21 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
           {
             "service_token": [
               "read_branch"
@@ -15613,7 +16028,7 @@
           "Keyspace VSchemas"
         ],
         "summary": "Update the VSchema for the keyspace",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_production_branch_vschema\u0060, \u0060write_branch_vschema\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_production_branch_vschema\u0060, \u0060write_branch_vschema\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_branch_vschemas\u0060, \u0060write_production_branch_vschemas\u0060 |\n| Database | \u0060write_branch_vschemas\u0060, \u0060write_production_branch_vschemas\u0060 |\n| Branch | \u0060write_vschema\u0060 |",
         "operationId": "UpdateKeyspaceVschema",
         "parameters": [
           {
@@ -15693,6 +16108,31 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "branch:write_vschema"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:write_branch_vschemas"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:write_production_branch_vschemas"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_branch_vschemas"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_production_branch_vschemas"
+            ]
+          },
           {
             "service_token": [
               "write_branch_vschema"
@@ -21687,7 +22127,7 @@
           "Roles"
         ],
         "summary": "Reset default credentials",
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060connect_production_branch\u0060, \u0060connect_production_read_only_branch\u0060, \u0060connect_branch\u0060, \u0060delete_production_branch_password\u0060, \u0060delete_production_read_only_branch_password\u0060, \u0060delete_branch_password\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060manage_passwords\u0060, \u0060manage_production_branch_passwords\u0060, \u0060manage_read_only_passwords\u0060, \u0060manage_production_read_only_passwords\u0060 |\n| Database | \u0060manage_passwords\u0060, \u0060manage_production_branch_passwords\u0060, \u0060manage_read_only_passwords\u0060, \u0060manage_production_read_only_passwords\u0060 |\n| Branch | \u0060manage_passwords\u0060, \u0060manage_read_only_passwords\u0060 |",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060connect_production_branch\u0060, \u0060connect_production_read_only_branch\u0060, \u0060connect_branch\u0060, \u0060delete_production_branch_password\u0060, \u0060delete_production_read_only_branch_password\u0060, \u0060delete_branch_password\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060manage_passwords\u0060, \u0060manage_production_branch_passwords\u0060 |\n| Database | \u0060manage_passwords\u0060, \u0060manage_production_branch_passwords\u0060 |\n| Branch | \u0060manage_passwords\u0060 |",
         "operationId": "ResetDefaultRole",
         "parameters": [
           {
@@ -21756,11 +22196,6 @@
           },
           {
             "oauth2": [
-              "branch:manage_read_only_passwords"
-            ]
-          },
-          {
-            "oauth2": [
               "database:manage_passwords"
             ]
           },
@@ -21771,32 +22206,12 @@
           },
           {
             "oauth2": [
-              "database:manage_production_read_only_passwords"
-            ]
-          },
-          {
-            "oauth2": [
-              "database:manage_read_only_passwords"
-            ]
-          },
-          {
-            "oauth2": [
               "organization:manage_passwords"
             ]
           },
           {
             "oauth2": [
               "organization:manage_production_branch_passwords"
-            ]
-          },
-          {
-            "oauth2": [
-              "organization:manage_production_read_only_passwords"
-            ]
-          },
-          {
-            "oauth2": [
-              "organization:manage_read_only_passwords"
             ]
           },
           {
@@ -23912,7 +24327,7 @@
           "Database branches"
         ],
         "summary": "Enable safe migrations for a branch",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_branches\u0060 |\n| Database | \u0060write_branches\u0060 |",
         "operationId": "EnableSafeMigrations",
         "parameters": [
           {
@@ -23975,6 +24390,16 @@
         },
         "security": [
           {
+            "oauth2": [
+              "database:write_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_branches"
+            ]
+          },
+          {
             "service_token": [
               "write_database"
             ]
@@ -23986,7 +24411,7 @@
           "Database branches"
         ],
         "summary": "Update safe migrations for a branch",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_branches\u0060 |\n| Database | \u0060write_branches\u0060 |",
         "operationId": "UpdateSafeMigrations",
         "parameters": [
           {
@@ -24058,6 +24483,16 @@
         },
         "security": [
           {
+            "oauth2": [
+              "database:write_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_branches"
+            ]
+          },
+          {
             "service_token": [
               "write_database"
             ]
@@ -24069,7 +24504,7 @@
           "Database branches"
         ],
         "summary": "Disable safe migrations for a branch",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_database\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060write_branches\u0060 |\n| Database | \u0060write_branches\u0060 |",
         "operationId": "DisableSafeMigrations",
         "parameters": [
           {
@@ -24131,6 +24566,16 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "database:write_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_branches"
+            ]
+          },
           {
             "service_token": [
               "write_database"
@@ -30489,7 +30934,7 @@
             "description": "service_unavailable: could not reach the database cluster"
           },
           "202": {
-            "description": "Returns the database. The sleep request was accepted and runs asynchronously.",
+            "description": "Returns the database. The sleep request was accepted and runs asynchronously. With force, the response also includes a warnings array of code and message objects saying that writes not yet archived may be lost.",
             "content": {
               "application/json": {
                 "schema": {
@@ -30499,7 +30944,7 @@
             }
           },
           "200": {
-            "description": "Returns the database. The sleep request was accepted and runs asynchronously.",
+            "description": "Returns the database. The sleep request was accepted and runs asynchronously. With force, the response also includes a warnings array of code and message objects saying that writes not yet archived may be lost.",
             "content": {
               "application/json": {
                 "schema": {
@@ -33569,6 +34014,14 @@
             }
           },
           {
+            "name": "exclude_no_changes",
+            "in": "query",
+            "description": "Leave out syncs that changed nothing (\u0060no_changes\u0060 is true)",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "starting_after",
             "in": "query",
             "description": "If provided, returns results after the specified cursor",
@@ -34410,7 +34863,7 @@
           "Organization teams"
         ],
         "summary": "Delete an organization team",
-        "description": "\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_teams\u0060\n\n",
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n \u0060write_teams\u0060\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | \u0060delete_teams\u0060 |",
         "operationId": "DeleteOrganizationTeam",
         "parameters": [
           {
@@ -34459,6 +34912,11 @@
           }
         },
         "security": [
+          {
+            "oauth2": [
+              "organization:delete_teams"
+            ]
+          },
           {
             "service_token": [
               "write_teams"
@@ -35258,6 +35716,57 @@
             "items": {
               "$ref": "#/components/schemas/AnomalyCorrelationsItem"
             }
+          }
+        }
+      },
+      "ApprovalRequest": {
+        "required": [
+          "id",
+          "action",
+          "expires_at",
+          "approved_at",
+          "created_at",
+          "updated_at",
+          "target",
+          "actor",
+          "approved_by"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the approval request"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ApprovalRequestAction"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "When the request expires"
+          },
+          "approved_at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the request was approved"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the request was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the request was last updated"
+          },
+          "target": {
+            "$ref": "#/components/schemas/ApprovalRequestTarget"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/ApprovalRequestActor"
+          },
+          "approved_by": {
+            "$ref": "#/components/schemas/ApprovalRequestApprovedBy"
           }
         }
       },
@@ -36254,6 +36763,16 @@
             ],
             "description": "The display order of the bouncer size SKU"
           },
+          "replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ChangeRequestReplicasPerZoneItem"
+            },
+            "x-experimental": true
+          },
           "target": {
             "$ref": "#/components/schemas/ChangeRequestTarget"
           },
@@ -36277,6 +36796,16 @@
               "integer"
             ],
             "description": "The previous display order of the bouncer size SKU"
+          },
+          "previous_replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ChangeRequestPreviousReplicasPerZoneItem"
+            },
+            "x-experimental": true
           },
           "previous_target": {
             "$ref": "#/components/schemas/ChangeRequestPreviousTarget"
@@ -37473,7 +38002,8 @@
           "created_at",
           "updated_at",
           "expires_at",
-          "events"
+          "events",
+          "actor"
         ],
         "type": "object",
         "properties": {
@@ -37546,6 +38076,9 @@
               "$ref": "#/components/schemas/DatabaseWebhookEventsItem"
             },
             "description": "The events this webhook subscribes to"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/DatabaseWebhookActor"
           }
         }
       },
@@ -39810,7 +40343,7 @@
           "data": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PaginatedApprovalRequestDataItem"
+              "$ref": "#/components/schemas/ApprovalRequest"
             }
           }
         }
@@ -43259,6 +43792,16 @@
             "type": "integer",
             "description": "The count of replicas in each cell"
           },
+          "replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PostgresBouncerReplicasPerZoneItem"
+            },
+            "x-experimental": true
+          },
           "created_at": {
             "type": "string",
             "description": "When the bouncer was created"
@@ -43320,6 +43863,16 @@
             "type": "integer",
             "description": "The number of replicas per cell for the bouncer after the resize"
           },
+          "replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PostgresBouncerResizeRequestReplicasPerZoneItem"
+            },
+            "x-experimental": true
+          },
           "target": {
             "$ref": "#/components/schemas/PostgresBouncerResizeRequestTarget"
           },
@@ -43329,6 +43882,16 @@
           "previous_replicas_per_cell": {
             "type": "integer",
             "description": "The number of replicas per cell for the bouncer before the resize"
+          },
+          "previous_replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PostgresBouncerResizeRequestPreviousReplicasPerZoneItem"
+            },
+            "x-experimental": true
           },
           "previous_target": {
             "$ref": "#/components/schemas/PostgresBouncerResizeRequestPreviousTarget"
@@ -45626,6 +46189,88 @@
           }
         }
       },
+      "ApprovalRequestTarget": {
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID for the resource"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name for the resource"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the resource was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the resource was last updated"
+          },
+          "deleted_at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the resource was deleted, if deleted"
+          }
+        }
+      },
+      "ApprovalRequestActor": {
+        "required": [
+          "id",
+          "display_name",
+          "avatar_url"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the actor"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The name of the actor"
+          },
+          "avatar_url": {
+            "type": "string",
+            "description": "The URL of the actor\u0027s avatar"
+          }
+        }
+      },
+      "ApprovalRequestApprovedBy": {
+        "required": [
+          "id",
+          "display_name",
+          "avatar_url"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the actor"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The name of the actor"
+          },
+          "avatar_url": {
+            "type": "string",
+            "description": "The URL of the actor\u0027s avatar"
+          }
+        }
+      },
       "AuthAttemptExportFilters": {
         "type": "object",
         "properties": {
@@ -46113,6 +46758,40 @@
               "integer"
             ],
             "description": "The storage throughput in MiB/s"
+          }
+        }
+      },
+      "ChangeRequestReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
+          }
+        }
+      },
+      "ChangeRequestPreviousReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
           }
         }
       },
@@ -47023,6 +47702,31 @@
           }
         }
       },
+      "DatabaseWebhookActor": {
+        "required": [
+          "id",
+          "display_name",
+          "avatar_url"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the actor"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The name of the actor"
+          },
+          "avatar_url": {
+            "type": "string",
+            "description": "The URL of the actor\u0027s avatar"
+          }
+        }
+      },
       "DeployRequestReviewActor": {
         "required": [
           "id",
@@ -47786,7 +48490,7 @@
               "null",
               "string"
             ],
-            "description": "Why the suggestion could not be applied"
+            "description": "Why the suggestion was skipped or could not be applied"
           },
           "superseded_by_run_number": {
             "type": [
@@ -49007,57 +49711,6 @@
           },
           "database_branch": {
             "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemDatabaseBranch"
-          }
-        }
-      },
-      "PaginatedApprovalRequestDataItem": {
-        "required": [
-          "id",
-          "action",
-          "expires_at",
-          "approved_at",
-          "created_at",
-          "updated_at",
-          "target",
-          "actor",
-          "approved_by"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the approval request"
-          },
-          "action": {
-            "$ref": "#/components/schemas/PaginatedApprovalRequestDataItemAction"
-          },
-          "expires_at": {
-            "type": "string",
-            "description": "When the request expires"
-          },
-          "approved_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the request was approved"
-          },
-          "created_at": {
-            "type": "string",
-            "description": "When the request was created"
-          },
-          "updated_at": {
-            "type": "string",
-            "description": "When the request was last updated"
-          },
-          "target": {
-            "$ref": "#/components/schemas/PaginatedApprovalRequestDataItemTarget"
-          },
-          "actor": {
-            "$ref": "#/components/schemas/PaginatedApprovalRequestDataItemActor"
-          },
-          "approved_by": {
-            "$ref": "#/components/schemas/PaginatedApprovalRequestDataItemApprovedBy"
           }
         }
       },
@@ -50315,6 +50968,7 @@
           "id",
           "kind",
           "source",
+          "identity_provider",
           "outcome",
           "previous_role",
           "previous_role_name",
@@ -50327,7 +50981,9 @@
           "team",
           "user",
           "actor_display_name",
+          "no_changes",
           "reason",
+          "reason_detail",
           "created_at"
         ],
         "type": "object",
@@ -50344,6 +51000,13 @@
           },
           "source": {
             "$ref": "#/components/schemas/PaginatedSsoChangeDataItemSource"
+          },
+          "identity_provider": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The organization\u0027s current identity provider for this source, such as Okta. Null for generic SAML, OIDC, or SCIM providers."
           },
           "outcome": {
             "$ref": "#/components/schemas/PaginatedSsoChangeDataItemOutcome"
@@ -50414,9 +51077,20 @@
             "type": "string",
             "description": "Who made the change"
           },
+          "no_changes": {
+            "type": "boolean",
+            "description": "Whether the sync left the member as they were, with nothing kept or overridden"
+          },
           "reason": {
             "type": "string",
             "description": "Why the sync set this role or team, in plain words"
+          },
+          "reason_detail": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A secondary detail to show muted under the reason, such as an empty planetscale_role"
           },
           "created_at": {
             "type": "string",
@@ -50453,6 +51127,23 @@
           "sort_order": {
             "type": "integer",
             "description": "The sort order of the Postgres bouncer SKU"
+          }
+        }
+      },
+      "PostgresBouncerReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
           }
         }
       },
@@ -50659,6 +51350,40 @@
           },
           "actor": {
             "$ref": "#/components/schemas/PostgresBouncerParametersItemActor"
+          }
+        }
+      },
+      "PostgresBouncerResizeRequestReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
+          }
+        }
+      },
+      "PostgresBouncerResizeRequestPreviousReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
           }
         }
       },
@@ -52932,88 +53657,6 @@
           }
         }
       },
-      "PaginatedApprovalRequestDataItemTarget": {
-        "required": [
-          "id",
-          "name",
-          "created_at",
-          "updated_at",
-          "deleted_at"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID for the resource"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name for the resource"
-          },
-          "created_at": {
-            "type": "string",
-            "description": "When the resource was created"
-          },
-          "updated_at": {
-            "type": "string",
-            "description": "When the resource was last updated"
-          },
-          "deleted_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the resource was deleted, if deleted"
-          }
-        }
-      },
-      "PaginatedApprovalRequestDataItemActor": {
-        "required": [
-          "id",
-          "display_name",
-          "avatar_url"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the actor"
-          },
-          "display_name": {
-            "type": "string",
-            "description": "The name of the actor"
-          },
-          "avatar_url": {
-            "type": "string",
-            "description": "The URL of the actor\u0027s avatar"
-          }
-        }
-      },
-      "PaginatedApprovalRequestDataItemApprovedBy": {
-        "required": [
-          "id",
-          "display_name",
-          "avatar_url"
-        ],
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the actor"
-          },
-          "display_name": {
-            "type": "string",
-            "description": "The name of the actor"
-          },
-          "avatar_url": {
-            "type": "string",
-            "description": "The URL of the actor\u0027s avatar"
-          }
-        }
-      },
       "PaginatedConfigChangeRequestDataItemActor": {
         "required": [
           "id",
@@ -54282,6 +54925,17 @@
             "type": "integer",
             "description": "The number of replica servers per cell"
           },
+          "replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CreateBouncerRequestReplicasPerZoneItem"
+            },
+            "description": "Beta: the replica count for each zone the bouncer runs in, such as us-west-2a, overriding replicas_per_cell there. The list replaces the counts for those zones; [] clears every count; omitted or null leaves them unchanged.",
+            "x-experimental": true
+          },
           "dedicated_read_replica_id": {
             "type": "string",
             "description": "The ID of the dedicated read replica where the bouncer should run"
@@ -54298,6 +54952,17 @@
           "replicas_per_cell": {
             "type": "integer",
             "description": "The number of PgBouncers per availability zone. Defaults to 1."
+          },
+          "replicas_per_zone": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/UpdateBouncerResizeRequestRequestReplicasPerZoneItem"
+            },
+            "description": "Beta: the replica count for each zone the bouncer runs in, such as us-west-2a, overriding replicas_per_cell there. The list replaces the counts for those zones; [] clears every count; omitted or null leaves them unchanged.",
+            "x-experimental": true
           },
           "target": {
             "type": "string",
@@ -56155,6 +56820,40 @@
         "type": "object",
         "description": "Admin parameters nested by namespace (e.g., {\u0022admin\u0022: {\u0022recovery-poll-interval\u0022: \u002210s\u0022}})"
       },
+      "CreateBouncerRequestReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
+          }
+        }
+      },
+      "UpdateBouncerResizeRequestRequestReplicasPerZoneItem": {
+        "required": [
+          "zone",
+          "replicas"
+        ],
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "The availability zone, such as us-west-2a"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of PgBouncers in the zone"
+          }
+        }
+      },
       "UpdateBouncerResizeRequestRequestParameters": {
         "type": "object",
         "description": "Bouncer configuration parameters nested by namespace (e.g., {\u0022pgbouncer\u0022: {\u0022default_pool_size\u0022: \u0022100\u0022}}). Use the \u0027List cluster parameters\u0027 endpoint to retrieve available parameters. Only parameters with namespace \u0027pgbouncer\u0027 can be updated."
@@ -56544,6 +57243,33 @@
             "type": "boolean",
             "description": "Whether this shard lacks storage only because a competing in-flight deployment is still copying"
           }
+        }
+      },
+      "ApprovalRequestAction": {
+        "enum": [
+          "disable_multi_admin_deletion",
+          "delete_keyspace",
+          "delete_database"
+        ],
+        "type": "string",
+        "description": "The action that needs approval",
+        "x-ms-enum": {
+          "name": "ApprovalRequestAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "disable_multi_admin_deletion",
+              "name": "DisableMultiAdminDeletion"
+            },
+            {
+              "value": "delete_keyspace",
+              "name": "DeleteKeyspace"
+            },
+            {
+              "value": "delete_database",
+              "name": "DeleteDatabase"
+            }
+          ]
         }
       },
       "AuthAttemptExportType": {
@@ -57691,7 +58417,8 @@
         "enum": [
           "schema_recommendation",
           "slow_query",
-          "branch_tuning"
+          "branch_tuning",
+          "anomaly"
         ],
         "type": "string",
         "description": "The work performed by the run",
@@ -57710,6 +58437,10 @@
             {
               "value": "branch_tuning",
               "name": "BranchTuning"
+            },
+            {
+              "value": "anomaly",
+              "name": "Anomaly"
             }
           ]
         }
@@ -60105,7 +60836,8 @@
           "dismissed",
           "expired",
           "superseded",
-          "failed"
+          "failed",
+          "skipped"
         ],
         "type": "string",
         "description": "The suggestion state",
@@ -60140,6 +60872,10 @@
             {
               "value": "failed",
               "name": "Failed"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
             }
           ]
         }
@@ -61141,33 +61877,6 @@
             {
               "value": "readwriter",
               "name": "Readwriter"
-            }
-          ]
-        }
-      },
-      "PaginatedApprovalRequestDataItemAction": {
-        "enum": [
-          "disable_multi_admin_deletion",
-          "delete_keyspace",
-          "delete_database"
-        ],
-        "type": "string",
-        "description": "The action that needs approval",
-        "x-ms-enum": {
-          "name": "PaginatedApprovalRequestDataItemAction",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "disable_multi_admin_deletion",
-              "name": "DisableMultiAdminDeletion"
-            },
-            {
-              "value": "delete_keyspace",
-              "name": "DeleteKeyspace"
-            },
-            {
-              "value": "delete_database",
-              "name": "DeleteDatabase"
             }
           ]
         }
@@ -64992,6 +65701,78 @@
           ]
         }
       },
+      "ListInsightsAgentRunsStateParameterItem": {
+        "enum": [
+          "pending",
+          "submitting",
+          "running",
+          "completed",
+          "failed",
+          "cancelled",
+          "skipped"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListInsightsAgentRunsStateParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "submitting",
+              "name": "Submitting"
+            },
+            {
+              "value": "running",
+              "name": "Running"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "cancelled",
+              "name": "Cancelled"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "ListInsightsAgentRunsOutcomeParameterItem": {
+        "enum": [
+          "changed",
+          "no_change",
+          "suggestions"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListInsightsAgentRunsOutcomeParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "changed",
+              "name": "Changed"
+            },
+            {
+              "value": "no_change",
+              "name": "NoChange"
+            },
+            {
+              "value": "suggestions",
+              "name": "Suggestions"
+            }
+          ]
+        }
+      },
       "UpdateInsightsAgentScheduleRunTypeParameter": {
         "enum": [
           "schema_recommendation",
@@ -68066,8 +68847,10 @@
             "authorizationUrl": "https://app.planetscale.com/oauth/authorize",
             "tokenUrl": "https://auth.planetscale.com/oauth/token",
             "scopes": {
+              "branch:create_branch_keyspace": "Create keyspaces, manage keyspace sharding, resize keyspaces and shards, and change branch, keyspace, and shard configuration on this branch",
               "branch:delete_backups": "Delete backups",
               "branch:delete_branch": "Delete a database branch",
+              "branch:delete_branch_keyspace": "Delete keyspaces and cancel keyspace deletion requests on this branch",
               "branch:manage_passwords": "Read, write, and delete branch passwords",
               "branch:manage_read_only_passwords": "Read, write, and delete read only branch passwords",
               "branch:manage_topology": "Manage shard primaries and tablet serving for this branch",
@@ -68076,12 +68859,17 @@
               "branch:restore_backups": "Restore this branch\u0027s backups to new branches",
               "branch:write_backups": "Create and update backups",
               "branch:write_branch": "Write a database branch",
+              "branch:write_vschema": "Update VSchemas, routing rules, and data topology on this branch",
               "database:approve_deploy_requests": "Approve deploy requests in a database",
+              "database:create_branch_keyspaces": "Create keyspaces, manage keyspace sharding, resize keyspaces and shards, and change branch, keyspace, and shard configuration on development branches in a database",
+              "database:create_production_branch_keyspaces": "Create keyspaces, manage keyspace sharding, resize keyspaces and shards, and change branch, keyspace, and shard configuration on production branches in a database",
               "database:delete_backups": "Delete backups",
+              "database:delete_branch_keyspaces": "Delete keyspaces and cancel keyspace deletion requests on development branches in a database",
               "database:delete_branches": "Delete database branches",
               "database:delete_database": "Delete a database",
               "database:delete_members": "Delete members",
               "database:delete_production_branch_backups": "Delete production backups",
+              "database:delete_production_branch_keyspaces": "Delete keyspaces and cancel keyspace deletion requests on production branches in a database",
               "database:delete_production_branches": "Delete a production database branch",
               "database:demote_branches": "Demote production database branches",
               "database:deploy_deploy_requests": "Deploy deploy requests in a database",
@@ -68106,24 +68894,31 @@
               "database:restore_backups": "Restore backups to new branches",
               "database:restore_production_branch_backups": "Restore production branch backups to new branches",
               "database:write_backups": "Create and update backups",
+              "database:write_branch_vschemas": "Update VSchemas, routing rules, and data topology on development branches in a database",
               "database:write_branches": "Write database branches",
               "database:write_comments": "Create deploy request comments in a database",
               "database:write_database": "Write database",
               "database:write_deploy_requests": "Create and update deploy requests in a database",
               "database:write_insights_agent": "Start Insights Agent runs and change their schedules",
               "database:write_members": "Write members",
+              "database:write_production_branch_vschemas": "Update VSchemas, routing rules, and data topology on production branches in a database",
               "database:write_workflows": "Create and manage database workflows",
               "email": "Read user email",
               "openid": "OpenID Connect scope",
               "organization:approve_deploy_requests": "Approve deploy requests in an organization",
+              "organization:create_branch_keyspaces": "Create keyspaces, manage keyspace sharding, resize keyspaces and shards, and change branch, keyspace, and shard configuration on development branches in an organization",
               "organization:create_databases": "Create organization databases",
+              "organization:create_production_branch_keyspaces": "Create keyspaces, manage keyspace sharding, resize keyspaces and shards, and change branch, keyspace, and shard configuration on production branches in an organization",
               "organization:delete_backups": "Delete backups in an organization",
+              "organization:delete_branch_keyspaces": "Delete keyspaces and cancel keyspace deletion requests on development branches in an organization",
               "organization:delete_branches": "Delete branches in an organization",
               "organization:delete_databases": "Delete organization databases",
               "organization:delete_members": "Delete members in an organization",
               "organization:delete_organization": "Delete organization",
               "organization:delete_production_branch_backups": "Delete production backups in an organization",
+              "organization:delete_production_branch_keyspaces": "Delete keyspaces and cancel keyspace deletion requests on production branches in an organization",
               "organization:delete_production_branches": "Delete a production branch in an organization",
+              "organization:delete_teams": "Delete teams in an organization",
               "organization:demote_branches": "Demote production database branches",
               "organization:deploy_deploy_requests": "Deploy deploy requests in an organization",
               "organization:manage_branch_topologies": "Manage shard primaries and tablet serving for development branches in an organization",
@@ -68136,6 +68931,7 @@
               "organization:manage_sso": "Enable, configure, and disable organization SSO",
               "organization:promote_branches": "Promote branches in an organization",
               "organization:read_audit_logs": "Read organization audit logs",
+              "organization:read_auth_attempts": "Read and export authentication attempts in an organization",
               "organization:read_backups": "Read backups in an organization",
               "organization:read_branches": "Read branches in an organization",
               "organization:read_comments": "Read deploy request comments in an organization",
@@ -68153,6 +68949,7 @@
               "organization:restore_production_branch_backups": "Restore production branch backups to new branches in an organization",
               "organization:write_backups": "Create and update backups in an organization",
               "organization:write_billing_email": "Update the organization billing email",
+              "organization:write_branch_vschemas": "Update VSchemas, routing rules, and data topology on development branches in an organization",
               "organization:write_branches": "Write branches in an organization",
               "organization:write_comments": "Create deploy request comments in an organization",
               "organization:write_databases": "Write organization databases",
@@ -68161,6 +68958,7 @@
               "organization:write_members": "Write members in an organization",
               "organization:write_organization": "Write organization",
               "organization:write_payment_method": "Update and delete the organization payment method",
+              "organization:write_production_branch_vschemas": "Update VSchemas, routing rules, and data topology on production branches in an organization",
               "organization:write_workflows": "Create and manage workflows in an organization",
               "profile": "Read user profile",
               "read_databases": "Read organization databases",

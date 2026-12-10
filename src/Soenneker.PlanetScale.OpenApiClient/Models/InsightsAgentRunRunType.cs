@@ -19,5 +19,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         BranchTuning,
         #pragma warning restore CS1591
+        [EnumMember(Value = "anomaly")]
+        #pragma warning disable CS1591
+        Anomaly,
+        #pragma warning restore CS1591
     }
 }

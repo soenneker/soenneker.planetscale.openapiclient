@@ -3,21 +3,22 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
-    /// <summary>The action that needs approval</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum PaginatedApprovalRequestDataItemAction
+    #pragma warning disable CS1591
+    public enum ListInsightsAgentRunsOutcomeParameterItem
+    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "disable_multi_admin_deletion")]
+        [EnumMember(Value = "changed")]
         #pragma warning disable CS1591
-        DisableMultiAdminDeletion,
+        Changed,
         #pragma warning restore CS1591
-        [EnumMember(Value = "delete_keyspace")]
+        [EnumMember(Value = "no_change")]
         #pragma warning disable CS1591
-        DeleteKeyspace,
+        NoChange,
         #pragma warning restore CS1591
-        [EnumMember(Value = "delete_database")]
+        [EnumMember(Value = "suggestions")]
         #pragma warning disable CS1591
-        DeleteDatabase,
+        Suggestions,
         #pragma warning restore CS1591
     }
 }

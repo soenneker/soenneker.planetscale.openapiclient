@@ -23,10 +23,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("identity_provider") is null) { _explicitNullValueIdentityProvider = default!; _explicitNullProperties?.Remove("identity_provider"); }
+            else if (parseNode.GetChildNode("identity_provider") is { } nullNodeIdentityProvider && nullNodeIdentityProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdentityProvider = null;
             if (parseNode.GetChildNode("idp_groups") is null) { _explicitNullValueIdpGroups = default!; _explicitNullProperties?.Remove("idp_groups"); }
             else if (parseNode.GetChildNode("idp_groups") is { } nullNodeIdpGroups && nullNodeIdpGroups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdpGroups = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
+            if (parseNode.GetChildNode("no_changes") is null) { _explicitNullValueNoChanges = default!; _explicitNullProperties?.Remove("no_changes"); }
+            else if (parseNode.GetChildNode("no_changes") is { } nullNodeNoChanges && nullNodeNoChanges.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NoChanges = null;
             if (parseNode.GetChildNode("outcome") is null) { _explicitNullValueOutcome = default!; _explicitNullProperties?.Remove("outcome"); }
             else if (parseNode.GetChildNode("outcome") is { } nullNodeOutcome && nullNodeOutcome.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Outcome = null;
             if (parseNode.GetChildNode("previous_role") is null) { _explicitNullValuePreviousRole = default!; _explicitNullProperties?.Remove("previous_role"); }
@@ -35,6 +39,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("previous_role_name") is { } nullNodePreviousRoleName && nullNodePreviousRoleName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousRoleName = null;
             if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
             else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
+            if (parseNode.GetChildNode("reason_detail") is null) { _explicitNullValueReasonDetail = default!; _explicitNullProperties?.Remove("reason_detail"); }
+            else if (parseNode.GetChildNode("reason_detail") is { } nullNodeReasonDetail && nullNodeReasonDetail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReasonDetail = null;
             if (parseNode.GetChildNode("resulting_role") is null) { _explicitNullValueResultingRole = default!; _explicitNullProperties?.Remove("resulting_role"); }
             else if (parseNode.GetChildNode("resulting_role") is { } nullNodeResultingRole && nullNodeResultingRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResultingRole = null;
             if (parseNode.GetChildNode("resulting_role_name") is null) { _explicitNullValueResultingRoleName = default!; _explicitNullProperties?.Remove("resulting_role_name"); }
@@ -87,6 +93,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
+        /// <summary>The organization&apos;s current identity provider for this source, such as Okta. Null for generic SAML, OIDC, or SCIM providers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IdentityProvider { get => _explicitNullValueIdentityProvider; set { _explicitNullValueIdentityProvider = value; AdditionalData?.Remove("identity_provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identity_provider"); else _explicitNullProperties?.Remove("identity_provider"); } }
+        private string? _explicitNullValueIdentityProvider = default!;
+#nullable restore
+#else
+        public string IdentityProvider { get => _explicitNullValueIdentityProvider; set { _explicitNullValueIdentityProvider = value; AdditionalData?.Remove("identity_provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identity_provider"); else _explicitNullProperties?.Remove("identity_provider"); } }
+        private string _explicitNullValueIdentityProvider = default!;
+#endif
         /// <summary>Group names the identity provider sent, when the role came from the WorkOS role</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,6 +116,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>What the sync changed</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemKind? _explicitNullValueKind = default!;
+        /// <summary>Whether the sync left the member as they were, with nothing kept or overridden</summary>
+        public bool? NoChanges { get => _explicitNullValueNoChanges; set { _explicitNullValueNoChanges = value; AdditionalData?.Remove("no_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("no_changes"); else _explicitNullProperties?.Remove("no_changes"); } }
+        private bool? _explicitNullValueNoChanges = default!;
         /// <summary>What happened to the member&apos;s role. Team changes are always changed.</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemOutcome? Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemOutcome? _explicitNullValueOutcome = default!;
@@ -132,6 +151,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private string _explicitNullValueReason = default!;
+#endif
+        /// <summary>A secondary detail to show muted under the reason, such as an empty planetscale_role</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReasonDetail { get => _explicitNullValueReasonDetail; set { _explicitNullValueReasonDetail = value; AdditionalData?.Remove("reason_detail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason_detail"); else _explicitNullProperties?.Remove("reason_detail"); } }
+        private string? _explicitNullValueReasonDetail = default!;
+#nullable restore
+#else
+        public string ReasonDetail { get => _explicitNullValueReasonDetail; set { _explicitNullValueReasonDetail = value; AdditionalData?.Remove("reason_detail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason_detail"); else _explicitNullProperties?.Remove("reason_detail"); } }
+        private string _explicitNullValueReasonDetail = default!;
 #endif
         /// <summary>The member&apos;s role after the sync</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -225,17 +254,20 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(21)
             {
                 { "actor_display_name", n => { ActorDisplayName = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "identity_provider", n => { IdentityProvider = n.GetStringValue(); } },
                 { "idp_groups", n => { IdpGroups = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
+                { "no_changes", n => { NoChanges = n.GetBoolValue(); } },
                 { "outcome", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemOutcome>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOutcome = default; _explicitNullProperties?.Remove("outcome"); AdditionalData["outcome"] = unknown; } else { Outcome = parsed; AdditionalData.Remove("outcome"); } } },
                 { "previous_role", n => { PreviousRole = n.GetStringValue(); } },
                 { "previous_role_name", n => { PreviousRoleName = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "reason_detail", n => { ReasonDetail = n.GetStringValue(); } },
                 { "resulting_role", n => { ResultingRole = n.GetStringValue(); } },
                 { "resulting_role_name", n => { ResultingRoleName = n.GetStringValue(); } },
                 { "role_attribute_key", n => { RoleAttributeKey = n.GetStringValue(); } },
@@ -257,12 +289,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("actor_display_name", ActorDisplayName);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("identity_provider", IdentityProvider);
             writer.WriteCollectionOfPrimitiveValues<string>("idp_groups", IdpGroups);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemKind>("kind", Kind);
+            writer.WriteBoolValue("no_changes", NoChanges);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemOutcome>("outcome", Outcome);
             writer.WriteStringValue("previous_role", PreviousRole);
             writer.WriteStringValue("previous_role_name", PreviousRoleName);
             writer.WriteStringValue("reason", Reason);
+            writer.WriteStringValue("reason_detail", ReasonDetail);
             writer.WriteStringValue("resulting_role", ResultingRole);
             writer.WriteStringValue("resulting_role_name", ResultingRoleName);
             writer.WriteStringValue("role_attribute_key", RoleAttributeKey);

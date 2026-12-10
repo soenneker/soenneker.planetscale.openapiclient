@@ -35,7 +35,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,page*,per_page*,schema_recommendation*}", pathParameters)
+        public RunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,page*,per_page*,schema_recommendation*}", rawUrl)
+        public RunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state}", rawUrl)
         {
         }
         /// <summary>
@@ -160,6 +160,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             [QueryParameter("keyspace")]
             public string Keyspace { get; set; }
 #endif
+            /// <summary>Only return completed runs with one of these outcomes. Runs that are not completed are not filtered by outcome</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("outcome")]
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListInsightsAgentRunsOutcomeParameterItem[]? Outcome { get; set; }
+#nullable restore
+#else
+            [QueryParameter("outcome")]
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListInsightsAgentRunsOutcomeParameterItem[] Outcome { get; set; }
+#endif
             /// <summary>If provided, specifies the page offset of returned results</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
@@ -169,6 +179,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             /// <summary>Only return runs for the schema recommendation with this number</summary>
             [QueryParameter("schema_recommendation")]
             public int? SchemaRecommendation { get; set; }
+            /// <summary>Only return runs in one of these states</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("state")]
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListInsightsAgentRunsStateParameterItem[]? State { get; set; }
+#nullable restore
+#else
+            [QueryParameter("state")]
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListInsightsAgentRunsStateParameterItem[] State { get; set; }
+#endif
         }
     }
 }

@@ -33,12 +33,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("previous_parameters") is { } nullNodePreviousParameters && nullNodePreviousParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousParameters = null;
             if (parseNode.GetChildNode("previous_replicas_per_cell") is null) { _explicitNullValuePreviousReplicasPerCell = default!; _explicitNullProperties?.Remove("previous_replicas_per_cell"); }
             else if (parseNode.GetChildNode("previous_replicas_per_cell") is { } nullNodePreviousReplicasPerCell && nullNodePreviousReplicasPerCell.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousReplicasPerCell = null;
+            if (parseNode.GetChildNode("previous_replicas_per_zone") is null) { _explicitNullValuePreviousReplicasPerZone = default!; _explicitNullProperties?.Remove("previous_replicas_per_zone"); }
+            else if (parseNode.GetChildNode("previous_replicas_per_zone") is { } nullNodePreviousReplicasPerZone && nullNodePreviousReplicasPerZone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousReplicasPerZone = null;
             if (parseNode.GetChildNode("previous_sku") is null) { _explicitNullValuePreviousSku = default!; _explicitNullProperties?.Remove("previous_sku"); }
             else if (parseNode.GetChildNode("previous_sku") is { } nullNodePreviousSku && nullNodePreviousSku.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousSku = null;
             if (parseNode.GetChildNode("previous_target") is null) { _explicitNullValuePreviousTarget = default!; _explicitNullProperties?.Remove("previous_target"); }
             else if (parseNode.GetChildNode("previous_target") is { } nullNodePreviousTarget && nullNodePreviousTarget.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousTarget = null;
             if (parseNode.GetChildNode("replicas_per_cell") is null) { _explicitNullValueReplicasPerCell = default!; _explicitNullProperties?.Remove("replicas_per_cell"); }
             else if (parseNode.GetChildNode("replicas_per_cell") is { } nullNodeReplicasPerCell && nullNodeReplicasPerCell.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplicasPerCell = null;
+            if (parseNode.GetChildNode("replicas_per_zone") is null) { _explicitNullValueReplicasPerZone = default!; _explicitNullProperties?.Remove("replicas_per_zone"); }
+            else if (parseNode.GetChildNode("replicas_per_zone") is { } nullNodeReplicasPerZone && nullNodeReplicasPerZone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplicasPerZone = null;
             if (parseNode.GetChildNode("sku") is null) { _explicitNullValueSku = default!; _explicitNullProperties?.Remove("sku"); }
             else if (parseNode.GetChildNode("sku") is { } nullNodeSku && nullNodeSku.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sku = null;
             if (parseNode.GetChildNode("started_at") is null) { _explicitNullValueStartedAt = default!; _explicitNullProperties?.Remove("started_at"); }
@@ -126,6 +130,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of replicas per cell for the bouncer before the resize</summary>
         public int? PreviousReplicasPerCell { get => _explicitNullValuePreviousReplicasPerCell; set { _explicitNullValuePreviousReplicasPerCell = value; AdditionalData?.Remove("previous_replicas_per_cell"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas_per_cell"); else _explicitNullProperties?.Remove("previous_replicas_per_cell"); } }
         private int? _explicitNullValuePreviousReplicasPerCell = default!;
+        /// <summary>The previous_replicas_per_zone property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem>? PreviousReplicasPerZone { get => _explicitNullValuePreviousReplicasPerZone; set { _explicitNullValuePreviousReplicasPerZone = value; AdditionalData?.Remove("previous_replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas_per_zone"); else _explicitNullProperties?.Remove("previous_replicas_per_zone"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem>? _explicitNullValuePreviousReplicasPerZone = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem> PreviousReplicasPerZone { get => _explicitNullValuePreviousReplicasPerZone; set { _explicitNullValuePreviousReplicasPerZone = value; AdditionalData?.Remove("previous_replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas_per_zone"); else _explicitNullProperties?.Remove("previous_replicas_per_zone"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem> _explicitNullValuePreviousReplicasPerZone = default!;
+#endif
         /// <summary>The previous_sku property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -142,6 +156,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of replicas per cell for the bouncer after the resize</summary>
         public int? ReplicasPerCell { get => _explicitNullValueReplicasPerCell; set { _explicitNullValueReplicasPerCell = value; AdditionalData?.Remove("replicas_per_cell"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_cell"); else _explicitNullProperties?.Remove("replicas_per_cell"); } }
         private int? _explicitNullValueReplicasPerCell = default!;
+        /// <summary>The replicas_per_zone property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem>? ReplicasPerZone { get => _explicitNullValueReplicasPerZone; set { _explicitNullValueReplicasPerZone = value; AdditionalData?.Remove("replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_zone"); else _explicitNullProperties?.Remove("replicas_per_zone"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem>? _explicitNullValueReplicasPerZone = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem> ReplicasPerZone { get => _explicitNullValueReplicasPerZone; set { _explicitNullValueReplicasPerZone = value; AdditionalData?.Remove("replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_zone"); else _explicitNullProperties?.Remove("replicas_per_zone"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem> _explicitNullValueReplicasPerZone = default!;
+#endif
         /// <summary>The sku property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -201,7 +225,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestActor.CreateFromDiscriminatorValue); } },
                 { "bouncer", n => { Bouncer = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestBouncer>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestBouncer.CreateFromDiscriminatorValue); } },
@@ -211,9 +235,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestParametersProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestParametersProperty.CreateFromDiscriminatorValue); } },
                 { "previous_parameters", n => { PreviousParameters = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousParametersProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousParametersProperty.CreateFromDiscriminatorValue); } },
                 { "previous_replicas_per_cell", n => { PreviousReplicasPerCell = n.GetIntValue(); } },
+                { "previous_replicas_per_zone", n => { PreviousReplicasPerZone = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "previous_sku", n => { PreviousSku = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousSku>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousSku.CreateFromDiscriminatorValue); } },
                 { "previous_target", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousTarget>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePreviousTarget = default; _explicitNullProperties?.Remove("previous_target"); AdditionalData["previous_target"] = unknown; } else { PreviousTarget = parsed; AdditionalData.Remove("previous_target"); } } },
                 { "replicas_per_cell", n => { ReplicasPerCell = n.GetIntValue(); } },
+                { "replicas_per_zone", n => { ReplicasPerZone = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sku", n => { Sku = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestSku>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestSku.CreateFromDiscriminatorValue); } },
                 { "started_at", n => { StartedAt = n.GetStringValue(); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
@@ -236,9 +262,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestParametersProperty>("parameters", Parameters);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousParametersProperty>("previous_parameters", PreviousParameters);
             writer.WriteIntValue("previous_replicas_per_cell", PreviousReplicasPerCell);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem>("previous_replicas_per_zone", PreviousReplicasPerZone);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousSku>("previous_sku", PreviousSku);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousTarget>("previous_target", PreviousTarget);
             writer.WriteIntValue("replicas_per_cell", ReplicasPerCell);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem>("replicas_per_zone", ReplicasPerZone);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestSku>("sku", Sku);
             writer.WriteStringValue("started_at", StartedAt);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestState>("state", State);

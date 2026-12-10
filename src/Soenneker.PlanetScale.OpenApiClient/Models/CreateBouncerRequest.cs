@@ -25,6 +25,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("replicas_per_cell") is null) { _explicitNullValueReplicasPerCell = default!; _explicitNullProperties?.Remove("replicas_per_cell"); }
             else if (parseNode.GetChildNode("replicas_per_cell") is { } nullNodeReplicasPerCell && nullNodeReplicasPerCell.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplicasPerCell = null;
+            if (parseNode.GetChildNode("replicas_per_zone") is null) { _explicitNullValueReplicasPerZone = default!; _explicitNullProperties?.Remove("replicas_per_zone"); }
+            else if (parseNode.GetChildNode("replicas_per_zone") is { } nullNodeReplicasPerZone && nullNodeReplicasPerZone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplicasPerZone = null;
             if (parseNode.GetChildNode("target") is null) { _explicitNullValueTarget = default!; _explicitNullProperties?.Remove("target"); }
             else if (parseNode.GetChildNode("target") is { } nullNodeTarget && nullNodeTarget.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Target = null;
         }
@@ -64,6 +66,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of replica servers per cell</summary>
         public int? ReplicasPerCell { get => _explicitNullValueReplicasPerCell; set { _explicitNullValueReplicasPerCell = value; AdditionalData?.Remove("replicas_per_cell"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_cell"); else _explicitNullProperties?.Remove("replicas_per_cell"); } }
         private int? _explicitNullValueReplicasPerCell = default!;
+        /// <summary>Beta: the replica count for each zone the bouncer runs in, such as us-west-2a, overriding replicas_per_cell there. The list replaces the counts for those zones; [] clears every count; omitted or null leaves them unchanged.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem>? ReplicasPerZone { get => _explicitNullValueReplicasPerZone; set { _explicitNullValueReplicasPerZone = value; AdditionalData?.Remove("replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_zone"); else _explicitNullProperties?.Remove("replicas_per_zone"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem>? _explicitNullValueReplicasPerZone = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem> ReplicasPerZone { get => _explicitNullValueReplicasPerZone; set { _explicitNullValueReplicasPerZone = value; AdditionalData?.Remove("replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_zone"); else _explicitNullProperties?.Remove("replicas_per_zone"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem> _explicitNullValueReplicasPerZone = default!;
+#endif
         /// <summary>The type of server the bouncer targets</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,12 +109,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "bouncer_size", n => { BouncerSize = n.GetStringValue(); } },
                 { "dedicated_read_replica_id", n => { DedicatedReadReplicaId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "replicas_per_cell", n => { ReplicasPerCell = n.GetIntValue(); } },
+                { "replicas_per_zone", n => { ReplicasPerZone = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "target", n => { Target = n.GetStringValue(); } },
             };
         }
@@ -117,6 +130,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("dedicated_read_replica_id", DedicatedReadReplicaId);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("replicas_per_cell", ReplicasPerCell);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBouncerRequestReplicasPerZoneItem>("replicas_per_zone", ReplicasPerZone);
             writer.WriteStringValue("target", Target);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

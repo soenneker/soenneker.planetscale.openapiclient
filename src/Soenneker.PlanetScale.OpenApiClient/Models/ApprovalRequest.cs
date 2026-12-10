@@ -9,7 +9,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class PaginatedApprovalRequestDataItem : IAdditionalDataHolder, IParsable
+    public partial class ApprovalRequest : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -38,17 +38,17 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         }
 
         /// <summary>The action that needs approval</summary>
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemAction? Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemAction? _explicitNullValueAction = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestAction? Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestAction? _explicitNullValueAction = default!;
         /// <summary>The actor property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor? _explicitNullValueActor = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor? _explicitNullValueActor = default!;
 #nullable restore
 #else
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor _explicitNullValueActor = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor _explicitNullValueActor = default!;
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -65,12 +65,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The approved_by property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy? ApprovedBy { get => _explicitNullValueApprovedBy; set { _explicitNullValueApprovedBy = value; AdditionalData?.Remove("approved_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approved_by"); else _explicitNullProperties?.Remove("approved_by"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy? _explicitNullValueApprovedBy = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy? ApprovedBy { get => _explicitNullValueApprovedBy; set { _explicitNullValueApprovedBy = value; AdditionalData?.Remove("approved_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approved_by"); else _explicitNullProperties?.Remove("approved_by"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy? _explicitNullValueApprovedBy = default!;
 #nullable restore
 #else
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy ApprovedBy { get => _explicitNullValueApprovedBy; set { _explicitNullValueApprovedBy = value; AdditionalData?.Remove("approved_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approved_by"); else _explicitNullProperties?.Remove("approved_by"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy _explicitNullValueApprovedBy = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy ApprovedBy { get => _explicitNullValueApprovedBy; set { _explicitNullValueApprovedBy = value; AdditionalData?.Remove("approved_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approved_by"); else _explicitNullProperties?.Remove("approved_by"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy _explicitNullValueApprovedBy = default!;
 #endif
         /// <summary>When the request was created</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -105,12 +105,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The target property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget? _explicitNullValueTarget = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget? _explicitNullValueTarget = default!;
 #nullable restore
 #else
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget _explicitNullValueTarget = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget _explicitNullValueTarget = default!;
 #endif
         /// <summary>When the request was last updated</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,21 +123,21 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private string _explicitNullValueUpdatedAt = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItem"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequest"/> and sets the default values.
         /// </summary>
-        public PaginatedApprovalRequestDataItem()
+        public ApprovalRequest()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItem"/></returns>
+        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItem(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequest(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -147,14 +147,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(9)
             {
-                { "action", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAction = default; _explicitNullProperties?.Remove("action"); AdditionalData["action"] = unknown; } else { Action = parsed; AdditionalData.Remove("action"); } } },
-                { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor.CreateFromDiscriminatorValue); } },
+                { "action", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAction = default; _explicitNullProperties?.Remove("action"); AdditionalData["action"] = unknown; } else { Action = parsed; AdditionalData.Remove("action"); } } },
+                { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor.CreateFromDiscriminatorValue); } },
                 { "approved_at", n => { ApprovedAt = n.GetStringValue(); } },
-                { "approved_by", n => { ApprovedBy = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy.CreateFromDiscriminatorValue); } },
+                { "approved_by", n => { ApprovedBy = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy>(global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "target", n => { Target = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget.CreateFromDiscriminatorValue); } },
+                { "target", n => { Target = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget>(global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
         }
@@ -165,14 +165,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemAction>("action", Action);
-            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemActor>("actor", Actor);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestAction>("action", Action);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestActor>("actor", Actor);
             writer.WriteStringValue("approved_at", ApprovedAt);
-            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemApprovedBy>("approved_by", ApprovedBy);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestApprovedBy>("approved_by", ApprovedBy);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("expires_at", ExpiresAt);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedApprovalRequestDataItemTarget>("target", Target);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ApprovalRequestTarget>("target", Target);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
