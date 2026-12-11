@@ -47,7 +47,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations
         {
         }
         /// <summary>
-        /// When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || User | `read_organizations` |
+        /// When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganization"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganization>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganization.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || User | `read_organizations` |
+        /// When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations
             return new global::Soenneker.PlanetScale.OpenApiClient.Organizations.OrganizationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || User | `read_organizations` |
+        /// When using a service token, returns the list of organizations the service token has access to. When using an OAuth token, returns the list of organizations the user has access to.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OrganizationsRequestBuilderGetQueryParameters 

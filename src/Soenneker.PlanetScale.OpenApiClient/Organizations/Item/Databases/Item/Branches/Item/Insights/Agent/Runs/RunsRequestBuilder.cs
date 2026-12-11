@@ -35,7 +35,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state}", pathParameters)
+        public RunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state,superseded*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,12 +43,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state}", rawUrl)
+        public RunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state,superseded*}", rawUrl)
         {
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_insights_agent`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases`, `read_insights` || Database | `read_database`, `read_insights` |
-        /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedInsightsAgentRun"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -64,9 +61,6 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedInsightsAgentRun>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedInsightsAgentRun.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_insights_agent`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_insights_agents` || Database | `write_insights_agent` |
-        /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRun"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,9 +78,6 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRun>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRun.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_insights_agent`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases`, `read_insights` || Database | `read_database`, `read_insights` |
-        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -103,9 +94,6 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_insights_agent`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_insights_agents` || Database | `write_insights_agent` |
-        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -134,11 +122,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         {
             return new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Branches.Item.Insights.Agent.Runs.RunsRequestBuilder(rawUrl, RequestAdapter);
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_insights_agent`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases`, `read_insights` || Database | `read_database`, `read_insights` |
-        /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        #pragma warning disable CS1591
         public partial class RunsRequestBuilderGetQueryParameters 
+        #pragma warning restore CS1591
         {
             /// <summary>Only return runs for the slow query with this fingerprint</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -189,6 +176,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             [QueryParameter("state")]
             public global::Soenneker.PlanetScale.OpenApiClient.Models.ListInsightsAgentRunsStateParameterItem[] State { get; set; }
 #endif
+            /// <summary>Only return runs whose suggestions were all superseded by a newer run</summary>
+            [QueryParameter("superseded")]
+            public bool? Superseded { get; set; }
         }
     }
 }

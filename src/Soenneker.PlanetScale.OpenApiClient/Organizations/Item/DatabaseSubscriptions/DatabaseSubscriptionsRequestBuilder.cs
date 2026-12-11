@@ -34,7 +34,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.DatabaseSubscri
         {
         }
         /// <summary>
-        /// Unsubscribe the current user from the weekly report email for every database in the organization they can view### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases` || Database | `read_database` |
+        /// Unsubscribe the current user from the weekly report email for every database in the organization they can view
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.Subscription&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.DatabaseSubscri
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Subscribe the current user to the weekly report email for every database in the organization they can view### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases` || Database | `read_database` |
+        /// Subscribe the current user to the weekly report email for every database in the organization they can view
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.Subscription&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -72,7 +72,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.DatabaseSubscri
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Unsubscribe the current user from the weekly report email for every database in the organization they can view### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases` || Database | `read_database` |
+        /// Unsubscribe the current user from the weekly report email for every database in the organization they can view
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.DatabaseSubscri
             return requestInfo;
         }
         /// <summary>
-        /// Subscribe the current user to the weekly report email for every database in the organization they can view### AuthorizationA   OAuth token must have at least one of the following   scopes in order to use this API endpoint:**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_databases` || Database | `read_database` |
+        /// Subscribe the current user to the weekly report email for every database in the organization they can view
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

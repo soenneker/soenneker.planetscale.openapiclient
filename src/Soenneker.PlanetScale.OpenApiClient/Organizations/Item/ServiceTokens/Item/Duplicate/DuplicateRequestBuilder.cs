@@ -34,7 +34,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ServiceTokens.I
         {
         }
         /// <summary>
-        /// Create a new service token with the same grants and IP restrictions as an existing service token. The original token is not changed.### AuthorizationA service token   must have at least one of the following access   in order to use this API endpoint:**Service Token Accesses** `write_service_tokens`, `read_service_tokens`
+        /// Create a new service token with the same grants and IP restrictions as an existing service token. The original token is not changed.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.ServiceToken"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ServiceTokens.I
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.ServiceToken>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.ServiceToken.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new service token with the same grants and IP restrictions as an existing service token. The original token is not changed.### AuthorizationA service token   must have at least one of the following access   in order to use this API endpoint:**Service Token Accesses** `write_service_tokens`, `read_service_tokens`
+        /// Create a new service token with the same grants and IP restrictions as an existing service token. The original token is not changed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

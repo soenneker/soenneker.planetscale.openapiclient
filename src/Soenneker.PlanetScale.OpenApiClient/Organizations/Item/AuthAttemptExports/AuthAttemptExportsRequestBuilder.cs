@@ -47,7 +47,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttemptExpo
         {
         }
         /// <summary>
-        /// Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_auth_attempts`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_auth_attempts` |
+        /// Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExport"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.AuthAttemptExpo
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExport>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.AuthAttemptExport.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_auth_attempts`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_auth_attempts` |
+        /// Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

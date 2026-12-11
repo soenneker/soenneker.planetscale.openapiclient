@@ -34,7 +34,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains.Ite
         {
         }
         /// <summary>
-        /// Delete a verified or pending SSO domain### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// Delete a verified or pending SSO domain
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -51,7 +51,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains.Ite
             await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a registered SSO email domain and its verification state### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// Get a registered SSO email domain and its verification state
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationDomain"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationDomain>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationDomain.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a verified or pending SSO domain### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// Delete a verified or pending SSO domain
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains.Ite
             return requestInfo;
         }
         /// <summary>
-        /// Get a registered SSO email domain and its verification state### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// Get a registered SSO email domain and its verification state
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

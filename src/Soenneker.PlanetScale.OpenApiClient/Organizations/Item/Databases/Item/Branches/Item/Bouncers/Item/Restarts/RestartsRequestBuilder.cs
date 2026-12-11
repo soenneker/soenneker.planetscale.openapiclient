@@ -46,9 +46,6 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         public RestartsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/bouncers/{bouncer}/restarts{?page*,per_page*}", rawUrl)
         {
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_branches` || Database | `read_branches` || Branch | `read_branch` |
-        /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresBouncerRestart"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -65,7 +62,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresBouncerRestart>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresBouncerRestart.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Restarts the PgBouncer processes behind a bouncer one instance at a time.Each instance starts a new PgBouncer process and keeps acceptingconnections while the old process drains. Connections still open at theend of the drain are closed and their in-flight transactions areinterrupted; clients that reconnect recover on their own.A bouncer accepts one restart at a time. A restart that ends in the`failed` state has an unconfirmed outcome: some instances may haverestarted, and nothing is rolled back.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_database`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_databases` || Database | `write_database` |
+        /// Restarts the PgBouncer processes behind a bouncer one instance at a time.Each instance starts a new PgBouncer process and keeps acceptingconnections while the old process drains. Connections still open at theend of the drain are closed and their in-flight transactions areinterrupted; clients that reconnect recover on their own.A bouncer accepts one restart at a time. A restart that ends in the`failed` state has an unconfirmed outcome: some instances may haverestarted, and nothing is rolled back.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerRestart"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -82,9 +79,6 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             var requestInfo = ToPostRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerRestart>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerRestart.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_branches` || Database | `read_branches` || Branch | `read_branch` |
-        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -102,7 +96,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             return requestInfo;
         }
         /// <summary>
-        /// Restarts the PgBouncer processes behind a bouncer one instance at a time.Each instance starts a new PgBouncer process and keeps acceptingconnections while the old process drains. Connections still open at theend of the drain are closed and their in-flight transactions areinterrupted; clients that reconnect recover on their own.A bouncer accepts one restart at a time. A restart that ends in the`failed` state has an unconfirmed outcome: some instances may haverestarted, and nothing is rolled back.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `write_database`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `write_databases` || Database | `write_database` |
+        /// Restarts the PgBouncer processes behind a bouncer one instance at a time.Each instance starts a new PgBouncer process and keeps acceptingconnections while the old process drains. Connections still open at theend of the drain are closed and their in-flight transactions areinterrupted; clients that reconnect recover on their own.A bouncer accepts one restart at a time. A restart that ends in the`failed` state has an unconfirmed outcome: some instances may haverestarted, and nothing is rolled back.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -129,11 +123,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         {
             return new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.Branches.Item.Bouncers.Item.Restarts.RestartsRequestBuilder(rawUrl, RequestAdapter);
         }
-        /// <summary>
-        /// ### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_branches` || Database | `read_branches` || Branch | `read_branch` |
-        /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        #pragma warning disable CS1591
         public partial class RestartsRequestBuilderGetQueryParameters 
+        #pragma warning restore CS1591
         {
             /// <summary>If provided, specifies the page offset of returned results</summary>
             [QueryParameter("page")]

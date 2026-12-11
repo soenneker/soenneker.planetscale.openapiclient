@@ -71,8 +71,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("submitted_at") is { } nullNodeSubmittedAt && nullNodeSubmittedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SubmittedAt = null;
             if (parseNode.GetChildNode("suggestions") is null) { _explicitNullValueSuggestions = default!; _explicitNullProperties?.Remove("suggestions"); }
             else if (parseNode.GetChildNode("suggestions") is { } nullNodeSuggestions && nullNodeSuggestions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Suggestions = null;
+            if (parseNode.GetChildNode("suggestion_states") is null) { _explicitNullValueSuggestionStates = default!; _explicitNullProperties?.Remove("suggestion_states"); }
+            else if (parseNode.GetChildNode("suggestion_states") is { } nullNodeSuggestionStates && nullNodeSuggestionStates.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SuggestionStates = null;
             if (parseNode.GetChildNode("summary") is null) { _explicitNullValueSummary = default!; _explicitNullProperties?.Remove("summary"); }
             else if (parseNode.GetChildNode("summary") is { } nullNodeSummary && nullNodeSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Summary = null;
+            if (parseNode.GetChildNode("superseded_by_run_number") is null) { _explicitNullValueSupersededByRunNumber = default!; _explicitNullProperties?.Remove("superseded_by_run_number"); }
+            else if (parseNode.GetChildNode("superseded_by_run_number") is { } nullNodeSupersededByRunNumber && nullNodeSupersededByRunNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupersededByRunNumber = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
             else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
             if (parseNode.GetChildNode("updated_at") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updated_at"); }
@@ -316,6 +320,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItem> Suggestions { get => _explicitNullValueSuggestions; set { _explicitNullValueSuggestions = value; AdditionalData?.Remove("suggestions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("suggestions"); else _explicitNullProperties?.Remove("suggestions"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItem> _explicitNullValueSuggestions = default!;
 #endif
+        /// <summary>The states of the run&apos;s suggestions, each listed once</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionStatesItem?>? SuggestionStates { get => _explicitNullValueSuggestionStates; set { _explicitNullValueSuggestionStates = value; AdditionalData?.Remove("suggestion_states"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("suggestion_states"); else _explicitNullProperties?.Remove("suggestion_states"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionStatesItem?>? _explicitNullValueSuggestionStates = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionStatesItem?> SuggestionStates { get => _explicitNullValueSuggestionStates; set { _explicitNullValueSuggestionStates = value; AdditionalData?.Remove("suggestion_states"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("suggestion_states"); else _explicitNullProperties?.Remove("suggestion_states"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionStatesItem?> _explicitNullValueSuggestionStates = default!;
+#endif
         /// <summary>The summary of the run</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -326,6 +340,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Summary { get => _explicitNullValueSummary; set { _explicitNullValueSummary = value; AdditionalData?.Remove("summary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("summary"); else _explicitNullProperties?.Remove("summary"); } }
         private string _explicitNullValueSummary = default!;
 #endif
+        /// <summary>The number of the newer branch tuning run on the same branch that superseded all of the run&apos;s suggestions</summary>
+        public int? SupersededByRunNumber { get => _explicitNullValueSupersededByRunNumber; set { _explicitNullValueSupersededByRunNumber = value; AdditionalData?.Remove("superseded_by_run_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("superseded_by_run_number"); else _explicitNullProperties?.Remove("superseded_by_run_number"); } }
+        private int? _explicitNullValueSupersededByRunNumber = default!;
         /// <summary>The agent result title</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -369,7 +386,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(32)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunActor.CreateFromDiscriminatorValue); } },
                 { "agent_model", n => { AgentModel = n.GetStringValue(); } },
@@ -397,8 +414,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "started_at", n => { StartedAt = n.GetStringValue(); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
                 { "submitted_at", n => { SubmittedAt = n.GetStringValue(); } },
+                { "suggestion_states", n => { SuggestionStates = n.GetCollectionOfEnumValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionStatesItem>()?.AsList(); } },
                 { "suggestions", n => { Suggestions = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
+                { "superseded_by_run_number", n => { SupersededByRunNumber = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
@@ -437,7 +456,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunState>("state", State);
             writer.WriteStringValue("submitted_at", SubmittedAt);
             writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItem>("suggestions", Suggestions);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionStatesItem>("suggestion_states", SuggestionStates);
             writer.WriteStringValue("summary", Summary);
+            writer.WriteIntValue("superseded_by_run_number", SupersededByRunNumber);
             writer.WriteStringValue("title", Title);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

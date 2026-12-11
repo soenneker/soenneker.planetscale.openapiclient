@@ -107,6 +107,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         ManageAllServiceTokens,
         #pragma warning restore CS1591
+        [EnumMember(Value = "manage_organization_webhooks")]
+        #pragma warning disable CS1591
+        ManageOrganizationWebhooks,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pay_organization_invoice")]
         #pragma warning disable CS1591
         PayOrganizationInvoice,
@@ -234,6 +238,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         [EnumMember(Value = "read_oauth_tokens")]
         #pragma warning disable CS1591
         ReadOAuthTokens,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "read_organization_webhooks")]
+        #pragma warning disable CS1591
+        ReadOrganizationWebhooks,
         #pragma warning restore CS1591
         [EnumMember(Value = "read_schema_recommendations")]
         #pragma warning disable CS1591

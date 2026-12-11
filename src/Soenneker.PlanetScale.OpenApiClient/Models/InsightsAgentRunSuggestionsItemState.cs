@@ -15,6 +15,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         Queued,
         #pragma warning restore CS1591
+        [EnumMember(Value = "applying")]
+        #pragma warning disable CS1591
+        Applying,
+        #pragma warning restore CS1591
         [EnumMember(Value = "applied")]
         #pragma warning disable CS1591
         Applied,

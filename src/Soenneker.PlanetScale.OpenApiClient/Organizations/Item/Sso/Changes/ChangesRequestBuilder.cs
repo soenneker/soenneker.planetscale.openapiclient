@@ -34,7 +34,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes
         {
         }
         /// <summary>
-        /// List the role and team changes SSO sign-in and directory sync made in the last 90 days, newest first. Changes include member emails and IdP groups, so the caller also needs member read access (`read_organization` on a service token, `read_members` on an OAuth token). A signed-in member can always list their own changes by passing their own `user_id`.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// List the role and team changes SSO sign-in and directory sync made in the last 90 days, newest first. Changes include member emails and IdP groups, so tokens need both SSO management and member read access. A signed-in member can always list their own changes by passing their own `user_id`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChange"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChange>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChange.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the role and team changes SSO sign-in and directory sync made in the last 90 days, newest first. Changes include member emails and IdP groups, so the caller also needs member read access (`read_organization` on a service token, `read_members` on an OAuth token). A signed-in member can always list their own changes by passing their own `user_id`.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// List the role and team changes SSO sign-in and directory sync made in the last 90 days, newest first. Changes include member emails and IdP groups, so tokens need both SSO management and member read access. A signed-in member can always list their own changes by passing their own `user_id`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes
             return new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Changes.ChangesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List the role and team changes SSO sign-in and directory sync made in the last 90 days, newest first. Changes include member emails and IdP groups, so the caller also needs member read access (`read_organization` on a service token, `read_members` on an OAuth token). A signed-in member can always list their own changes by passing their own `user_id`.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// List the role and team changes SSO sign-in and directory sync made in the last 90 days, newest first. Changes include member emails and IdP groups, so tokens need both SSO management and member read access. A signed-in member can always list their own changes by passing their own `user_id`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ChangesRequestBuilderGetQueryParameters 

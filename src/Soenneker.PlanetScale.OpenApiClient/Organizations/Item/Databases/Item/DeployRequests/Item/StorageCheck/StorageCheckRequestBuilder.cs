@@ -34,7 +34,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         {
         }
         /// <summary>
-        /// Checks whether the deploy request&apos;s target branch cluster has enough storage to safely deploy the schema changes.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_deploy_request`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_deploy_requests` || Database | `read_deploy_requests` |
+        /// Checks whether the deploy request&apos;s target branch cluster has enough storage to safely deploy the schema changes.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.CheckDeployRequestStorage200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.CheckDeployRequestStorage200Response>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.CheckDeployRequestStorage200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Checks whether the deploy request&apos;s target branch cluster has enough storage to safely deploy the schema changes.### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_deploy_request`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `read_deploy_requests` || Database | `read_deploy_requests` |
+        /// Checks whether the deploy request&apos;s target branch cluster has enough storage to safely deploy the schema changes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -47,7 +47,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains
         {
         }
         /// <summary>
-        /// List email domains registered for organization SSO### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// List email domains registered for organization SSO
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationDomain&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Enable SSO if needed and return a URL for verifying an email domain### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// Enable SSO if needed and return a URL for verifying an email domain
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.CreateOrganizationSsoDomain200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,7 +84,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateOrganizationSsoDomain200Response>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.CreateOrganizationSsoDomain200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List email domains registered for organization SSO### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// List email domains registered for organization SSO
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -103,7 +103,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso.Domains
             return requestInfo;
         }
         /// <summary>
-        /// Enable SSO if needed and return a URL for verifying an email domain### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `manage_sso`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || Organization | `manage_sso` |
+        /// Enable SSO if needed and return a URL for verifying an email domain
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

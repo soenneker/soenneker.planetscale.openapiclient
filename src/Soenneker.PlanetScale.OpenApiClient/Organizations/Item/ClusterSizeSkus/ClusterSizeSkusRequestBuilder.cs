@@ -34,7 +34,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ClusterSizeSkus
         {
         }
         /// <summary>
-        /// List available cluster sizes for an organization### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_organization`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || User | `read_organizations` || Organization | `read_organization` |
+        /// List available cluster sizes for an organization
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSku&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ClusterSizeSkus
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// List available cluster sizes for an organization### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_organization`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || User | `read_organizations` || Organization | `read_organization` |
+        /// List available cluster sizes for an organization
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ClusterSizeSkus
             return new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ClusterSizeSkus.ClusterSizeSkusRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List available cluster sizes for an organization### AuthorizationA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:**Service Token Accesses** `read_organization`**OAuth Scopes** | Resource | Scopes || :------- | :---------- || User | `read_organizations` || Organization | `read_organization` |
+        /// List available cluster sizes for an organization
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ClusterSizeSkusRequestBuilderGetQueryParameters 
