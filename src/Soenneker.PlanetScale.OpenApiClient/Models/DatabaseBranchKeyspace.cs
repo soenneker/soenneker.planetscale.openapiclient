@@ -45,6 +45,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("node_ttl_strategy") is null) { _explicitNullValueNodeTtlStrategy = default!; _explicitNullProperties?.Remove("node_ttl_strategy"); }
             else if (parseNode.GetChildNode("node_ttl_strategy") is { } nullNodeNodeTtlStrategy && nullNodeNodeTtlStrategy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NodeTtlStrategy = null;
+            if (parseNode.GetChildNode("rdonly_replicas") is null) { _explicitNullValueRdonlyReplicas = default!; _explicitNullProperties?.Remove("rdonly_replicas"); }
+            else if (parseNode.GetChildNode("rdonly_replicas") is { } nullNodeRdonlyReplicas && nullNodeRdonlyReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RdonlyReplicas = null;
             if (parseNode.GetChildNode("ready") is null) { _explicitNullValueReady = default!; _explicitNullProperties?.Remove("ready"); }
             else if (parseNode.GetChildNode("ready") is { } nullNodeReady && nullNodeReady.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ready = null;
             if (parseNode.GetChildNode("replicas") is null) { _explicitNullValueReplicas = default!; _explicitNullProperties?.Remove("replicas"); }
@@ -161,6 +163,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Controls when node TTL drains are allowed</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceNodeTtlStrategy? NodeTtlStrategy { get => _explicitNullValueNodeTtlStrategy; set { _explicitNullValueNodeTtlStrategy = value; AdditionalData?.Remove("node_ttl_strategy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("node_ttl_strategy"); else _explicitNullProperties?.Remove("node_ttl_strategy"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceNodeTtlStrategy? _explicitNullValueNodeTtlStrategy = default!;
+        /// <summary>Number of rdonly replicas per shard in the primary region</summary>
+        public int? RdonlyReplicas { get => _explicitNullValueRdonlyReplicas; set { _explicitNullValueRdonlyReplicas = value; AdditionalData?.Remove("rdonly_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rdonly_replicas"); else _explicitNullProperties?.Remove("rdonly_replicas"); } }
+        private int? _explicitNullValueRdonlyReplicas = default!;
         /// <summary>Is the keyspace provisioned and serving traffic</summary>
         public bool? Ready { get => _explicitNullValueReady; set { _explicitNullValueReady = value; AdditionalData?.Remove("ready"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ready"); else _explicitNullProperties?.Remove("ready"); } }
         private bool? _explicitNullValueReady = default!;
@@ -268,7 +273,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(28)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "cluster_display_name", n => { ClusterDisplayName = n.GetStringValue(); } },
                 { "cluster_name", n => { ClusterName = n.GetStringValue(); } },
@@ -284,6 +289,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "mysqld_options", n => { MysqldOptions = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceMysqldOptionsProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceMysqldOptionsProperty.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "node_ttl_strategy", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceNodeTtlStrategy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueNodeTtlStrategy = default; _explicitNullProperties?.Remove("node_ttl_strategy"); AdditionalData["node_ttl_strategy"] = unknown; } else { NodeTtlStrategy = parsed; AdditionalData.Remove("node_ttl_strategy"); } } },
+                { "rdonly_replicas", n => { RdonlyReplicas = n.GetIntValue(); } },
                 { "ready", n => { Ready = n.GetBoolValue(); } },
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
                 { "replication_durability_constraints", n => { ReplicationDurabilityConstraints = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraints>(global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraints.CreateFromDiscriminatorValue); } },
@@ -321,6 +327,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceMysqldOptionsProperty>("mysqld_options", MysqldOptions);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceNodeTtlStrategy>("node_ttl_strategy", NodeTtlStrategy);
+            writer.WriteIntValue("rdonly_replicas", RdonlyReplicas);
             writer.WriteBoolValue("ready", Ready);
             writer.WriteIntValue("replicas", Replicas);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraints>("replication_durability_constraints", ReplicationDurabilityConstraints);

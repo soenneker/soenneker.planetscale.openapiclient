@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     /// <summary>
-    /// The cluster, keyspace, or VTGates the suggestion changes. Keyspace targets include the keyspace name.
+    /// The cluster, keyspace, shard, or VTGates the suggestion changes
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class InsightsAgentRunSuggestionsItemTargetProperty : IAdditionalDataHolder, IParsable

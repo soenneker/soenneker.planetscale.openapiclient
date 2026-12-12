@@ -22034,17 +22034,17 @@
           },
           {
             "service_token": [
-              "create_branch_password"
+              "connect_branch"
             ]
           },
           {
             "service_token": [
-              "create_production_branch_password"
+              "connect_production_branch"
             ]
           },
           {
             "service_token": [
-              "create_production_read_only_branch_password"
+              "connect_production_read_only_branch"
             ]
           }
         ]
@@ -22623,17 +22623,17 @@
           },
           {
             "service_token": [
-              "create_branch_password"
+              "connect_branch"
             ]
           },
           {
             "service_token": [
-              "create_production_branch_password"
+              "connect_production_branch"
             ]
           },
           {
             "service_token": [
-              "create_production_read_only_branch_password"
+              "connect_production_read_only_branch"
             ]
           }
         ]
@@ -23059,17 +23059,17 @@
           },
           {
             "service_token": [
-              "create_branch_password"
+              "connect_branch"
             ]
           },
           {
             "service_token": [
-              "create_production_branch_password"
+              "connect_production_branch"
             ]
           },
           {
             "service_token": [
-              "create_production_read_only_branch_password"
+              "connect_production_read_only_branch"
             ]
           }
         ]
@@ -28920,11 +28920,6 @@
             "service_token": [
               "approve_deploy_request"
             ]
-          },
-          {
-            "service_token": [
-              "review_deploy_request"
-            ]
           }
         ]
       }
@@ -34732,6 +34727,11 @@
             ]
           },
           {
+            "oauth2": [
+              "organization:write_teams"
+            ]
+          },
+          {
             "service_token": [
               "write_teams"
             ]
@@ -34886,6 +34886,11 @@
           {
             "oauth2": [
               "organization:write_organization"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_teams"
             ]
           },
           {
@@ -35126,7 +35131,7 @@
         "security": [
           {
             "oauth2": [
-              "organization:write_organization"
+              "organization:write_teams"
             ]
           },
           {
@@ -35293,7 +35298,7 @@
         "security": [
           {
             "oauth2": [
-              "organization:write_organization"
+              "organization:write_teams"
             ]
           },
           {
@@ -35587,7 +35592,24 @@
           "302": {
             "description": "Redirects to the default organization\u0027s Postgres versions"
           }
-        }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "organization:read_organization"
+            ]
+          },
+          {
+            "oauth2": [
+              "user:read_organizations"
+            ]
+          },
+          {
+            "service_token": [
+              "read_organization"
+            ]
+          }
+        ]
       }
     },
     "/regions": {
@@ -35647,7 +35669,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/user": {
@@ -37469,6 +37492,7 @@
           "external",
           "replicas",
           "extra_replicas",
+          "rdonly_replicas",
           "created_at",
           "updated_at",
           "cluster_name",
@@ -37520,6 +37544,10 @@
           "extra_replicas": {
             "type": "integer",
             "description": "Number of extra replicas in the keyspace"
+          },
+          "rdonly_replicas": {
+            "type": "integer",
+            "description": "Number of rdonly replicas per shard in the primary region"
           },
           "created_at": {
             "type": "string",
@@ -38885,6 +38913,8 @@
           "previous_cluster_display_name",
           "replicas",
           "previous_replicas",
+          "rdonly_replicas",
+          "previous_rdonly_replicas",
           "actor"
         ],
         "type": "object",
@@ -38953,6 +38983,17 @@
           "previous_replicas": {
             "type": "integer",
             "description": "Total number of replicas in the keyspace before resize"
+          },
+          "rdonly_replicas": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Number of rdonly replicas per shard requested in the primary region. Null if not specified in the request"
+          },
+          "previous_rdonly_replicas": {
+            "type": "integer",
+            "description": "Number of rdonly replicas per shard in the primary region before resize"
           },
           "actor": {
             "$ref": "#/components/schemas/KeyspaceResizeRequestActor"
@@ -49625,28 +49666,7 @@
       "OrganizationTeamMembershipPasswordsItem": {
         "required": [
           "id",
-          "name",
-          "role",
-          "cidrs",
-          "created_at",
-          "deleted_at",
-          "expires_at",
-          "last_used_at",
-          "expired",
-          "direct_vtgate",
-          "direct_vtgate_addresses",
-          "ttl_seconds",
-          "access_host_url",
-          "access_host_regional_url",
-          "access_host_regional_urls",
-          "actor",
-          "region",
-          "username",
-          "plain_text",
-          "replica",
-          "read_only_region",
-          "renewable",
-          "database_branch"
+          "name"
         ],
         "type": "object",
         "properties": {
@@ -49657,113 +49677,6 @@
           "name": {
             "type": "string",
             "description": "The display name for the password"
-          },
-          "role": {
-            "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemRole"
-          },
-          "cidrs": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "string"
-            },
-            "description": "List of IP addresses or CIDR ranges that can use this password"
-          },
-          "created_at": {
-            "type": "string",
-            "description": "When the password was created"
-          },
-          "deleted_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the password was deleted"
-          },
-          "expires_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the password will expire"
-          },
-          "last_used_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the password last connected"
-          },
-          "expired": {
-            "type": "boolean",
-            "description": "True if the credentials are expired"
-          },
-          "direct_vtgate": {
-            "type": "boolean",
-            "description": "True if the credentials connect directly to a vtgate, bypassing load balancers"
-          },
-          "direct_vtgate_addresses": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "The list of hosts in each availability zone providing direct access to a vtgate"
-          },
-          "ttl_seconds": {
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Time to live (in seconds) for the password. The password will be invalid when TTL has passed"
-          },
-          "access_host_url": {
-            "type": "string",
-            "description": "The host URL for the password"
-          },
-          "access_host_regional_url": {
-            "type": "string",
-            "description": "The regional host URL"
-          },
-          "access_host_regional_urls": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "The read-only replica host URLs"
-          },
-          "actor": {
-            "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemActor"
-          },
-          "region": {
-            "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemRegion"
-          },
-          "username": {
-            "type": "string",
-            "description": "The username for the password"
-          },
-          "plain_text": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The plaintext password. Null except in the response from the create endpoint."
-          },
-          "replica": {
-            "type": "boolean",
-            "description": "Whether or not the password is for a read replica"
-          },
-          "read_only_region": {
-            "type": "boolean",
-            "description": "Whether or not the password is scoped to a read-only region"
-          },
-          "renewable": {
-            "type": "boolean",
-            "description": "Whether or not the password can be renewed"
-          },
-          "database_branch": {
-            "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemDatabaseBranch"
           }
         }
       },
@@ -53568,148 +53481,6 @@
           }
         }
       },
-      "OrganizationTeamMembershipPasswordsItemActor": {
-        "required": [
-          "id",
-          "display_name",
-          "avatar_url"
-        ],
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the actor"
-          },
-          "display_name": {
-            "type": "string",
-            "description": "The name of the actor"
-          },
-          "avatar_url": {
-            "type": "string",
-            "description": "The URL of the actor\u0027s avatar"
-          }
-        }
-      },
-      "OrganizationTeamMembershipPasswordsItemRegion": {
-        "required": [
-          "id",
-          "provider",
-          "enabled",
-          "public_ip_addresses",
-          "display_name",
-          "location",
-          "slug",
-          "current_default",
-          "mysql_supported",
-          "postgresql_supported",
-          "neki_supported",
-          "tenancy"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the region"
-          },
-          "provider": {
-            "type": "string",
-            "description": "Provider for the region (ex. AWS)"
-          },
-          "enabled": {
-            "type": "boolean",
-            "description": "Whether or not the region is currently active"
-          },
-          "public_ip_addresses": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Public IP addresses for the region"
-          },
-          "display_name": {
-            "type": "string",
-            "description": "Name of the region"
-          },
-          "location": {
-            "type": "string",
-            "description": "Location of the region"
-          },
-          "slug": {
-            "type": "string",
-            "description": "The slug of the region"
-          },
-          "current_default": {
-            "type": "boolean",
-            "description": "True if the region is the default for new branch creation"
-          },
-          "mysql_supported": {
-            "type": "boolean",
-            "description": "Whether the region supports MySQL/Vitess databases"
-          },
-          "postgresql_supported": {
-            "type": "boolean",
-            "description": "Whether the region supports PostgreSQL databases"
-          },
-          "neki_supported": {
-            "type": "boolean",
-            "description": "Whether the region supports Neki databases"
-          },
-          "tenancy": {
-            "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemRegionTenancy"
-          },
-          "available": {
-            "type": [
-              "null",
-              "boolean"
-            ],
-            "description": "Whether new databases can be created in the region"
-          },
-          "availability_zones": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItemRegionAvailabilityZonesItem"
-            }
-          }
-        }
-      },
-      "OrganizationTeamMembershipPasswordsItemDatabaseBranch": {
-        "required": [
-          "name",
-          "id",
-          "production",
-          "mysql_edge_address",
-          "private_edge_connectivity"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The name for the branch"
-          },
-          "id": {
-            "type": "string",
-            "description": "The ID for the branch"
-          },
-          "production": {
-            "type": "boolean",
-            "description": "Whether or not the branch is a production branch"
-          },
-          "mysql_edge_address": {
-            "type": "string",
-            "description": "The address of the MySQL provider for the branch"
-          },
-          "private_edge_connectivity": {
-            "type": "boolean",
-            "description": "True if private connectivity is enabled"
-          }
-        }
-      },
       "PaginatedConfigChangeRequestDataItemActor": {
         "required": [
           "id",
@@ -54409,31 +54180,6 @@
               "integer"
             ],
             "description": "The estimated seconds until completion for the deploy operation"
-          }
-        }
-      },
-      "OrganizationTeamMembershipPasswordsItemRegionAvailabilityZonesItem": {
-        "required": [
-          "name",
-          "id",
-          "default"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)"
-          },
-          "id": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Provider availability zone ID when available (e.g. AWS use1-az1)."
-          },
-          "default": {
-            "type": "boolean",
-            "description": "Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)"
           }
         }
       },
@@ -55498,6 +55244,10 @@
           "vector_pool_allocation": {
             "type": "integer",
             "description": "The percentage of the buffer pool allocated to vector indexes"
+          },
+          "rdonly_replicas": {
+            "type": "integer",
+            "description": "The number of rdonly replicas per shard in the primary region. Omit to keep the current count. Set to 0 to remove them. Can be set for production branches without read-only regions. Not available for imported or external keyspaces"
           }
         }
       },
@@ -56734,7 +56484,7 @@
       },
       "InsightsAgentRunSuggestionsItemTargetProperty": {
         "type": "object",
-        "description": "The cluster, keyspace, or VTGates the suggestion changes. Keyspace targets include the keyspace name."
+        "description": "The cluster, keyspace, shard, or VTGates the suggestion changes"
       },
       "InsightsAgentRunSuggestionsItemParameterProperty": {
         "type": [
@@ -61985,38 +61735,6 @@
           ]
         }
       },
-      "OrganizationTeamMembershipPasswordsItemRole": {
-        "enum": [
-          "reader",
-          "writer",
-          "admin",
-          "readwriter"
-        ],
-        "type": "string",
-        "description": "The role for the password",
-        "x-ms-enum": {
-          "name": "OrganizationTeamMembershipPasswordsItemRole",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "reader",
-              "name": "Reader"
-            },
-            {
-              "value": "writer",
-              "name": "Writer"
-            },
-            {
-              "value": "admin",
-              "name": "Admin"
-            },
-            {
-              "value": "readwriter",
-              "name": "Readwriter"
-            }
-          ]
-        }
-      },
       "PaginatedConfigChangeRequestDataItemState": {
         "enum": [
           "draft",
@@ -63080,33 +62798,6 @@
             {
               "value": "error",
               "name": "Error"
-            }
-          ]
-        }
-      },
-      "OrganizationTeamMembershipPasswordsItemRegionTenancy": {
-        "enum": [
-          "shared",
-          "single",
-          "managed"
-        ],
-        "type": "string",
-        "description": "Whether the region is shared, or private to the organization (single or managed)",
-        "x-ms-enum": {
-          "name": "OrganizationTeamMembershipPasswordsItemRegionTenancy",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "shared",
-              "name": "Shared"
-            },
-            {
-              "value": "single",
-              "name": "Single"
-            },
-            {
-              "value": "managed",
-              "name": "Managed"
             }
           ]
         }
@@ -65037,7 +64728,7 @@
           "approved"
         ],
         "type": "string",
-        "description": "Whether the review is a comment or approval. Service tokens must have corresponding access (either \u0060approve_deploy_request\u0060 or \u0060review_deploy_request\u0060)",
+        "description": "Whether the review is a comment or approval",
         "x-ms-enum": {
           "name": "ReviewDeployRequestRequestState",
           "modelAsString": false,
@@ -69115,6 +68806,7 @@
               "organization:write_organization": "Write organization",
               "organization:write_payment_method": "Update and delete the organization payment method",
               "organization:write_production_branch_vschemas": "Update VSchemas, routing rules, and data topology on production branches in an organization",
+              "organization:write_teams": "Create and update teams, manage team members, and assign databases to teams in an organization",
               "organization:write_workflows": "Create and manage workflows in an organization",
               "profile": "Read user profile",
               "read_databases": "Read organization databases",
@@ -69581,7 +69273,7 @@
     },
     "InsightsAgentRunSuggestionsItemTarget": {
       "type": "object",
-      "description": "The cluster, keyspace, or VTGates the suggestion changes. Keyspace targets include the keyspace name."
+      "description": "The cluster, keyspace, shard, or VTGates the suggestion changes"
     },
     "InsightsAgentRunSuggestionsItemParameter": {
       "type": [

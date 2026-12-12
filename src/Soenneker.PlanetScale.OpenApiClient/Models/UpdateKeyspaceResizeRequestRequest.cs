@@ -21,6 +21,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("cluster_size") is { } nullNodeClusterSize && nullNodeClusterSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClusterSize = null;
             if (parseNode.GetChildNode("extra_replicas") is null) { _explicitNullValueExtraReplicas = default!; _explicitNullProperties?.Remove("extra_replicas"); }
             else if (parseNode.GetChildNode("extra_replicas") is { } nullNodeExtraReplicas && nullNodeExtraReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExtraReplicas = null;
+            if (parseNode.GetChildNode("rdonly_replicas") is null) { _explicitNullValueRdonlyReplicas = default!; _explicitNullProperties?.Remove("rdonly_replicas"); }
+            else if (parseNode.GetChildNode("rdonly_replicas") is { } nullNodeRdonlyReplicas && nullNodeRdonlyReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RdonlyReplicas = null;
             if (parseNode.GetChildNode("vector_pool_allocation") is null) { _explicitNullValueVectorPoolAllocation = default!; _explicitNullProperties?.Remove("vector_pool_allocation"); }
             else if (parseNode.GetChildNode("vector_pool_allocation") is { } nullNodeVectorPoolAllocation && nullNodeVectorPoolAllocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VectorPoolAllocation = null;
         }
@@ -40,6 +42,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of additional replicas beyond the included default</summary>
         public int? ExtraReplicas { get => _explicitNullValueExtraReplicas; set { _explicitNullValueExtraReplicas = value; AdditionalData?.Remove("extra_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_replicas"); else _explicitNullProperties?.Remove("extra_replicas"); } }
         private int? _explicitNullValueExtraReplicas = default!;
+        /// <summary>The number of rdonly replicas per shard in the primary region. Omit to keep the current count. Set to 0 to remove them. Can be set for production branches without read-only regions. Not available for imported or external keyspaces</summary>
+        public int? RdonlyReplicas { get => _explicitNullValueRdonlyReplicas; set { _explicitNullValueRdonlyReplicas = value; AdditionalData?.Remove("rdonly_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rdonly_replicas"); else _explicitNullProperties?.Remove("rdonly_replicas"); } }
+        private int? _explicitNullValueRdonlyReplicas = default!;
         /// <summary>The percentage of the buffer pool allocated to vector indexes</summary>
         public int? VectorPoolAllocation { get => _explicitNullValueVectorPoolAllocation; set { _explicitNullValueVectorPoolAllocation = value; AdditionalData?.Remove("vector_pool_allocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vector_pool_allocation"); else _explicitNullProperties?.Remove("vector_pool_allocation"); } }
         private int? _explicitNullValueVectorPoolAllocation = default!;
@@ -66,10 +71,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "cluster_size", n => { ClusterSize = n.GetStringValue(); } },
                 { "extra_replicas", n => { ExtraReplicas = n.GetIntValue(); } },
+                { "rdonly_replicas", n => { RdonlyReplicas = n.GetIntValue(); } },
                 { "vector_pool_allocation", n => { VectorPoolAllocation = n.GetIntValue(); } },
             };
         }
@@ -82,6 +88,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cluster_size", ClusterSize);
             writer.WriteIntValue("extra_replicas", ExtraReplicas);
+            writer.WriteIntValue("rdonly_replicas", RdonlyReplicas);
             writer.WriteIntValue("vector_pool_allocation", VectorPoolAllocation);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -199,7 +199,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of the newer branch tuning run on the same branch that superseded the suggestion</summary>
         public int? SupersededByRunNumber { get => _explicitNullValueSupersededByRunNumber; set { _explicitNullValueSupersededByRunNumber = value; AdditionalData?.Remove("superseded_by_run_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("superseded_by_run_number"); else _explicitNullProperties?.Remove("superseded_by_run_number"); } }
         private int? _explicitNullValueSupersededByRunNumber = default!;
-        /// <summary>The cluster, keyspace, or VTGates the suggestion changes. Keyspace targets include the keyspace name.</summary>
+        /// <summary>The cluster, keyspace, shard, or VTGates the suggestion changes</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }

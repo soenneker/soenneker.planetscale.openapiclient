@@ -35,7 +35,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
         private string _explicitNullValueBody = default!;
 #endif
-        /// <summary>Whether the review is a comment or approval. Service tokens must have corresponding access (either `approve_deploy_request` or `review_deploy_request`)</summary>
+        /// <summary>Whether the review is a comment or approval</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.ReviewDeployRequestRequestState? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.ReviewDeployRequestRequestState? _explicitNullValueState = default!;
         /// <summary>

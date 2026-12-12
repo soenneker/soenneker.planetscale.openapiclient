@@ -35,10 +35,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("previous_cluster_display_name") is { } nullNodePreviousClusterDisplayName && nullNodePreviousClusterDisplayName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousClusterDisplayName = null;
             if (parseNode.GetChildNode("previous_cluster_name") is null) { _explicitNullValuePreviousClusterName = default!; _explicitNullProperties?.Remove("previous_cluster_name"); }
             else if (parseNode.GetChildNode("previous_cluster_name") is { } nullNodePreviousClusterName && nullNodePreviousClusterName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousClusterName = null;
+            if (parseNode.GetChildNode("previous_rdonly_replicas") is null) { _explicitNullValuePreviousRdonlyReplicas = default!; _explicitNullProperties?.Remove("previous_rdonly_replicas"); }
+            else if (parseNode.GetChildNode("previous_rdonly_replicas") is { } nullNodePreviousRdonlyReplicas && nullNodePreviousRdonlyReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousRdonlyReplicas = null;
             if (parseNode.GetChildNode("previous_replicas") is null) { _explicitNullValuePreviousReplicas = default!; _explicitNullProperties?.Remove("previous_replicas"); }
             else if (parseNode.GetChildNode("previous_replicas") is { } nullNodePreviousReplicas && nullNodePreviousReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousReplicas = null;
             if (parseNode.GetChildNode("previous_vector_pool_allocation") is null) { _explicitNullValuePreviousVectorPoolAllocation = default!; _explicitNullProperties?.Remove("previous_vector_pool_allocation"); }
             else if (parseNode.GetChildNode("previous_vector_pool_allocation") is { } nullNodePreviousVectorPoolAllocation && nullNodePreviousVectorPoolAllocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousVectorPoolAllocation = null;
+            if (parseNode.GetChildNode("rdonly_replicas") is null) { _explicitNullValueRdonlyReplicas = default!; _explicitNullProperties?.Remove("rdonly_replicas"); }
+            else if (parseNode.GetChildNode("rdonly_replicas") is { } nullNodeRdonlyReplicas && nullNodeRdonlyReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RdonlyReplicas = null;
             if (parseNode.GetChildNode("replicas") is null) { _explicitNullValueReplicas = default!; _explicitNullProperties?.Remove("replicas"); }
             else if (parseNode.GetChildNode("replicas") is { } nullNodeReplicas && nullNodeReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Replicas = null;
             if (parseNode.GetChildNode("started_at") is null) { _explicitNullValueStartedAt = default!; _explicitNullProperties?.Remove("started_at"); }
@@ -136,12 +140,18 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string PreviousClusterName { get => _explicitNullValuePreviousClusterName; set { _explicitNullValuePreviousClusterName = value; AdditionalData?.Remove("previous_cluster_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_cluster_name"); else _explicitNullProperties?.Remove("previous_cluster_name"); } }
         private string _explicitNullValuePreviousClusterName = default!;
 #endif
+        /// <summary>Number of rdonly replicas per shard in the primary region before resize</summary>
+        public int? PreviousRdonlyReplicas { get => _explicitNullValuePreviousRdonlyReplicas; set { _explicitNullValuePreviousRdonlyReplicas = value; AdditionalData?.Remove("previous_rdonly_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_rdonly_replicas"); else _explicitNullProperties?.Remove("previous_rdonly_replicas"); } }
+        private int? _explicitNullValuePreviousRdonlyReplicas = default!;
         /// <summary>Total number of replicas in the keyspace before resize</summary>
         public int? PreviousReplicas { get => _explicitNullValuePreviousReplicas; set { _explicitNullValuePreviousReplicas = value; AdditionalData?.Remove("previous_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas"); else _explicitNullProperties?.Remove("previous_replicas"); } }
         private int? _explicitNullValuePreviousReplicas = default!;
         /// <summary>Previous percentage of buffer pool memory allocated to vector indexes</summary>
         public double? PreviousVectorPoolAllocation { get => _explicitNullValuePreviousVectorPoolAllocation; set { _explicitNullValuePreviousVectorPoolAllocation = value; AdditionalData?.Remove("previous_vector_pool_allocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_vector_pool_allocation"); else _explicitNullProperties?.Remove("previous_vector_pool_allocation"); } }
         private double? _explicitNullValuePreviousVectorPoolAllocation = default!;
+        /// <summary>Number of rdonly replicas per shard requested in the primary region. Null if not specified in the request</summary>
+        public int? RdonlyReplicas { get => _explicitNullValueRdonlyReplicas; set { _explicitNullValueRdonlyReplicas = value; AdditionalData?.Remove("rdonly_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rdonly_replicas"); else _explicitNullProperties?.Remove("rdonly_replicas"); } }
+        private int? _explicitNullValueRdonlyReplicas = default!;
         /// <summary>Total number of replicas in the keyspace after resize</summary>
         public int? Replicas { get => _explicitNullValueReplicas; set { _explicitNullValueReplicas = value; AdditionalData?.Remove("replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas"); else _explicitNullProperties?.Remove("replicas"); } }
         private int? _explicitNullValueReplicas = default!;
@@ -194,7 +204,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequestActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequestActor.CreateFromDiscriminatorValue); } },
                 { "cluster_display_name", n => { ClusterDisplayName = n.GetStringValue(); } },
@@ -205,8 +215,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "previous_cluster_display_name", n => { PreviousClusterDisplayName = n.GetStringValue(); } },
                 { "previous_cluster_name", n => { PreviousClusterName = n.GetStringValue(); } },
+                { "previous_rdonly_replicas", n => { PreviousRdonlyReplicas = n.GetIntValue(); } },
                 { "previous_replicas", n => { PreviousReplicas = n.GetIntValue(); } },
                 { "previous_vector_pool_allocation", n => { PreviousVectorPoolAllocation = n.GetDoubleValue(); } },
+                { "rdonly_replicas", n => { RdonlyReplicas = n.GetIntValue(); } },
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
                 { "started_at", n => { StartedAt = n.GetStringValue(); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequestState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
@@ -230,8 +242,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("previous_cluster_display_name", PreviousClusterDisplayName);
             writer.WriteStringValue("previous_cluster_name", PreviousClusterName);
+            writer.WriteIntValue("previous_rdonly_replicas", PreviousRdonlyReplicas);
             writer.WriteIntValue("previous_replicas", PreviousReplicas);
             writer.WriteDoubleValue("previous_vector_pool_allocation", PreviousVectorPoolAllocation);
+            writer.WriteIntValue("rdonly_replicas", RdonlyReplicas);
             writer.WriteIntValue("replicas", Replicas);
             writer.WriteStringValue("started_at", StartedAt);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.KeyspaceResizeRequestState>("state", State);
