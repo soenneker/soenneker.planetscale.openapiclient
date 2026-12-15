@@ -95,7 +95,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string AccessHostUrl { get => _explicitNullValueAccessHostUrl; set { _explicitNullValueAccessHostUrl = value; AdditionalData?.Remove("access_host_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_host_url"); else _explicitNullProperties?.Remove("access_host_url"); } }
         private string _explicitNullValueAccessHostUrl = default!;
 #endif
-        /// <summary>The actor property</summary>
+        /// <summary>The user who created the password</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchPasswordWithSecretActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -127,7 +127,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
 #endif
-        /// <summary>The database_branch property</summary>
+        /// <summary>The branch for which the password was issued</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchPasswordWithSecretDatabaseBranch? DatabaseBranch { get => _explicitNullValueDatabaseBranch; set { _explicitNullValueDatabaseBranch = value; AdditionalData?.Remove("database_branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("database_branch"); else _explicitNullProperties?.Remove("database_branch"); } }
@@ -216,7 +216,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not the password is scoped to a read-only region</summary>
         public bool? ReadOnlyRegion { get => _explicitNullValueReadOnlyRegion; set { _explicitNullValueReadOnlyRegion = value; AdditionalData?.Remove("read_only_region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_only_region"); else _explicitNullProperties?.Remove("read_only_region"); } }
         private bool? _explicitNullValueReadOnlyRegion = default!;
-        /// <summary>The region property</summary>
+        /// <summary>The region in which the password&apos;s branch operates</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchPasswordWithSecretRegion? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }

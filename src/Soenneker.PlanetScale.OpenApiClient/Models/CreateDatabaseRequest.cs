@@ -25,6 +25,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("major_version") is null) { _explicitNullValueMajorVersion = default!; _explicitNullProperties?.Remove("major_version"); }
             else if (parseNode.GetChildNode("major_version") is { } nullNodeMajorVersion && nullNodeMajorVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MajorVersion = null;
+            if (parseNode.GetChildNode("minor_version") is null) { _explicitNullValueMinorVersion = default!; _explicitNullProperties?.Remove("minor_version"); }
+            else if (parseNode.GetChildNode("minor_version") is { } nullNodeMinorVersion && nullNodeMinorVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinorVersion = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
@@ -69,6 +71,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string MajorVersion { get => _explicitNullValueMajorVersion; set { _explicitNullValueMajorVersion = value; AdditionalData?.Remove("major_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("major_version"); else _explicitNullProperties?.Remove("major_version"); } }
         private string _explicitNullValueMajorVersion = default!;
+#endif
+        /// <summary>For Neki databases, the PostgreSQL minor version to use, such as `3` for PostgreSQL 18.3.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MinorVersion { get => _explicitNullValueMinorVersion; set { _explicitNullValueMinorVersion = value; AdditionalData?.Remove("minor_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minor_version"); else _explicitNullProperties?.Remove("minor_version"); } }
+        private string? _explicitNullValueMinorVersion = default!;
+#nullable restore
+#else
+        public string MinorVersion { get => _explicitNullValueMinorVersion; set { _explicitNullValueMinorVersion = value; AdditionalData?.Remove("minor_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minor_version"); else _explicitNullProperties?.Remove("minor_version"); } }
+        private string _explicitNullValueMinorVersion = default!;
 #endif
         /// <summary>Name of the database</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -126,12 +138,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "cluster_size", n => { ClusterSize = n.GetStringValue(); } },
                 { "encryption_key_id", n => { EncryptionKeyId = n.GetStringValue(); } },
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateDatabaseRequestKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
                 { "major_version", n => { MajorVersion = n.GetStringValue(); } },
+                { "minor_version", n => { MinorVersion = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
@@ -149,6 +162,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("encryption_key_id", EncryptionKeyId);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateDatabaseRequestKind>("kind", Kind);
             writer.WriteStringValue("major_version", MajorVersion);
+            writer.WriteStringValue("minor_version", MinorVersion);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("region", Region);
             writer.WriteIntValue("replicas", Replicas);

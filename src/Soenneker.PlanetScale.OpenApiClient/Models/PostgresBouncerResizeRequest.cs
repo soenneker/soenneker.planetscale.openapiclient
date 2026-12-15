@@ -55,7 +55,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The user who initiated the bouncer resize</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -67,7 +67,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The bouncer property</summary>
+        /// <summary>The bouncer that is resizing</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestBouncer? Bouncer { get => _explicitNullValueBouncer; set { _explicitNullValueBouncer = value; AdditionalData?.Remove("bouncer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bouncer"); else _explicitNullProperties?.Remove("bouncer"); } }
@@ -130,7 +130,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of replicas per cell for the bouncer before the resize</summary>
         public int? PreviousReplicasPerCell { get => _explicitNullValuePreviousReplicasPerCell; set { _explicitNullValuePreviousReplicasPerCell = value; AdditionalData?.Remove("previous_replicas_per_cell"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas_per_cell"); else _explicitNullProperties?.Remove("previous_replicas_per_cell"); } }
         private int? _explicitNullValuePreviousReplicasPerCell = default!;
-        /// <summary>The previous_replicas_per_zone property</summary>
+        /// <summary>Beta: the replica count for each zone that overrides replicas_per_cell before the resize. Only zones the bouncer runs in are listed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem>? PreviousReplicasPerZone { get => _explicitNullValuePreviousReplicasPerZone; set { _explicitNullValuePreviousReplicasPerZone = value; AdditionalData?.Remove("previous_replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas_per_zone"); else _explicitNullProperties?.Remove("previous_replicas_per_zone"); } }
@@ -140,7 +140,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem> PreviousReplicasPerZone { get => _explicitNullValuePreviousReplicasPerZone; set { _explicitNullValuePreviousReplicasPerZone = value; AdditionalData?.Remove("previous_replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_replicas_per_zone"); else _explicitNullProperties?.Remove("previous_replicas_per_zone"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousReplicasPerZoneItem> _explicitNullValuePreviousReplicasPerZone = default!;
 #endif
-        /// <summary>The previous_sku property</summary>
+        /// <summary>The old size of the bouncer</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestPreviousSku? PreviousSku { get => _explicitNullValuePreviousSku; set { _explicitNullValuePreviousSku = value; AdditionalData?.Remove("previous_sku"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_sku"); else _explicitNullProperties?.Remove("previous_sku"); } }
@@ -156,7 +156,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of replicas per cell for the bouncer after the resize</summary>
         public int? ReplicasPerCell { get => _explicitNullValueReplicasPerCell; set { _explicitNullValueReplicasPerCell = value; AdditionalData?.Remove("replicas_per_cell"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_cell"); else _explicitNullProperties?.Remove("replicas_per_cell"); } }
         private int? _explicitNullValueReplicasPerCell = default!;
-        /// <summary>The replicas_per_zone property</summary>
+        /// <summary>Beta: the replica count for each zone that overrides replicas_per_cell after the resize. Only zones the bouncer runs in are listed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem>? ReplicasPerZone { get => _explicitNullValueReplicasPerZone; set { _explicitNullValueReplicasPerZone = value; AdditionalData?.Remove("replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_zone"); else _explicitNullProperties?.Remove("replicas_per_zone"); } }
@@ -166,7 +166,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem> ReplicasPerZone { get => _explicitNullValueReplicasPerZone; set { _explicitNullValueReplicasPerZone = value; AdditionalData?.Remove("replicas_per_zone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas_per_zone"); else _explicitNullProperties?.Remove("replicas_per_zone"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestReplicasPerZoneItem> _explicitNullValueReplicasPerZone = default!;
 #endif
-        /// <summary>The sku property</summary>
+        /// <summary>The new size of the bouncer</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBouncerResizeRequestSku? Sku { get => _explicitNullValueSku; set { _explicitNullValueSku = value; AdditionalData?.Remove("sku"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sku"); else _explicitNullProperties?.Remove("sku"); } }

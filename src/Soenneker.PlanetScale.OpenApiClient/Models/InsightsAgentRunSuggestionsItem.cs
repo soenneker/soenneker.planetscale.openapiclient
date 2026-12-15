@@ -71,7 +71,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
 #endif
-        /// <summary>The current_cluster property</summary>
+        /// <summary>The current cluster size, for cluster size suggestions</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster? CurrentCluster { get => _explicitNullValueCurrentCluster; set { _explicitNullValueCurrentCluster = value; AdditionalData?.Remove("current_cluster"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_cluster"); else _explicitNullProperties?.Remove("current_cluster"); } }
@@ -101,15 +101,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
         private string _explicitNullValueError = default!;
 #endif
-        /// <summary>The measurements behind the suggestion, each with a metric, statistic, value, and unit</summary>
+        /// <summary>The measurements behind the suggestion</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty>? Evidence { get => _explicitNullValueEvidence; set { _explicitNullValueEvidence = value; AdditionalData?.Remove("evidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("evidence"); else _explicitNullProperties?.Remove("evidence"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty>? _explicitNullValueEvidence = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem>? Evidence { get => _explicitNullValueEvidence; set { _explicitNullValueEvidence = value; AdditionalData?.Remove("evidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("evidence"); else _explicitNullProperties?.Remove("evidence"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem>? _explicitNullValueEvidence = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty> Evidence { get => _explicitNullValueEvidence; set { _explicitNullValueEvidence = value; AdditionalData?.Remove("evidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("evidence"); else _explicitNullProperties?.Remove("evidence"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty> _explicitNullValueEvidence = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem> Evidence { get => _explicitNullValueEvidence; set { _explicitNullValueEvidence = value; AdditionalData?.Remove("evidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("evidence"); else _explicitNullProperties?.Remove("evidence"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem> _explicitNullValueEvidence = default!;
 #endif
         /// <summary>When the suggestion can no longer be accepted</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -150,14 +150,14 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The parameter&apos;s namespace and name, for parameter suggestions</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty? Parameter { get => _explicitNullValueParameter; set { _explicitNullValueParameter = value; AdditionalData?.Remove("parameter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameter"); else _explicitNullProperties?.Remove("parameter"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty? _explicitNullValueParameter = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter? Parameter { get => _explicitNullValueParameter; set { _explicitNullValueParameter = value; AdditionalData?.Remove("parameter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameter"); else _explicitNullProperties?.Remove("parameter"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter? _explicitNullValueParameter = default!;
 #nullable restore
 #else
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty Parameter { get => _explicitNullValueParameter; set { _explicitNullValueParameter = value; AdditionalData?.Remove("parameter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameter"); else _explicitNullProperties?.Remove("parameter"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty _explicitNullValueParameter = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter Parameter { get => _explicitNullValueParameter; set { _explicitNullValueParameter = value; AdditionalData?.Remove("parameter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameter"); else _explicitNullProperties?.Remove("parameter"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter _explicitNullValueParameter = default!;
 #endif
-        /// <summary>The proposed_cluster property</summary>
+        /// <summary>The suggested cluster size, for cluster size suggestions</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemProposedCluster? ProposedCluster { get => _explicitNullValueProposedCluster; set { _explicitNullValueProposedCluster = value; AdditionalData?.Remove("proposed_cluster"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proposed_cluster"); else _explicitNullProperties?.Remove("proposed_cluster"); } }
@@ -202,12 +202,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The cluster, keyspace, shard, or VTGates the suggestion changes</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty? _explicitNullValueTarget = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget? _explicitNullValueTarget = default!;
 #nullable restore
 #else
-        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
-        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty _explicitNullValueTarget = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget _explicitNullValueTarget = default!;
 #endif
         /// <summary>When the suggestion was last updated</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -248,13 +248,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "current_cluster", n => { CurrentCluster = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster.CreateFromDiscriminatorValue); } },
                 { "current_value", n => { CurrentValue = n.GetStringValue(); } },
                 { "error", n => { Error = n.GetStringValue(); } },
-                { "evidence", n => { Evidence = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "evidence", n => { Evidence = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "expires_at", n => { ExpiresAt = n.GetStringValue(); } },
                 { "html_rationale", n => { HtmlRationale = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
                 { "monthly_cost_delta_cents", n => { MonthlyCostDeltaCents = n.GetIntValue(); } },
-                { "parameter", n => { Parameter = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty.CreateFromDiscriminatorValue); } },
+                { "parameter", n => { Parameter = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter.CreateFromDiscriminatorValue); } },
                 { "proposed_cluster", n => { ProposedCluster = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemProposedCluster>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemProposedCluster.CreateFromDiscriminatorValue); } },
                 { "proposed_value", n => { ProposedValue = n.GetStringValue(); } },
                 { "rationale", n => { Rationale = n.GetStringValue(); } },
@@ -262,7 +262,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "risk", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemRisk>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRisk = default; _explicitNullProperties?.Remove("risk"); AdditionalData["risk"] = unknown; } else { Risk = parsed; AdditionalData.Remove("risk"); } } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
                 { "superseded_by_run_number", n => { SupersededByRunNumber = n.GetIntValue(); } },
-                { "target", n => { Target = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty.CreateFromDiscriminatorValue); } },
+                { "target", n => { Target = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
         }
@@ -277,13 +277,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster>("current_cluster", CurrentCluster);
             writer.WriteStringValue("current_value", CurrentValue);
             writer.WriteStringValue("error", Error);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItemProperty>("evidence", Evidence);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemEvidenceItem>("evidence", Evidence);
             writer.WriteStringValue("expires_at", ExpiresAt);
             writer.WriteStringValue("html_rationale", HtmlRationale);
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemKind>("kind", Kind);
             writer.WriteIntValue("monthly_cost_delta_cents", MonthlyCostDeltaCents);
-            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameterProperty>("parameter", Parameter);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemParameter>("parameter", Parameter);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemProposedCluster>("proposed_cluster", ProposedCluster);
             writer.WriteStringValue("proposed_value", ProposedValue);
             writer.WriteStringValue("rationale", Rationale);
@@ -291,7 +291,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemRisk>("risk", Risk);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemState>("state", State);
             writer.WriteIntValue("superseded_by_run_number", SupersededByRunNumber);
-            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTargetProperty>("target", Target);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemTarget>("target", Target);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

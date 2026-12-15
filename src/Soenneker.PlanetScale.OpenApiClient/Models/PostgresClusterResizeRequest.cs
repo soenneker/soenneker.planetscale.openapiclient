@@ -19,6 +19,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("actor") is null) { _explicitNullValueActor = default!; _explicitNullProperties?.Remove("actor"); }
             else if (parseNode.GetChildNode("actor") is { } nullNodeActor && nullNodeActor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Actor = null;
+            if (parseNode.GetChildNode("auth_method") is null) { _explicitNullValueAuthMethod = default!; _explicitNullProperties?.Remove("auth_method"); }
+            else if (parseNode.GetChildNode("auth_method") is { } nullNodeAuthMethod && nullNodeAuthMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthMethod = null;
             if (parseNode.GetChildNode("cluster_display_name") is null) { _explicitNullValueClusterDisplayName = default!; _explicitNullProperties?.Remove("cluster_display_name"); }
             else if (parseNode.GetChildNode("cluster_display_name") is { } nullNodeClusterDisplayName && nullNodeClusterDisplayName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClusterDisplayName = null;
             if (parseNode.GetChildNode("cluster_metal") is null) { _explicitNullValueClusterMetal = default!; _explicitNullProperties?.Remove("cluster_metal"); }
@@ -39,6 +41,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("minimum_storage_bytes") is { } nullNodeMinimumStorageBytes && nullNodeMinimumStorageBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinimumStorageBytes = null;
             if (parseNode.GetChildNode("parameters") is null) { _explicitNullValueParameters = default!; _explicitNullProperties?.Remove("parameters"); }
             else if (parseNode.GetChildNode("parameters") is { } nullNodeParameters && nullNodeParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parameters = null;
+            if (parseNode.GetChildNode("previous_auth_method") is null) { _explicitNullValuePreviousAuthMethod = default!; _explicitNullProperties?.Remove("previous_auth_method"); }
+            else if (parseNode.GetChildNode("previous_auth_method") is { } nullNodePreviousAuthMethod && nullNodePreviousAuthMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousAuthMethod = null;
             if (parseNode.GetChildNode("previous_cluster_display_name") is null) { _explicitNullValuePreviousClusterDisplayName = default!; _explicitNullProperties?.Remove("previous_cluster_display_name"); }
             else if (parseNode.GetChildNode("previous_cluster_display_name") is { } nullNodePreviousClusterDisplayName && nullNodePreviousClusterDisplayName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousClusterDisplayName = null;
             if (parseNode.GetChildNode("previous_cluster_metal") is null) { _explicitNullValuePreviousClusterMetal = default!; _explicitNullProperties?.Remove("previous_cluster_metal"); }
@@ -87,7 +91,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The user who initiated the branch change request</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -99,6 +103,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Beta: the requested authentication method for the branch</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestAuthMethod? AuthMethod { get => _explicitNullValueAuthMethod; set { _explicitNullValueAuthMethod = value; AdditionalData?.Remove("auth_method"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth_method"); else _explicitNullProperties?.Remove("auth_method"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestAuthMethod? _explicitNullValueAuthMethod = default!;
         /// <summary>The SKU representing the branch cluster for display</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -171,6 +178,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestParametersProperty Parameters { get => _explicitNullValueParameters; set { _explicitNullValueParameters = value; AdditionalData?.Remove("parameters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameters"); else _explicitNullProperties?.Remove("parameters"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestParametersProperty _explicitNullValueParameters = default!;
 #endif
+        /// <summary>Beta: the previous authentication method for the branch</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestPreviousAuthMethod? PreviousAuthMethod { get => _explicitNullValuePreviousAuthMethod; set { _explicitNullValuePreviousAuthMethod = value; AdditionalData?.Remove("previous_auth_method"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_auth_method"); else _explicitNullProperties?.Remove("previous_auth_method"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestPreviousAuthMethod? _explicitNullValuePreviousAuthMethod = default!;
         /// <summary>The previous SKU representing the branch cluster for display</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -319,9 +329,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(34)
+            return new Dictionary<string, Action<IParseNode>>(36)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestActor.CreateFromDiscriminatorValue); } },
+                { "auth_method", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestAuthMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAuthMethod = default; _explicitNullProperties?.Remove("auth_method"); AdditionalData["auth_method"] = unknown; } else { AuthMethod = parsed; AdditionalData.Remove("auth_method"); } } },
                 { "cluster_display_name", n => { ClusterDisplayName = n.GetStringValue(); } },
                 { "cluster_metal", n => { ClusterMetal = n.GetBoolValue(); } },
                 { "cluster_name", n => { ClusterName = n.GetStringValue(); } },
@@ -332,6 +343,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "maximum_storage_bytes", n => { MaximumStorageBytes = n.GetIntValue(); } },
                 { "minimum_storage_bytes", n => { MinimumStorageBytes = n.GetIntValue(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestParametersProperty>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestParametersProperty.CreateFromDiscriminatorValue); } },
+                { "previous_auth_method", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestPreviousAuthMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePreviousAuthMethod = default; _explicitNullProperties?.Remove("previous_auth_method"); AdditionalData["previous_auth_method"] = unknown; } else { PreviousAuthMethod = parsed; AdditionalData.Remove("previous_auth_method"); } } },
                 { "previous_cluster_display_name", n => { PreviousClusterDisplayName = n.GetStringValue(); } },
                 { "previous_cluster_metal", n => { PreviousClusterMetal = n.GetBoolValue(); } },
                 { "previous_cluster_name", n => { PreviousClusterName = n.GetStringValue(); } },
@@ -365,6 +377,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestActor>("actor", Actor);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestAuthMethod>("auth_method", AuthMethod);
             writer.WriteStringValue("cluster_display_name", ClusterDisplayName);
             writer.WriteBoolValue("cluster_metal", ClusterMetal);
             writer.WriteStringValue("cluster_name", ClusterName);
@@ -375,6 +388,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteIntValue("maximum_storage_bytes", MaximumStorageBytes);
             writer.WriteIntValue("minimum_storage_bytes", MinimumStorageBytes);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestParametersProperty>("parameters", Parameters);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterResizeRequestPreviousAuthMethod>("previous_auth_method", PreviousAuthMethod);
             writer.WriteStringValue("previous_cluster_display_name", PreviousClusterDisplayName);
             writer.WriteBoolValue("previous_cluster_metal", PreviousClusterMetal);
             writer.WriteStringValue("previous_cluster_name", PreviousClusterName);

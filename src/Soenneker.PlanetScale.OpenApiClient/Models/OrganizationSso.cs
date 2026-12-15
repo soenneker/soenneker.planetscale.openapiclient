@@ -43,7 +43,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether directory sync is enabled</summary>
         public bool? Directory { get => _explicitNullValueDirectory; set { _explicitNullValueDirectory = value; AdditionalData?.Remove("directory"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("directory"); else _explicitNullProperties?.Remove("directory"); } }
         private bool? _explicitNullValueDirectory = default!;
-        /// <summary>The domains property</summary>
+        /// <summary>Email domains registered for SSO</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationSsoDomainsItem>? Domains { get => _explicitNullValueDomains; set { _explicitNullValueDomains = value; AdditionalData?.Remove("domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domains"); else _explicitNullProperties?.Remove("domains"); } }

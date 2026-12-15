@@ -75,7 +75,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string AccessHostUrl { get => _explicitNullValueAccessHostUrl; set { _explicitNullValueAccessHostUrl = value; AdditionalData?.Remove("access_host_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_host_url"); else _explicitNullProperties?.Remove("access_host_url"); } }
         private string _explicitNullValueAccessHostUrl = default!;
 #endif
-        /// <summary>The actor property</summary>
+        /// <summary>The actor who created the dedicated read replica</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -143,7 +143,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The parameters property</summary>
+        /// <summary>The configured parameters</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaParametersItem>? Parameters { get => _explicitNullValueParameters; set { _explicitNullValueParameters = value; AdditionalData?.Remove("parameters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameters"); else _explicitNullProperties?.Remove("parameters"); } }
@@ -186,7 +186,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string ReadyAt { get => _explicitNullValueReadyAt; set { _explicitNullValueReadyAt = value; AdditionalData?.Remove("ready_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ready_at"); else _explicitNullProperties?.Remove("ready_at"); } }
         private string _explicitNullValueReadyAt = default!;
 #endif
-        /// <summary>The region property</summary>
+        /// <summary>The region in which the dedicated read replica was created</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegion? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
@@ -199,16 +199,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of instances serving reads in this dedicated read replica</summary>
         public int? Replicas { get => _explicitNullValueReplicas; set { _explicitNullValueReplicas = value; AdditionalData?.Remove("replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas"); else _explicitNullProperties?.Remove("replicas"); } }
         private int? _explicitNullValueReplicas = default!;
-        /// <summary>The state of the dedicated read replica: pending, ready, or deleting</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
-        private string? _explicitNullValueState = default!;
-#nullable restore
-#else
-        public string State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
-        private string _explicitNullValueState = default!;
-#endif
+        /// <summary>The state of the dedicated read replica</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaState? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaState? _explicitNullValueState = default!;
         /// <summary>Whether storage autoscaling is enabled</summary>
         public bool? StorageAutoscaling { get => _explicitNullValueStorageAutoscaling; set { _explicitNullValueStorageAutoscaling = value; AdditionalData?.Remove("storage_autoscaling"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_autoscaling"); else _explicitNullProperties?.Remove("storage_autoscaling"); } }
         private bool? _explicitNullValueStorageAutoscaling = default!;
@@ -289,7 +282,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "ready_at", n => { ReadyAt = n.GetStringValue(); } },
                 { "region", n => { Region = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegion>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegion.CreateFromDiscriminatorValue); } },
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
-                { "state", n => { State = n.GetStringValue(); } },
+                { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
                 { "storage_autoscaling", n => { StorageAutoscaling = n.GetBoolValue(); } },
                 { "storage_iops", n => { StorageIops = n.GetIntValue(); } },
                 { "storage_throughput_mibs", n => { StorageThroughputMibs = n.GetIntValue(); } },
@@ -321,7 +314,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("ready_at", ReadyAt);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaRegion>("region", Region);
             writer.WriteIntValue("replicas", Replicas);
-            writer.WriteStringValue("state", State);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaState>("state", State);
             writer.WriteBoolValue("storage_autoscaling", StorageAutoscaling);
             writer.WriteIntValue("storage_iops", StorageIops);
             writer.WriteIntValue("storage_throughput_mibs", StorageThroughputMibs);

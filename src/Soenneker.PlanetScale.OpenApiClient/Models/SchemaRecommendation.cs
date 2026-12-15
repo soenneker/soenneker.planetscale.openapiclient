@@ -61,7 +61,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string AppliedAt { get => _explicitNullValueAppliedAt; set { _explicitNullValueAppliedAt = value; AdditionalData?.Remove("applied_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("applied_at"); else _explicitNullProperties?.Remove("applied_at"); } }
         private string _explicitNullValueAppliedAt = default!;
 #endif
-        /// <summary>The closed_by_deploy_request property</summary>
+        /// <summary>The deploy request that closed this recommendation</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.SchemaRecommendationClosedByDeployRequest? ClosedByDeployRequest { get => _explicitNullValueClosedByDeployRequest; set { _explicitNullValueClosedByDeployRequest = value; AdditionalData?.Remove("closed_by_deploy_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_by_deploy_request"); else _explicitNullProperties?.Remove("closed_by_deploy_request"); } }
@@ -101,7 +101,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string DismissedAt { get => _explicitNullValueDismissedAt; set { _explicitNullValueDismissedAt = value; AdditionalData?.Remove("dismissed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dismissed_at"); else _explicitNullProperties?.Remove("dismissed_at"); } }
         private string _explicitNullValueDismissedAt = default!;
 #endif
-        /// <summary>The dismissed_by property</summary>
+        /// <summary>The actor who dismissed the recommendation</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.SchemaRecommendationDismissedBy? DismissedBy { get => _explicitNullValueDismissedBy; set { _explicitNullValueDismissedBy = value; AdditionalData?.Remove("dismissed_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dismissed_by"); else _explicitNullProperties?.Remove("dismissed_by"); } }

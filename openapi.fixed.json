@@ -4272,6 +4272,730 @@
         ]
       }
     },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/auth": {
+      "get": {
+        "tags": [
+          "Branch authentication"
+        ],
+        "summary": "Get branch authentication settings",
+        "description": "\n",
+        "operationId": "GetBranchAuth",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the authentication settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostgresClusterAuth"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "create_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "delete_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "read_branch"
+            ]
+          }
+        ],
+        "x-experimental": true
+      },
+      "patch": {
+        "tags": [
+          "Branch authentication"
+        ],
+        "summary": "Update branch authentication settings",
+        "description": "Configures the branch\u0027s OIDC trust. To enable or disable password or OIDC login, set \u0060auth_method\u0060 with \u0060update_branch_change_request\u0060.\n",
+        "operationId": "UpdateBranchAuth",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBranchAuthRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the updated authentication settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostgresClusterAuth"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch",
+              "delete_production_branch_password"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch",
+              "delete_branch_password"
+            ]
+          }
+        ],
+        "x-experimental": true
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/auth/oidc-principals": {
+      "get": {
+        "tags": [
+          "Branch authentication OIDC principals"
+        ],
+        "summary": "List OIDC principals",
+        "description": "\n",
+        "operationId": "ListBranchAuthOidcPrincipals",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Search principals by ARN, role name, or role base username",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "If provided, specifies the page offset of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "If provided, specifies the number of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns OIDC principals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPostgresClusterOidcPrincipal"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch",
+              "delete_production_branch_password"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch",
+              "delete_branch_password"
+            ]
+          }
+        ],
+        "x-experimental": true
+      },
+      "post": {
+        "tags": [
+          "Branch authentication OIDC principals"
+        ],
+        "summary": "Add an OIDC principal",
+        "description": "\n",
+        "operationId": "CreateBranchAuthOidcPrincipal",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBranchAuthOidcPrincipalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "201": {
+            "description": "Returns the updated authentication settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostgresClusterAuth"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the updated authentication settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostgresClusterAuth"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch",
+              "delete_production_branch_password"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch",
+              "delete_branch_password"
+            ]
+          }
+        ],
+        "x-experimental": true
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/auth/oidc-principals/{id}": {
+      "get": {
+        "tags": [
+          "Branch authentication OIDC principals"
+        ],
+        "summary": "Get an OIDC principal",
+        "description": "\n",
+        "operationId": "GetBranchAuthOidcPrincipal",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "OIDC principal ID from \u0060list_branch_auth_oidc_principals\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the OIDC principal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostgresClusterOidcPrincipal"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch",
+              "delete_production_branch_password"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch",
+              "delete_branch_password"
+            ]
+          }
+        ],
+        "x-experimental": true
+      },
+      "delete": {
+        "tags": [
+          "Branch authentication OIDC principals"
+        ],
+        "summary": "Remove an OIDC principal",
+        "description": "\n",
+        "operationId": "DeleteBranchAuthOidcPrincipal",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "OIDC principal ID from \u0060list_branch_auth_oidc_principals\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the updated authentication settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostgresClusterAuth"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_passwords"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_production_branch_passwords"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch",
+              "delete_production_branch_password"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch",
+              "delete_branch_password"
+            ]
+          }
+        ],
+        "x-experimental": true
+      }
+    },
     "/organizations/{organization}/databases/{database}/branches/{branch}/backups": {
       "get": {
         "tags": [
@@ -6159,12 +6883,12 @@
           {
             "name": "target_types",
             "in": "query",
-            "description": "Filter change requests by target type. Must contain one or more of: NekiAdmin, NekiCluster, NekiConfigurationProfile, NekiExternalShard, NekiRouter, or PostgresBouncer",
+            "description": "Filter change requests by target type",
             "explode": false,
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/ListChangeRequestsTargetTypesParameterItem"
               }
             }
           },
@@ -12269,6 +12993,375 @@
           {
             "service_token": [
               "read_insights_agent"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/suggestions": {
+      "get": {
+        "tags": [
+          "Insights Agent suggestions"
+        ],
+        "summary": "List Insights Agent suggestions",
+        "description": "\n",
+        "operationId": "ListInsightsAgentSuggestions",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "description": "The branch tuning run number from \u0060list_insights_agent_runs\u0060. Example: \u006012\u0060.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the run\u0027s suggestions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInsightsAgentSuggestions200ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "database:read_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_insights"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_databases"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_insights"
+            ]
+          },
+          {
+            "service_token": [
+              "read_insights_agent"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/suggestions/accept": {
+      "post": {
+        "tags": [
+          "Insights Agent suggestions"
+        ],
+        "summary": "Accept Insights Agent suggestions",
+        "description": "Applies the suggestions as the caller. Postgres suggestions are combined into one queued change request.\nMySQL suggestions resize keyspaces, then submit parameter changes, which apply right away unless the branch\u0027s\ncluster updates wait for a maintenance window. If a suggestion no longer applies, it is marked failed and\nnothing is changed. If the keyspace resizes go through but the parameter changes can\u0027t be submitted, only the\nparameter suggestions are marked failed.\n\nOAuth apps can apply any suggestion with \u0060manage_insights_agent_suggestions\u0060. Otherwise, MySQL suggestions\nrequire a keyspace creation scope for the branch, including the production-specific scope\nfor database or organization grants on production branches. Postgres suggestions require \u0060database:write_database\u0060\nor \u0060organization:write_databases\u0060. Service tokens need \u0060write_database\u0060 for Postgres suggestions and MySQL\nresizes on production branches, and \u0060write_database\u0060 or \u0060create_branch\u0060 for MySQL resizes on development\nbranches. MySQL parameter suggestions also need \u0060create_branch\u0060, plus \u0060delete_production_branch\u0060 on production\nbranches.\n\n",
+        "operationId": "AcceptInsightsAgentSuggestions",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "description": "The branch tuning run number from \u0060list_insights_agent_runs\u0060. Example: \u006012\u0060.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInsightsAgentSuggestionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "A suggestion could not be applied"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the accepted suggestions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptInsightsAgentSuggestions200ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:create_branch_keyspace"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:manage_insights_agent_suggestions"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:create_production_branch_keyspaces"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_insights_agent_suggestions"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "create_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "delete_production_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/suggestions/{id}/dismiss": {
+      "post": {
+        "tags": [
+          "Insights Agent suggestions"
+        ],
+        "summary": "Dismiss an Insights Agent suggestion",
+        "description": "\n",
+        "operationId": "DismissInsightsAgentSuggestion",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "description": "The branch tuning run number from \u0060list_insights_agent_runs\u0060. Example: \u006012\u0060.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The suggestion ID from \u0060list_insights_agent_suggestions\u0060",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "The suggestion is not open or failed"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the dismissed suggestion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightsAgentSuggestion"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "database:manage_insights_agent_suggestions"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:write_insights_agent"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:manage_insights_agent_suggestions"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_insights_agents"
+            ]
+          },
+          {
+            "service_token": [
+              "write_insights_agent"
             ]
           }
         ]
@@ -19283,12 +20376,12 @@
           {
             "name": "target_types",
             "in": "query",
-            "description": "Filter change requests by target type. Must contain one or more of: NekiAdmin, NekiCluster, NekiConfigurationProfile, NekiExternalShard, or NekiRouter",
+            "description": "Filter change requests by target type",
             "explode": false,
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/ListNekiChangeRequestsTargetTypesParameterItem"
               }
             }
           },
@@ -21549,7 +22642,7 @@
           "Branch changes"
         ],
         "summary": "Cancel a change request",
-        "description": "\n",
+        "description": "Canceling an unfinished authentication method change also requires the same access as \u0060update_branch_auth\u0060.\n",
         "operationId": "CancelBranchChangeRequest",
         "parameters": [
           {
@@ -27337,9 +28430,9 @@
           {
             "name": "state",
             "in": "query",
-            "description": "Filter by state of the deploy request (open, closed, deployed)",
+            "description": "Filter by state of the deploy request",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/ListDeployRequestsStateParameter"
             }
           },
           {
@@ -35775,7 +36868,8 @@
             ],
             "items": {
               "$ref": "#/components/schemas/AnomalyCorrelationsItem"
-            }
+            },
+            "description": "Queries correlated with the anomaly. Only included when retrieving a single anomaly."
           }
         }
       },
@@ -36036,7 +37130,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/BackupRestoredBranchesItem"
-            }
+            },
+            "description": "Branches that have been restored with this backup"
           },
           "actor": {
             "$ref": "#/components/schemas/BackupActor"
@@ -36664,11 +37759,7 @@
             "description": "The maximum number of replicas in each cell when autoscaling"
           },
           "target_cpu_utilization": {
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70"
+            "$ref": "#/components/schemas/ChangeRequestTargetCpuUtilization"
           },
           "previous_router_size": {
             "type": [
@@ -36831,6 +37922,7 @@
             "items": {
               "$ref": "#/components/schemas/ChangeRequestReplicasPerZoneItem"
             },
+            "description": "Beta: the replica count for each zone that overrides replicas_per_cell after the change. Only zones the bouncer runs in are listed",
             "x-experimental": true
           },
           "target": {
@@ -36865,6 +37957,7 @@
             "items": {
               "$ref": "#/components/schemas/ChangeRequestPreviousReplicasPerZoneItem"
             },
+            "description": "Beta: the replica count for each zone that overrides replicas_per_cell before the change. Only zones the bouncer runs in are listed",
             "x-experimental": true
           },
           "previous_target": {
@@ -36927,11 +38020,7 @@
             "description": "Whether or not the cluster SKU is enabled for the organization"
           },
           "provider": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The provider of the cluster SKU (nil, AWS or GCP)"
+            "$ref": "#/components/schemas/ClusterSizeSkuProvider"
           },
           "default_vtgate": {
             "type": "string",
@@ -37026,6 +38115,7 @@
           "foreign_keys_enabled",
           "restrict_branch_region",
           "prefer_instant",
+          "repository_connected",
           "insights_raw_queries",
           "plan",
           "insights_enabled",
@@ -37172,6 +38262,10 @@
           "prefer_instant": {
             "type": "boolean",
             "description": "Whether deploy requests default to instant deploy when it is available"
+          },
+          "repository_connected": {
+            "type": "boolean",
+            "description": "Whether a repository is connected to the database"
           },
           "insights_raw_queries": {
             "type": "boolean",
@@ -38363,13 +39457,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DeploymentDeployOperationsItem"
-            }
+            },
+            "description": "The schema operations the deployment will perform"
           },
           "deploy_operation_summaries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DeploymentDeployOperationSummariesItem"
-            }
+            },
+            "description": "The summary of schema operations the deployment will perform"
           },
           "lint_errors": {
             "type": "array",
@@ -38465,7 +39561,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/HorizonInstantMetricsMetricsItem"
-            }
+            },
+            "description": "The current metric values"
           }
         }
       },
@@ -38588,13 +39685,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/InsightsAgentRunQueryPatternsItem"
-            }
+            },
+            "description": "The slow query patterns the run reviews"
           },
           "schema_recommendations": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/InsightsAgentRunSchemaRecommendationsItem"
-            }
+            },
+            "description": "The schema recommendations the run implements"
           },
           "pull_request": {
             "$ref": "#/components/schemas/InsightsAgentRunPullRequest"
@@ -38603,7 +39702,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItem"
-            }
+            },
+            "description": "The configuration changes a branch tuning run suggests"
           },
           "cost": {
             "type": [
@@ -38630,7 +39730,8 @@
             ],
             "items": {
               "$ref": "#/components/schemas/InsightsAgentRunStagesItem"
-            }
+            },
+            "description": "The stages of the run\u0027s latest attempt, in the order they started"
           },
           "feedback_requested": {
             "type": [
@@ -38718,6 +39819,7 @@
           "day_of_month",
           "next_run_at",
           "paused_at",
+          "open_pull_request_limit_reached",
           "actor"
         ],
         "type": "object",
@@ -38772,8 +39874,127 @@
             ],
             "description": "When the schedule was paused after repeated publish failures. Enabling the schedule clears it."
           },
+          "open_pull_request_limit_reached": {
+            "type": "boolean",
+            "description": "Whether scheduled runs are skipped until some of the database\u0027s open Insights Agent pull requests are merged or closed"
+          },
           "actor": {
             "$ref": "#/components/schemas/InsightsAgentScheduleActor"
+          }
+        }
+      },
+      "InsightsAgentSuggestion": {
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "parameter",
+          "current_value",
+          "proposed_value",
+          "current_cluster",
+          "proposed_cluster",
+          "rationale",
+          "html_rationale",
+          "evidence",
+          "risk",
+          "restart_required",
+          "monthly_cost_delta_cents",
+          "state",
+          "expires_at",
+          "error",
+          "superseded_by_run_number",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the suggestion"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionKind"
+          },
+          "target": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionTarget"
+          },
+          "parameter": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionParameter"
+          },
+          "current_value": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The value when the suggestion was last checked"
+          },
+          "proposed_value": {
+            "type": "string",
+            "description": "The suggested value. A cluster size name, a replica count, or a parameter value."
+          },
+          "current_cluster": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionCurrentCluster"
+          },
+          "proposed_cluster": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionProposedCluster"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Why the agent suggests the change"
+          },
+          "html_rationale": {
+            "type": "string",
+            "description": "The rationale rendered as sanitized HTML"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InsightsAgentSuggestionEvidenceItem"
+            },
+            "description": "The measurements behind the suggestion"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionRisk"
+          },
+          "restart_required": {
+            "type": "boolean",
+            "description": "Whether applying the suggestion restarts the database or fails it over, interrupting open connections"
+          },
+          "monthly_cost_delta_cents": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The estimated change in monthly cost, in cents"
+          },
+          "state": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionState"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "When the suggestion can no longer be accepted"
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the suggestion was skipped or could not be applied"
+          },
+          "superseded_by_run_number": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The number of the newer branch tuning run on the same branch that superseded the suggestion"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the suggestion was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the suggestion was last updated"
           }
         }
       },
@@ -39030,7 +40251,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/MetricSeriesSeriesItem"
-            }
+            },
+            "description": "A list of the time series metric data"
           }
         }
       },
@@ -39287,7 +40509,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/NekiExtensionParametersItem"
-            }
+            },
+            "description": "Parameter settings for the extension"
           },
           "requires_update": {
             "$ref": "#/components/schemas/NekiExtensionRequiresUpdate"
@@ -39499,11 +40722,7 @@
             "description": "The maximum count of replicas in each cell when autoscaling"
           },
           "target_cpu_utilization": {
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70"
+            "$ref": "#/components/schemas/ChangeRequestTargetCpuUtilization"
           },
           "state": {
             "$ref": "#/components/schemas/NekiRouterState"
@@ -39620,8 +40839,7 @@
             "description": "The public ID of the shard"
           },
           "status": {
-            "type": "string",
-            "description": "One of assigned, unchanged, or failed"
+            "$ref": "#/components/schemas/NekiShardAssignmentStatus"
           },
           "error": {
             "$ref": "#/components/schemas/NekiShardAssignmentErrorProperty"
@@ -39944,8 +41162,7 @@
             "description": "Whether or not LLM usage is blocked for the organization. When true, LLM-powered features are disabled and can\u0027t be enabled"
           },
           "mcp_access_level": {
-            "type": "string",
-            "description": "The query access level MCP clients can be granted for the organization (none, read_only, or read_write)"
+            "$ref": "#/components/schemas/OrganizationMcpAccessLevel"
           },
           "multiple_admins_required_for_database_deletion": {
             "type": "boolean",
@@ -39988,7 +41205,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrganizationCustomRolePermissionsItem"
-            }
+            },
+            "description": "The permissions granted by the custom role. Must include show_organization."
           },
           "created_at": {
             "type": "string",
@@ -40172,7 +41390,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrganizationSsoDomainsItem"
-            }
+            },
+            "description": "Email domains registered for SSO"
           },
           "domain_verification_url": {
             "type": [
@@ -40215,19 +41434,22 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrganizationTeamMembersItem"
-            }
+            },
+            "description": "The members of the team"
           },
           "databases": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrganizationTeamDatabasesItem"
-            }
+            },
+            "description": "The databases in which the team has the admin role"
           },
           "analyst_databases": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrganizationTeamAnalystDatabasesItem"
-            }
+            },
+            "description": "The databases in which the team has the analyst role"
           },
           "name": {
             "type": "string",
@@ -40291,7 +41513,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrganizationTeamMembershipPasswordsItem"
-            }
+            },
+            "description": "IDs and display names of passwords this member created on databases assigned to the team."
           }
         }
       },
@@ -42994,6 +44217,77 @@
           }
         }
       },
+      "PaginatedPostgresClusterOidcPrincipal": {
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "total_count",
+          "total_pages",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \u0022list\u0022 for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "The total number of matching results"
+          },
+          "total_pages": {
+            "type": "integer",
+            "description": "The total number of pages of matching results"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostgresClusterOidcPrincipal"
+            }
+          }
+        }
+      },
       "PaginatedPostgresClusterResizeRequest": {
         "required": [
           "type",
@@ -43894,6 +45188,7 @@
             "items": {
               "$ref": "#/components/schemas/PostgresBouncerReplicasPerZoneItem"
             },
+            "description": "Beta: the replica count for each zone that overrides replicas_per_cell. Only zones the bouncer runs in are listed",
             "x-experimental": true
           },
           "created_at": {
@@ -43921,7 +45216,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostgresBouncerParametersItem"
-            }
+            },
+            "description": "The configured parameters"
           }
         }
       },
@@ -43965,6 +45261,7 @@
             "items": {
               "$ref": "#/components/schemas/PostgresBouncerResizeRequestReplicasPerZoneItem"
             },
+            "description": "Beta: the replica count for each zone that overrides replicas_per_cell after the resize. Only zones the bouncer runs in are listed",
             "x-experimental": true
           },
           "target": {
@@ -43985,6 +45282,7 @@
             "items": {
               "$ref": "#/components/schemas/PostgresBouncerResizeRequestPreviousReplicasPerZoneItem"
             },
+            "description": "Beta: the replica count for each zone that overrides replicas_per_cell before the resize. Only zones the bouncer runs in are listed",
             "x-experimental": true
           },
           "previous_target": {
@@ -44173,6 +45471,48 @@
           }
         }
       },
+      "PostgresClusterAuth": {
+        "required": [
+          "id",
+          "scram_enabled",
+          "oidc_enabled",
+          "oidc_audience",
+          "oidc_trust",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The ID of the authentication settings. Null until the settings are first saved."
+          },
+          "scram_enabled": {
+            "type": "boolean",
+            "description": "Whether roles can log in with a password"
+          },
+          "oidc_enabled": {
+            "type": "boolean",
+            "description": "Whether roles can log in with an OIDC token"
+          },
+          "oidc_audience": {
+            "type": "string",
+            "description": "The audience that OIDC tokens must use for this branch"
+          },
+          "oidc_trust": {
+            "$ref": "#/components/schemas/PostgresClusterAuthOidcTrust"
+          },
+          "updated_at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the settings were last updated"
+          }
+        }
+      },
       "PostgresClusterCidr": {
         "required": [
           "id",
@@ -44233,6 +45573,49 @@
           }
         }
       },
+      "PostgresClusterOidcPrincipal": {
+        "required": [
+          "id",
+          "principal",
+          "role_id",
+          "role_name",
+          "role_username",
+          "role_base_username"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the principal"
+          },
+          "principal": {
+            "type": "string",
+            "description": "The IAM principal ARN"
+          },
+          "role_id": {
+            "type": "string",
+            "description": "The ID of the Postgres role the principal logs in as"
+          },
+          "role_name": {
+            "type": "string",
+            "description": "The PlanetScale name of the role"
+          },
+          "role_username": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The database user name of the role"
+          },
+          "role_base_username": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The base username of the role without branch routing suffix"
+          }
+        }
+      },
       "PostgresClusterResizeRequest": {
         "required": [
           "id",
@@ -44268,7 +45651,9 @@
           "previous_storage_type",
           "previous_storage_iops",
           "previous_storage_throughput_mibs",
-          "confirm_shrink"
+          "confirm_shrink",
+          "auth_method",
+          "previous_auth_method"
         ],
         "type": "object",
         "properties": {
@@ -44408,6 +45793,12 @@
           "confirm_shrink": {
             "type": "boolean",
             "description": "Whether the change re-applies the current minimum disk size to shrink the provisioned disk"
+          },
+          "auth_method": {
+            "$ref": "#/components/schemas/PostgresClusterResizeRequestAuthMethod"
+          },
+          "previous_auth_method": {
+            "$ref": "#/components/schemas/PostgresClusterResizeRequestPreviousAuthMethod"
           }
         }
       },
@@ -44450,7 +45841,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostgresExtensionParametersItem"
-            }
+            },
+            "description": "Parameter settings for the extension"
           },
           "requires_update": {
             "$ref": "#/components/schemas/PostgresExtensionRequiresUpdate"
@@ -44647,8 +46039,7 @@
             "description": "The name of the dedicated read replica"
           },
           "state": {
-            "type": "string",
-            "description": "The state of the dedicated read replica: pending, ready, or deleting"
+            "$ref": "#/components/schemas/PostgresReadOnlyReplicaState"
           },
           "replicas": {
             "type": "integer",
@@ -44751,7 +46142,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostgresReadOnlyReplicaParametersItem"
-            }
+            },
+            "description": "The configured parameters"
           }
         }
       },
@@ -45515,7 +46907,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/QueryTagValuesItem"
-            }
+            },
+            "description": "The tag values"
           }
         }
       },
@@ -45745,7 +47138,8 @@
             ],
             "items": {
               "$ref": "#/components/schemas/ServiceTokenServiceTokenAccessesItem"
-            }
+            },
+            "description": "The accesses issued to this service token"
           },
           "oauth_accesses_by_resource": {
             "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResource"
@@ -45817,7 +47211,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TabletInstantMetricsMetricsItem"
-            }
+            },
+            "description": "The current metric values"
           }
         }
       },
@@ -45843,7 +47238,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ThrottlerConfigurationsConfigurationsItem"
-            }
+            },
+            "description": "Keyspace throttler configurations that exist in the configurable resource (database or deploy request)"
           }
         }
       },
@@ -45912,7 +47308,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TrafficBudgetRulesItem"
-            }
+            },
+            "description": "Traffic rules"
           },
           "created_at": {
             "type": "string",
@@ -45947,7 +47344,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TrafficRuleTagsItem"
-            }
+            },
+            "description": "The tags associated with this rule"
           },
           "fingerprint": {
             "type": [
@@ -46077,7 +47475,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/VitessParameterDefinitionBranchParametersVtgateItem"
-            }
+            },
+            "description": "The VTGate parameters for the branch. \u0060min\u0060 and \u0060max\u0060 are included when a parameter has a range: numbers for integer, float, and bytes parameters, and duration strings such as \u0060720h\u0060 for duration parameters."
           },
           "keyspaces": {
             "$ref": "#/components/schemas/VitessParameterDefinitionBranchParametersKeyspacesProperty"
@@ -46316,7 +47715,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The organization, database or keyspace the action applies to"
       },
       "ApprovalRequestActor": {
         "required": [
@@ -46338,7 +47738,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who requested the action"
       },
       "ApprovalRequestApprovedBy": {
         "required": [
@@ -46363,7 +47764,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The admin who approved the request"
       },
       "AuthAttemptExportFilters": {
         "type": "object",
@@ -46438,7 +47840,8 @@
             },
             "description": "Authentication backend routes"
           }
-        }
+        },
+        "description": "The filters used for the export"
       },
       "BackupRestoredBranchesItem": {
         "required": [
@@ -46498,7 +47901,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the backup"
       },
       "BackupBackupPolicy": {
         "required": [
@@ -46601,7 +48005,8 @@
             "type": "boolean",
             "description": "Whether the policy is a required system backup"
           }
-        }
+        },
+        "description": "The backup policy that created this backup"
       },
       "BackupSchemaSnapshot": {
         "required": [
@@ -46644,7 +48049,8 @@
             "type": "string",
             "description": "The URL to the schema snapshot in the PlanetScale app"
           }
-        }
+        },
+        "description": "The schema snapshot associated with this backup"
       },
       "BackupDatabaseBranch": {
         "required": [
@@ -46682,7 +48088,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The database branch that this backup belongs to"
       },
       "BranchConfigChangeRequestActor": {
         "required": [
@@ -46704,7 +48111,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the config change request"
       },
       "BranchInfrastructureKeyspaceShardsItem": {
         "required": [
@@ -46753,7 +48161,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who initiated the change request"
       },
       "ChangeRequestStorage": {
         "required": [
@@ -46803,7 +48212,8 @@
             ],
             "description": "The storage throughput in MiB/s"
           }
-        }
+        },
+        "description": "The storage configuration"
       },
       "ChangeRequestPreviousStorage": {
         "required": [
@@ -46853,7 +48263,8 @@
             ],
             "description": "The storage throughput in MiB/s"
           }
-        }
+        },
+        "description": "The previous storage configuration"
       },
       "ChangeRequestReplicasPerZoneItem": {
         "required": [
@@ -46970,9 +48381,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/DatabaseRegionAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
-        }
+        },
+        "description": "The default branch region"
       },
       "DatabaseBranchActor": {
         "required": [
@@ -46997,7 +48410,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the branch"
       },
       "DatabaseBranchRestoredFromBranch": {
         "required": [
@@ -47035,7 +48449,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The parent branch from which the branch was restored"
       },
       "DatabaseBranchRegion": {
         "required": [
@@ -47118,9 +48533,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/DatabaseBranchRegionAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
-        }
+        },
+        "description": "Region in which the branch is deployed"
       },
       "DatabaseBranchKeyspaceStorage": {
         "required": [
@@ -47146,7 +48563,8 @@
           "disk_scaling_strategy": {
             "$ref": "#/components/schemas/DatabaseBranchKeyspaceStorageDiskScalingStrategy"
           }
-        }
+        },
+        "description": "Disk storage configuration for the keyspace\u0027s dedicated disks"
       },
       "DatabaseBranchKeyspaceReplicationDurabilityConstraints": {
         "type": "object",
@@ -47154,7 +48572,8 @@
           "strategy": {
             "$ref": "#/components/schemas/DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy"
           }
-        }
+        },
+        "description": "Replication durability configuration"
       },
       "DatabaseBranchKeyspaceVreplicationFlags": {
         "required": [
@@ -47176,7 +48595,8 @@
             "type": "boolean",
             "description": "Enable VPlayer batching"
           }
-        }
+        },
+        "description": "VReplication configuration"
       },
       "DatabaseBranchKeyspaceThrottler": {
         "required": [
@@ -47196,7 +48616,8 @@
             ],
             "description": "Replication lag in seconds that trips the throttler"
           }
-        }
+        },
+        "description": "Tablet throttler configuration"
       },
       "DatabaseBranchPasswordActor": {
         "required": [
@@ -47221,7 +48642,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who created the password"
       },
       "DatabaseBranchPasswordRegion": {
         "required": [
@@ -47304,9 +48726,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/DatabaseBranchPasswordRegionAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
-        }
+        },
+        "description": "The region in which the password\u0027s branch operates"
       },
       "DatabaseBranchPasswordDatabaseBranch": {
         "required": [
@@ -47338,7 +48762,8 @@
             "type": "boolean",
             "description": "True if private connectivity is enabled"
           }
-        }
+        },
+        "description": "The branch for which the password was issued"
       },
       "DatabaseBranchPasswordWithSecretActor": {
         "required": [
@@ -47363,7 +48788,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who created the password"
       },
       "DatabaseBranchPasswordWithSecretRegion": {
         "required": [
@@ -47446,9 +48872,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/DatabaseBranchPasswordWithSecretRegionAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
-        }
+        },
+        "description": "The region in which the password\u0027s branch operates"
       },
       "DatabaseBranchPasswordWithSecretDatabaseBranch": {
         "required": [
@@ -47480,7 +48908,8 @@
             "type": "boolean",
             "description": "True if private connectivity is enabled"
           }
-        }
+        },
+        "description": "The branch for which the password was issued"
       },
       "DatabaseDeployRequestActor": {
         "required": [
@@ -47502,7 +48931,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the deploy request"
       },
       "DatabaseDeployRequestClosedBy": {
         "required": [
@@ -47527,7 +48957,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who closed the deploy request. Excluded from the slim view."
       },
       "DatabaseDeployRequestBranchDeletedBy": {
         "required": [
@@ -47552,7 +48983,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who deleted the deploy request branch. Excluded from the slim view."
       },
       "DatabaseDeployRequestDeployment": {
         "required": [
@@ -47713,13 +49145,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DatabaseDeployRequestDeploymentDeployOperationsItem"
-            }
+            },
+            "description": "The schema operations the deployment will perform"
           },
           "deploy_operation_summaries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DatabaseDeployRequestDeploymentDeployOperationSummariesItem"
-            }
+            },
+            "description": "The summary of schema operations the deployment will perform"
           },
           "lint_errors": {
             "type": "array",
@@ -47794,7 +49228,8 @@
             ],
             "description": "A human-readable reason the deploy queue is paused, if known"
           }
-        }
+        },
+        "description": "The deployment for the deploy request"
       },
       "DatabaseWebhookActor": {
         "required": [
@@ -47819,7 +49254,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user or service token that created the webhook"
       },
       "DeployRequestReviewActor": {
         "required": [
@@ -47841,7 +49277,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who created the review"
       },
       "DeploymentDeployOperationsItem": {
         "required": [
@@ -48017,7 +49454,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DeploymentDeployOperationSummariesItemDeployErrorsItem"
-            }
+            },
+            "description": "Deploy errors for the deploy operation summary"
           },
           "ddl_statement": {
             "type": "string",
@@ -48101,7 +49539,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DeploymentDeployOperationSummariesItemOperationsItem"
-            }
+            },
+            "description": "The individual deploy operations that make up this summary"
           }
         }
       },
@@ -48128,7 +49567,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor that initiated the deployment."
       },
       "DeploymentCutoverActor": {
         "required": [
@@ -48153,7 +49593,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor that initiated the cutover for the deployment."
       },
       "DeploymentCancelledActor": {
         "required": [
@@ -48178,7 +49619,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor that cancelled the deployment."
       },
       "HorizonInstantMetricsBranch": {
         "required": [
@@ -48213,7 +49655,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The branch these metrics belong to"
       },
       "HorizonInstantMetricsMetricsItem": {
         "required": [
@@ -48235,7 +49678,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/HorizonInstantMetricsMetricsItemValuesItem"
-            }
+            },
+            "description": "Metric values grouped by their dimensions. Common keys are pod, role, and value; additional dimension keys may be present."
           }
         }
       },
@@ -48259,7 +49703,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user or service token that started the run, or the PlanetScale bot for scheduled runs"
       },
       "InsightsAgentRunBranch": {
         "required": [
@@ -48294,7 +49739,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The branch the run belongs to"
       },
       "InsightsAgentRunSchedule": {
         "required": [
@@ -48308,6 +49754,7 @@
           "day_of_month",
           "next_run_at",
           "paused_at",
+          "open_pull_request_limit_reached",
           "actor"
         ],
         "type": [
@@ -48365,10 +49812,15 @@
             ],
             "description": "When the schedule was paused after repeated publish failures. Enabling the schedule clears it."
           },
+          "open_pull_request_limit_reached": {
+            "type": "boolean",
+            "description": "Whether scheduled runs are skipped until some of the database\u0027s open Insights Agent pull requests are merged or closed"
+          },
           "actor": {
             "$ref": "#/components/schemas/InsightsAgentRunScheduleActor"
           }
-        }
+        },
+        "description": "The schedule that started the run"
       },
       "InsightsAgentRunQueryPatternsItem": {
         "required": [
@@ -48486,7 +49938,8 @@
           "deploy_request": {
             "$ref": "#/components/schemas/InsightsAgentRunPullRequestDeployRequest"
           }
-        }
+        },
+        "description": "The pull request the run opened"
       },
       "InsightsAgentRunSuggestionsItem": {
         "required": [
@@ -48521,10 +49974,10 @@
             "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemKind"
           },
           "target": {
-            "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemTargetProperty"
+            "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemTarget"
           },
           "parameter": {
-            "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemParameterProperty"
+            "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemParameter"
           },
           "current_value": {
             "type": [
@@ -48554,9 +50007,9 @@
           "evidence": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemEvidenceItemProperty"
+              "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemEvidenceItem"
             },
-            "description": "The measurements behind the suggestion, each with a metric, statistic, value, and unit"
+            "description": "The measurements behind the suggestion"
           },
           "risk": {
             "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemRisk"
@@ -48673,7 +50126,8 @@
             "type": "string",
             "description": "When the feedback was last changed"
           }
-        }
+        },
+        "description": "The caller\u0027s feedback on the run"
       },
       "InsightsAgentScheduleActor": {
         "required": [
@@ -48694,6 +50148,134 @@
           "avatar_url": {
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
+          }
+        },
+        "description": "Who created the schedule"
+      },
+      "InsightsAgentSuggestionTarget": {
+        "required": [
+          "type",
+          "name",
+          "shard"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionTargetType"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The keyspace name, for keyspace and shard targets"
+          },
+          "shard": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The shard name, for shard targets"
+          }
+        },
+        "description": "The cluster, keyspace, shard, or VTGates the suggestion changes"
+      },
+      "InsightsAgentSuggestionParameter": {
+        "required": [
+          "namespace",
+          "name"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "description": "The parameter namespace"
+          },
+          "name": {
+            "type": "string",
+            "description": "The parameter name"
+          }
+        },
+        "description": "The parameter\u0027s namespace and name, for parameter suggestions"
+      },
+      "InsightsAgentSuggestionCurrentCluster": {
+        "required": [
+          "display_name",
+          "sort_order",
+          "metal"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The cluster size\u0027s display name"
+          },
+          "sort_order": {
+            "type": "integer",
+            "description": "Where the cluster size sorts among sizes, smallest first"
+          },
+          "metal": {
+            "type": "boolean",
+            "description": "Whether the cluster size uses PlanetScale Metal storage"
+          }
+        },
+        "description": "The current cluster size, for cluster size suggestions"
+      },
+      "InsightsAgentSuggestionProposedCluster": {
+        "required": [
+          "display_name",
+          "sort_order",
+          "metal"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The cluster size\u0027s display name"
+          },
+          "sort_order": {
+            "type": "integer",
+            "description": "Where the cluster size sorts among sizes, smallest first"
+          },
+          "metal": {
+            "type": "boolean",
+            "description": "Whether the cluster size uses PlanetScale Metal storage"
+          }
+        },
+        "description": "The suggested cluster size, for cluster size suggestions"
+      },
+      "InsightsAgentSuggestionEvidenceItem": {
+        "required": [
+          "metric",
+          "statistic",
+          "value",
+          "unit"
+        ],
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "The measured metric"
+          },
+          "statistic": {
+            "$ref": "#/components/schemas/InsightsAgentSuggestionEvidenceItemStatistic"
+          },
+          "value": {
+            "type": "number",
+            "description": "The measured value"
+          },
+          "unit": {
+            "type": "string",
+            "description": "The value\u0027s unit"
           }
         }
       },
@@ -48717,7 +50299,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the config change request"
       },
       "KeyspaceResizeRequestActor": {
         "required": [
@@ -48739,7 +50322,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the resize request"
       },
       "MetricSeriesSeriesItem": {
         "required": [
@@ -48798,7 +50382,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who initiated the branch resize request"
       },
       "NekiAdminSku": {
         "required": [
@@ -48830,7 +50415,8 @@
             "type": "integer",
             "description": "The sort order of the Neki admin SKU"
           }
-        }
+        },
+        "description": "The size of the admin"
       },
       "NekiExtensionParametersItem": {
         "required": [
@@ -49001,7 +50587,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the parameter"
       },
       "NekiRouterSku": {
         "required": [
@@ -49046,7 +50633,8 @@
             "type": "boolean",
             "description": "Whether or not the router SKU is enabled for the organization"
           }
-        }
+        },
+        "description": "The size of the router"
       },
       "NekiShardConfigurationProfileStorage": {
         "required": [
@@ -49093,7 +50681,8 @@
             ],
             "description": "The storage throughput in MiB/s"
           }
-        }
+        },
+        "description": "The storage configuration for the configuration profile"
       },
       "OrganizationCustomRolePermissionsItem": {
         "required": [
@@ -49185,7 +50774,8 @@
             ],
             "description": "Whether or not the user is verified by email."
           }
-        }
+        },
+        "description": "The user who sent the invitation"
       },
       "OrganizationInvitationRecipient": {
         "required": [
@@ -49269,7 +50859,8 @@
             ],
             "description": "Whether or not the user is verified by email."
           }
-        }
+        },
+        "description": "The invited user, if they already have an account"
       },
       "OrganizationMembershipUser": {
         "required": [
@@ -49350,7 +50941,8 @@
             ],
             "description": "Whether or not the user is verified by email."
           }
-        }
+        },
+        "description": "The user who is a member of the organization"
       },
       "OrganizationSsoDomainsItem": {
         "required": [
@@ -49423,7 +51015,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The creator of the team"
       },
       "OrganizationTeamMembersItem": {
         "required": [
@@ -49639,7 +51232,8 @@
             ],
             "description": "Whether or not the user is verified by email."
           }
-        }
+        },
+        "description": "The user who is a member of the team"
       },
       "OrganizationTeamMembershipActor": {
         "required": [
@@ -49661,7 +51255,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who added the member to the team"
       },
       "OrganizationTeamMembershipPasswordsItem": {
         "required": [
@@ -50553,7 +52148,8 @@
             ],
             "items": {
               "$ref": "#/components/schemas/PaginatedPlanetscaleRegionDataItemAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
         }
       },
@@ -51094,7 +52690,8 @@
             "type": "integer",
             "description": "The sort order of the Postgres bouncer SKU"
           }
-        }
+        },
+        "description": "The size of the bouncer"
       },
       "PostgresBouncerReplicasPerZoneItem": {
         "required": [
@@ -51133,7 +52730,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the bouncer"
       },
       "PostgresBouncerBranch": {
         "required": [
@@ -51168,7 +52766,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The branch that owns the bouncer"
       },
       "PostgresBouncerParametersItem": {
         "required": [
@@ -51373,7 +52972,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who initiated the bouncer resize"
       },
       "PostgresBouncerResizeRequestBouncer": {
         "required": [
@@ -51408,7 +53008,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The bouncer that is resizing"
       },
       "PostgresBouncerResizeRequestSku": {
         "required": [
@@ -51440,7 +53041,8 @@
             "type": "integer",
             "description": "The sort order of the Postgres bouncer SKU"
           }
-        }
+        },
+        "description": "The new size of the bouncer"
       },
       "PostgresBouncerResizeRequestPreviousSku": {
         "required": [
@@ -51472,7 +53074,8 @@
             "type": "integer",
             "description": "The sort order of the Postgres bouncer SKU"
           }
-        }
+        },
+        "description": "The old size of the bouncer"
       },
       "PostgresBouncerRestartActor": {
         "required": [
@@ -51494,7 +53097,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who requested the restart"
       },
       "PostgresBranchMaintenanceEventBranch": {
         "required": [
@@ -51529,7 +53133,44 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The branch the maintenance applies to"
+      },
+      "PostgresClusterAuthOidcTrust": {
+        "required": [
+          "provider",
+          "issuer_url",
+          "max_token_lifetime_seconds",
+          "max_token_age_seconds"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AwsProvider"
+          },
+          "issuer_url": {
+            "type": "string",
+            "description": "The OIDC issuer URL"
+          },
+          "max_token_lifetime_seconds": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The maximum token lifetime in seconds"
+          },
+          "max_token_age_seconds": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The maximum token age in seconds"
+          }
+        },
+        "description": "The OIDC issuer settings"
       },
       "PostgresClusterCidrActor": {
         "required": [
@@ -51551,7 +53192,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the entry"
       },
       "PostgresClusterResizeRequestActor": {
         "required": [
@@ -51573,7 +53215,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The user who initiated the branch change request"
       },
       "PostgresExtensionParametersItem": {
         "required": [
@@ -51744,7 +53387,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the parameter"
       },
       "PostgresReadOnlyReplicaActor": {
         "required": [
@@ -51766,7 +53410,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the dedicated read replica"
       },
       "PostgresReadOnlyReplicaRegion": {
         "required": [
@@ -51849,9 +53494,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/PostgresReadOnlyReplicaRegionAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
-        }
+        },
+        "description": "The region in which the dedicated read replica was created"
       },
       "PostgresReadOnlyReplicaParametersItem": {
         "required": [
@@ -52035,7 +53682,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The branch that owns the role"
       },
       "PostgresRoleActor": {
         "required": [
@@ -52057,7 +53705,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the role"
       },
       "PostgresRoleQuerySafetySettings": {
         "required": [
@@ -52072,7 +53721,8 @@
           "require_where_on_update": {
             "$ref": "#/components/schemas/PostgresRoleQuerySafetySettingsRequireWhereOnUpdate"
           }
-        }
+        },
+        "description": "Query safety settings for the role"
       },
       "PostgresSwitchoverActor": {
         "required": [
@@ -52094,7 +53744,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who requested the switchover"
       },
       "QueryPatternsDownloadActor": {
         "required": [
@@ -52116,7 +53767,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who initiated the download"
       },
       "QueryTagValuesItem": {
         "required": [
@@ -52162,7 +53814,8 @@
             "type": "integer",
             "description": "The number of the deploy request"
           }
-        }
+        },
+        "description": "The deploy request that closed this recommendation"
       },
       "SchemaRecommendationDismissedBy": {
         "required": [
@@ -52187,7 +53840,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who dismissed the recommendation"
       },
       "ServiceTokenServiceTokenAccessesItem": {
         "required": [
@@ -52254,7 +53908,8 @@
           "user": {
             "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceUser"
           }
-        }
+        },
+        "description": "The oauth accesses issued to this service token"
       },
       "SubscriptionDatabase": {
         "required": [
@@ -52289,7 +53944,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The database the report covers"
       },
       "TabletInstantMetricsBranch": {
         "required": [
@@ -52324,7 +53980,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The branch these metrics belong to"
       },
       "TabletInstantMetricsMetricsItem": {
         "required": [
@@ -52346,7 +54003,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TabletInstantMetricsMetricsItemValuesItem"
-            }
+            },
+            "description": "Metric values grouped by their dimensions. Common keys are pod, role, and value; additional dimension keys may be present."
           }
         }
       },
@@ -52383,7 +54041,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The resource that owns the throttler configurations; either a database or deploy request"
       },
       "ThrottlerConfigurationsConfigurationsItem": {
         "required": [
@@ -52422,7 +54081,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the budget"
       },
       "TrafficBudgetRulesItem": {
         "required": [
@@ -52447,7 +54107,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TrafficBudgetRulesItemTagsItem"
-            }
+            },
+            "description": "The tags associated with this rule"
           },
           "fingerprint": {
             "type": [
@@ -52526,7 +54187,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the rule"
       },
       "UserDefaultOrganization": {
         "required": [
@@ -52564,7 +54226,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The default organization for the user."
       },
       "VitessParameterDefinitionBranchParametersVtgateItem": {
         "required": [
@@ -52913,7 +54576,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DatabaseDeployRequestDeploymentDeployOperationSummariesItemDeployErrorsItem"
-            }
+            },
+            "description": "Deploy errors for the deploy operation summary"
           },
           "ddl_statement": {
             "type": "string",
@@ -52997,7 +54661,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DatabaseDeployRequestDeploymentDeployOperationSummariesItemOperationsItem"
-            }
+            },
+            "description": "The individual deploy operations that make up this summary"
           }
         }
       },
@@ -53024,7 +54689,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor that initiated the deployment."
       },
       "DatabaseDeployRequestDeploymentCutoverActor": {
         "required": [
@@ -53049,7 +54715,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor that initiated the cutover for the deployment."
       },
       "DatabaseDeployRequestDeploymentCancelledActor": {
         "required": [
@@ -53074,7 +54741,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor that cancelled the deployment."
       },
       "DeploymentDeployOperationSummariesItemDeployErrorsItem": {
         "required": [
@@ -53192,7 +54860,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "Who created the schedule"
       },
       "InsightsAgentRunPullRequestDeployRequest": {
         "required": [
@@ -53217,7 +54886,57 @@
             "type": "string",
             "description": "The PlanetScale app address for the deploy request"
           }
-        }
+        },
+        "description": "The deploy request opened for the pull request\u0027s migration"
+      },
+      "InsightsAgentRunSuggestionsItemTarget": {
+        "required": [
+          "type",
+          "name",
+          "shard"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemTargetType"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The keyspace name, for keyspace and shard targets"
+          },
+          "shard": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The shard name, for shard targets"
+          }
+        },
+        "description": "The cluster, keyspace, shard, or VTGates the suggestion changes"
+      },
+      "InsightsAgentRunSuggestionsItemParameter": {
+        "required": [
+          "namespace",
+          "name"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "description": "The parameter namespace"
+          },
+          "name": {
+            "type": "string",
+            "description": "The parameter name"
+          }
+        },
+        "description": "The parameter\u0027s namespace and name, for parameter suggestions"
       },
       "InsightsAgentRunSuggestionsItemCurrentCluster": {
         "required": [
@@ -53242,7 +54961,8 @@
             "type": "boolean",
             "description": "Whether the cluster size uses PlanetScale Metal storage"
           }
-        }
+        },
+        "description": "The current cluster size, for cluster size suggestions"
       },
       "InsightsAgentRunSuggestionsItemProposedCluster": {
         "required": [
@@ -53267,6 +54987,33 @@
             "type": "boolean",
             "description": "Whether the cluster size uses PlanetScale Metal storage"
           }
+        },
+        "description": "The suggested cluster size, for cluster size suggestions"
+      },
+      "InsightsAgentRunSuggestionsItemEvidenceItem": {
+        "required": [
+          "metric",
+          "statistic",
+          "value",
+          "unit"
+        ],
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "The measured metric"
+          },
+          "statistic": {
+            "$ref": "#/components/schemas/InsightsAgentRunSuggestionsItemEvidenceItemStatistic"
+          },
+          "value": {
+            "type": "number",
+            "description": "The measured value"
+          },
+          "unit": {
+            "type": "string",
+            "description": "The value\u0027s unit"
+          }
         }
       },
       "NekiExtensionParametersItemActor": {
@@ -53289,7 +55036,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the parameter"
       },
       "OrganizationInvitationSenderDefaultOrganization": {
         "required": [
@@ -53327,7 +55075,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The default organization for the user."
       },
       "OrganizationInvitationRecipientDefaultOrganization": {
         "required": [
@@ -53365,7 +55114,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The default organization for the user."
       },
       "OrganizationMembershipUserDefaultOrganization": {
         "required": [
@@ -53403,7 +55153,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The default organization for the user."
       },
       "OrganizationTeamMembersItemDefaultOrganization": {
         "required": [
@@ -53441,7 +55192,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The default organization for the user."
       },
       "OrganizationTeamMembershipUserDefaultOrganization": {
         "required": [
@@ -53479,7 +55231,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The default organization for the user."
       },
       "PaginatedConfigChangeRequestDataItemActor": {
         "required": [
@@ -53501,7 +55254,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the config change request"
       },
       "PaginatedDatabaseBranchReadOnlyRegionDataItemActor": {
         "required": [
@@ -53523,7 +55277,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the read-only region"
       },
       "PaginatedDatabaseBranchReadOnlyRegionDataItemRegion": {
         "required": [
@@ -53606,9 +55361,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/PaginatedDatabaseBranchReadOnlyRegionDataItemRegionAvailabilityZonesItem"
-            }
+            },
+            "description": "Availability zones in this region"
           }
-        }
+        },
+        "description": "The region in which the read-only region was created"
       },
       "PaginatedDatabaseEventDataItemPayload": {
         "required": [
@@ -53639,7 +55396,8 @@
           "resource": {
             "$ref": "#/components/schemas/PaginatedDatabaseEventDataItemPayloadResourceProperty"
           }
-        }
+        },
+        "description": "The payload webhooks receive for the event"
       },
       "PaginatedLineItemDataItemResource": {
         "required": [
@@ -53674,7 +55432,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The resource for the line item, like a branch or database."
       },
       "PaginatedPlanetscaleRegionDataItemAvailabilityZonesItem": {
         "required": [
@@ -53721,7 +55480,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who initiated the change"
       },
       "PaginatedPostgresReadOnlyReplicaChangeRequestDataItemReplica": {
         "required": [
@@ -53756,7 +55516,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The dedicated read replica being changed"
       },
       "PaginatedSsoChangeDataItemTeam": {
         "required": [
@@ -53781,7 +55542,8 @@
             "type": "string",
             "description": "The slug of the team"
           }
-        }
+        },
+        "description": "The team, for team changes"
       },
       "PaginatedSsoChangeDataItemUser": {
         "required": [
@@ -53808,7 +55570,8 @@
             "type": "string",
             "description": "The avatar URL of the user"
           }
-        }
+        },
+        "description": "The member the change applies to"
       },
       "PostgresBouncerParametersItemActor": {
         "required": [
@@ -53830,7 +55593,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the parameter"
       },
       "PostgresExtensionParametersItemActor": {
         "required": [
@@ -53852,7 +55616,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the parameter"
       },
       "PostgresReadOnlyReplicaRegionAvailabilityZonesItem": {
         "required": [
@@ -53899,7 +55664,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the parameter"
       },
       "ServiceTokenServiceTokenAccessesItemResource": {
         "required": [
@@ -53934,7 +55700,8 @@
             ],
             "description": "When the resource was deleted, if deleted"
           }
-        }
+        },
+        "description": "The resource the service token access grants access to"
       },
       "ServiceTokenOAuthAccessesByResourceDatabase": {
         "required": [
@@ -53947,15 +55714,18 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceDatabaseDatabasesItem"
-            }
+            },
+            "description": "Databases the token can access"
           },
           "accesses": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceDatabaseAccessesItem"
-            }
+            },
+            "description": "Accesses the token has on the resources"
           }
-        }
+        },
+        "description": "Database access for the token"
       },
       "ServiceTokenOAuthAccessesByResourceOrganization": {
         "required": [
@@ -53968,15 +55738,18 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceOrganizationOrganizationsItem"
-            }
+            },
+            "description": "Organizations the token can access"
           },
           "accesses": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceOrganizationAccessesItem"
-            }
+            },
+            "description": "Accesses the token has on the resources"
           }
-        }
+        },
+        "description": "Organization access for the token"
       },
       "ServiceTokenOAuthAccessesByResourceBranch": {
         "required": [
@@ -53989,15 +55762,18 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceBranchBranchesItem"
-            }
+            },
+            "description": "Branches the token can access"
           },
           "accesses": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceBranchAccessesItem"
-            }
+            },
+            "description": "Accesses the token has on the resources"
           }
-        }
+        },
+        "description": "Branch access for the token"
       },
       "ServiceTokenOAuthAccessesByResourceUser": {
         "required": [
@@ -54010,15 +55786,18 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceUserUsersItem"
-            }
+            },
+            "description": "Users the token can access"
           },
           "accesses": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ServiceTokenOAuthAccessesByResourceUserAccessesItem"
-            }
+            },
+            "description": "Accesses the token has on the resources"
           }
-        }
+        },
+        "description": "User access for the token"
       },
       "TabletInstantMetricsMetricsItemValuesItem": {
         "required": [
@@ -54088,7 +55867,8 @@
             "type": "string",
             "description": "The URL of the actor\u0027s avatar"
           }
-        }
+        },
+        "description": "The actor who created the rule"
       },
       "VitessParameterDefinitionBranchParametersKeyspacesAdditionalProperties": {
         "type": "object",
@@ -54390,8 +56170,7 @@
             "description": "The expected monthly budget for the organization"
           },
           "mcp_access_level": {
-            "type": "string",
-            "description": "The query access level MCP clients can be granted for the organization (none, read_only, or read_write)"
+            "$ref": "#/components/schemas/UpdateOrganizationRequestMcpAccessLevel"
           },
           "multiple_admins_required_for_database_deletion": {
             "type": "boolean",
@@ -54496,6 +56275,10 @@
           "major_version": {
             "type": "string",
             "description": "For PostgreSQL and Neki databases, the PostgreSQL major version to use for the database. Defaults to the latest available major version."
+          },
+          "minor_version": {
+            "type": "string",
+            "description": "For Neki databases, the PostgreSQL minor version to use, such as \u00603\u0060 for PostgreSQL 18.3."
           },
           "storage": {
             "$ref": "#/components/schemas/CreateDatabaseRequestStorage"
@@ -54637,6 +56420,10 @@
             "type": "string",
             "description": "For PostgreSQL and Neki databases, the PostgreSQL major version to use for the branch. Defaults to the major version of the parent branch if it exists or the database\u0027s default branch major version. Ignored for branches restored from backups."
           },
+          "minor_version": {
+            "type": "string",
+            "description": "For a Neki database, the PostgreSQL minor version to use for the branch. Ignored for branches restored from backup."
+          },
           "create_database_if_missing": {
             "type": "boolean",
             "description": "Create a new database for the branch if the database does not exist. Defaults to false."
@@ -54673,6 +56460,31 @@
           },
           "parameters": {
             "$ref": "#/components/schemas/UpdateAdminRequestParameters"
+          }
+        }
+      },
+      "UpdateBranchAuthRequest": {
+        "type": "object",
+        "properties": {
+          "oidc_trust": {
+            "$ref": "#/components/schemas/UpdateBranchAuthRequestOidcTrust"
+          }
+        }
+      },
+      "CreateBranchAuthOidcPrincipalRequest": {
+        "required": [
+          "principal",
+          "role_id"
+        ],
+        "type": "object",
+        "properties": {
+          "principal": {
+            "type": "string",
+            "description": "The AWS IAM role or user ARN (not an STS session ARN). Each principal maps to one role (maximum 256 per branch)."
+          },
+          "role_id": {
+            "type": "string",
+            "description": "The ID of an existing, non-expiring Postgres role on this branch from \u0060list_roles\u0060."
           }
         }
       },
@@ -54782,6 +56594,9 @@
           "replicas": {
             "type": "integer",
             "description": "The total number of replicas"
+          },
+          "auth_method": {
+            "$ref": "#/components/schemas/UpdateBranchChangeRequestRequestAuthMethod"
           },
           "extensions": {
             "type": "array",
@@ -55135,6 +56950,21 @@
           "note": {
             "type": "string",
             "description": "A note about the run"
+          }
+        }
+      },
+      "AcceptInsightsAgentSuggestionsRequest": {
+        "required": [
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the suggestions to apply"
           }
         }
       },
@@ -56248,6 +58078,18 @@
           "$ref": "#/components/schemas/PostgresExtension"
         }
       },
+      "ListInsightsAgentSuggestions200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/InsightsAgentSuggestion"
+        }
+      },
+      "AcceptInsightsAgentSuggestions200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/InsightsAgentSuggestion"
+        }
+      },
       "ListInsightsAgentSchedules200ResponseSchema": {
         "type": "array",
         "items": {
@@ -56482,20 +58324,6 @@
         ],
         "description": "The request to revert the schema operations in this deployment"
       },
-      "InsightsAgentRunSuggestionsItemTargetProperty": {
-        "type": "object",
-        "description": "The cluster, keyspace, shard, or VTGates the suggestion changes"
-      },
-      "InsightsAgentRunSuggestionsItemParameterProperty": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "description": "The parameter\u0027s namespace and name, for parameter suggestions"
-      },
-      "InsightsAgentRunSuggestionsItemEvidenceItemProperty": {
-        "type": "object"
-      },
       "MetricSeriesSeriesItemLabelsProperty": {
         "type": "object",
         "description": "Key/value labels, also known as tags, identifying the time series"
@@ -56634,6 +58462,30 @@
       "UpdateAdminRequestParameters": {
         "type": "object",
         "description": "Admin parameters nested by namespace (e.g., {\u0022admin\u0022: {\u0022recovery-poll-interval\u0022: \u002210s\u0022}})"
+      },
+      "UpdateBranchAuthRequestOidcTrust": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AwsProvider"
+          },
+          "issuer_url": {
+            "type": "string",
+            "description": "The AWS outbound identity federation issuer URL, in the form \u0060https://\u003Cid\u003E.tokens.sts.global.api.aws\u0060"
+          },
+          "max_token_lifetime_seconds": {
+            "type": "integer",
+            "description": "The maximum token lifetime in seconds, from 1 to 3600"
+          },
+          "max_token_age_seconds": {
+            "type": "integer",
+            "description": "The maximum token age in seconds, from 1 to 3600. Must not exceed \u0060max_token_lifetime_seconds\u0060."
+          }
+        },
+        "description": "The OIDC issuer settings. Set to \u0060null\u0060 to remove when OIDC is disabled. All fields are required when creating a trust; omitted fields keep their current values when updating."
       },
       "CreateBouncerRequestReplicasPerZoneItem": {
         "required": [
@@ -57495,6 +59347,24 @@
         "type": "string",
         "description": "The type of resource being changed"
       },
+      "ChangeRequestTargetCpuUtilization": {
+        "description": "The target average CPU utilization percentage when autoscaling",
+        "anyOf": [
+          {
+            "enum": [
+              40,
+              50,
+              60,
+              70
+            ],
+            "type": "integer",
+            "description": "The target average CPU utilization percentage when autoscaling"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "ChangeRequestTarget": {
         "description": "The type of server the bouncer targets",
         "anyOf": [
@@ -57556,6 +59426,41 @@
                 {
                   "value": "replica_az_affinity",
                   "name": "ReplicaAzAffinity"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ClusterSizeSkuProvider": {
+        "description": "The provider of the cluster SKU",
+        "anyOf": [
+          {
+            "enum": [
+              "AWS",
+              "AZURE",
+              "GCP"
+            ],
+            "type": "string",
+            "description": "The provider of the cluster SKU",
+            "x-ms-enum": {
+              "name": "ClusterSizeSkuProvider",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "AWS",
+                  "name": "Aws"
+                },
+                {
+                  "value": "AZURE",
+                  "name": "Azure"
+                },
+                {
+                  "value": "GCP",
+                  "name": "Gcp"
                 }
               ]
             }
@@ -58524,6 +60429,117 @@
           ]
         }
       },
+      "InsightsAgentSuggestionKind": {
+        "enum": [
+          "cluster_size",
+          "replicas",
+          "parameter"
+        ],
+        "type": "string",
+        "description": "What the suggestion changes",
+        "x-ms-enum": {
+          "name": "InsightsAgentSuggestionKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cluster_size",
+              "name": "ClusterSize"
+            },
+            {
+              "value": "replicas",
+              "name": "Replicas"
+            },
+            {
+              "value": "parameter",
+              "name": "Parameter"
+            }
+          ]
+        }
+      },
+      "InsightsAgentSuggestionRisk": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "type": "string",
+        "description": "The agent\u0027s estimate of the change\u0027s risk",
+        "x-ms-enum": {
+          "name": "InsightsAgentSuggestionRisk",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "high",
+              "name": "High"
+            }
+          ]
+        }
+      },
+      "InsightsAgentSuggestionState": {
+        "enum": [
+          "open",
+          "queued",
+          "applying",
+          "applied",
+          "dismissed",
+          "expired",
+          "superseded",
+          "failed",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "The suggestion state",
+        "x-ms-enum": {
+          "name": "InsightsAgentSuggestionState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "open",
+              "name": "Open"
+            },
+            {
+              "value": "queued",
+              "name": "Queued"
+            },
+            {
+              "value": "applying",
+              "name": "Applying"
+            },
+            {
+              "value": "applied",
+              "name": "Applied"
+            },
+            {
+              "value": "dismissed",
+              "name": "Dismissed"
+            },
+            {
+              "value": "expired",
+              "name": "Expired"
+            },
+            {
+              "value": "superseded",
+              "name": "Superseded"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
       "KeyspaceConfigChangeRequestState": {
         "enum": [
           "draft",
@@ -58870,6 +60886,33 @@
           ]
         }
       },
+      "NekiShardAssignmentStatus": {
+        "enum": [
+          "assigned",
+          "unchanged",
+          "failed"
+        ],
+        "type": "string",
+        "description": "The outcome of assigning the shard to the configuration profile",
+        "x-ms-enum": {
+          "name": "NekiShardAssignmentStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "assigned",
+              "name": "Assigned"
+            },
+            {
+              "value": "unchanged",
+              "name": "Unchanged"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
       "NekiShardConfigurationProfileState": {
         "enum": [
           "draft",
@@ -58898,6 +60941,33 @@
             {
               "value": "ready",
               "name": "Ready"
+            }
+          ]
+        }
+      },
+      "OrganizationMcpAccessLevel": {
+        "enum": [
+          "none",
+          "read_only",
+          "read_write"
+        ],
+        "type": "string",
+        "description": "The query access level MCP clients can be granted for the organization",
+        "x-ms-enum": {
+          "name": "OrganizationMcpAccessLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "read_only",
+              "name": "ReadOnlyValue"
+            },
+            {
+              "value": "read_write",
+              "name": "ReadWrite"
             }
           ]
         }
@@ -59262,6 +61332,62 @@
           ]
         }
       },
+      "PostgresClusterResizeRequestAuthMethod": {
+        "enum": [
+          "password",
+          "oidc",
+          "password_and_oidc"
+        ],
+        "type": "string",
+        "description": "Beta: the requested authentication method for the branch",
+        "x-experimental": true,
+        "x-ms-enum": {
+          "name": "PostgresClusterResizeRequestAuthMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "password",
+              "name": "Password"
+            },
+            {
+              "value": "oidc",
+              "name": "Oidc"
+            },
+            {
+              "value": "password_and_oidc",
+              "name": "PasswordAndOidc"
+            }
+          ]
+        }
+      },
+      "PostgresClusterResizeRequestPreviousAuthMethod": {
+        "enum": [
+          "password",
+          "oidc",
+          "password_and_oidc"
+        ],
+        "type": "string",
+        "description": "Beta: the previous authentication method for the branch",
+        "x-experimental": true,
+        "x-ms-enum": {
+          "name": "PostgresClusterResizeRequestPreviousAuthMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "password",
+              "name": "Password"
+            },
+            {
+              "value": "oidc",
+              "name": "Oidc"
+            },
+            {
+              "value": "password_and_oidc",
+              "name": "PasswordAndOidc"
+            }
+          ]
+        }
+      },
       "PostgresExtensionRequiresUpdate": {
         "description": "The update required before the extension can be used",
         "anyOf": [
@@ -59390,6 +61516,33 @@
             "type": "null"
           }
         ]
+      },
+      "PostgresReadOnlyReplicaState": {
+        "enum": [
+          "pending",
+          "ready",
+          "deleting"
+        ],
+        "type": "string",
+        "description": "The state of the dedicated read replica",
+        "x-ms-enum": {
+          "name": "PostgresReadOnlyReplicaState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "ready",
+              "name": "Ready"
+            },
+            {
+              "value": "deleting",
+              "name": "Deleting"
+            }
+          ]
+        }
       },
       "PostgresReadOnlyReplicaStorageType": {
         "description": "The storage type",
@@ -60902,6 +63055,80 @@
           }
         ]
       },
+      "InsightsAgentSuggestionTargetType": {
+        "enum": [
+          "cluster",
+          "keyspace",
+          "shard",
+          "vtgate"
+        ],
+        "type": "string",
+        "description": "The kind of target",
+        "x-ms-enum": {
+          "name": "InsightsAgentSuggestionTargetType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cluster",
+              "name": "Cluster"
+            },
+            {
+              "value": "keyspace",
+              "name": "Keyspace"
+            },
+            {
+              "value": "shard",
+              "name": "Shard"
+            },
+            {
+              "value": "vtgate",
+              "name": "Vtgate"
+            }
+          ]
+        }
+      },
+      "InsightsAgentSuggestionEvidenceItemStatistic": {
+        "enum": [
+          "avg",
+          "p50",
+          "p95",
+          "max",
+          "count",
+          "total"
+        ],
+        "type": "string",
+        "description": "How the metric was aggregated",
+        "x-ms-enum": {
+          "name": "InsightsAgentSuggestionEvidenceItemStatistic",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "avg",
+              "name": "Avg"
+            },
+            {
+              "value": "p50",
+              "name": "P50"
+            },
+            {
+              "value": "p95",
+              "name": "P95"
+            },
+            {
+              "value": "max",
+              "name": "Max"
+            },
+            {
+              "value": "count",
+              "name": "Count"
+            },
+            {
+              "value": "total",
+              "name": "Total"
+            }
+          ]
+        }
+      },
       "NekiExtensionParametersItemNamespace": {
         "enum": [
           "admin",
@@ -62224,6 +64451,23 @@
           }
         ]
       },
+      "AwsProvider": {
+        "enum": [
+          "aws"
+        ],
+        "type": "string",
+        "description": "The OIDC provider",
+        "x-ms-enum": {
+          "name": "AwsProvider",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "aws",
+              "name": "Aws"
+            }
+          ]
+        }
+      },
       "PostgresExtensionParametersItemNamespace": {
         "enum": [
           "patroni",
@@ -62802,6 +65046,80 @@
           ]
         }
       },
+      "InsightsAgentRunSuggestionsItemTargetType": {
+        "enum": [
+          "cluster",
+          "keyspace",
+          "shard",
+          "vtgate"
+        ],
+        "type": "string",
+        "description": "The kind of target",
+        "x-ms-enum": {
+          "name": "InsightsAgentRunSuggestionsItemTargetType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cluster",
+              "name": "Cluster"
+            },
+            {
+              "value": "keyspace",
+              "name": "Keyspace"
+            },
+            {
+              "value": "shard",
+              "name": "Shard"
+            },
+            {
+              "value": "vtgate",
+              "name": "Vtgate"
+            }
+          ]
+        }
+      },
+      "InsightsAgentRunSuggestionsItemEvidenceItemStatistic": {
+        "enum": [
+          "avg",
+          "p50",
+          "p95",
+          "max",
+          "count",
+          "total"
+        ],
+        "type": "string",
+        "description": "How the metric was aggregated",
+        "x-ms-enum": {
+          "name": "InsightsAgentRunSuggestionsItemEvidenceItemStatistic",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "avg",
+              "name": "Avg"
+            },
+            {
+              "value": "p50",
+              "name": "P50"
+            },
+            {
+              "value": "p95",
+              "name": "P95"
+            },
+            {
+              "value": "max",
+              "name": "Max"
+            },
+            {
+              "value": "count",
+              "name": "Count"
+            },
+            {
+              "value": "total",
+              "name": "Total"
+            }
+          ]
+        }
+      },
       "PaginatedDatabaseBranchReadOnlyRegionDataItemRegionTenancy": {
         "enum": [
           "shared",
@@ -62924,6 +65242,33 @@
             {
               "value": "error",
               "name": "Error"
+            }
+          ]
+        }
+      },
+      "UpdateOrganizationRequestMcpAccessLevel": {
+        "enum": [
+          "none",
+          "read_only",
+          "read_write"
+        ],
+        "type": "string",
+        "description": "The query access level MCP clients can be granted for the organization",
+        "x-ms-enum": {
+          "name": "UpdateOrganizationRequestMcpAccessLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "read_only",
+              "name": "ReadOnlyValue"
+            },
+            {
+              "value": "read_write",
+              "name": "ReadWrite"
             }
           ]
         }
@@ -64408,6 +66753,34 @@
           ]
         }
       },
+      "UpdateBranchChangeRequestRequestAuthMethod": {
+        "enum": [
+          "password",
+          "oidc",
+          "password_and_oidc"
+        ],
+        "type": "string",
+        "description": "Beta: the authentication method for the branch. Enabling OIDC requires configuring an OIDC trust with \u0060update_branch_auth\u0060 first. Also requires the same access as \u0060update_branch_auth\u0060.",
+        "x-experimental": true,
+        "x-ms-enum": {
+          "name": "UpdateBranchChangeRequestRequestAuthMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "password",
+              "name": "Password"
+            },
+            {
+              "value": "oidc",
+              "name": "Oidc"
+            },
+            {
+              "value": "password_and_oidc",
+              "name": "PasswordAndOidc"
+            }
+          ]
+        }
+      },
       "CreateInsightsAgentRunRequestRunType": {
         "enum": [
           "schema_recommendation",
@@ -64983,6 +67356,17 @@
             }
           ]
         }
+      },
+      "ListChangeRequestsTargetTypesParameterItem": {
+        "enum": [
+          "NekiAdmin",
+          "NekiCluster",
+          "NekiConfigurationProfile",
+          "NekiExternalShard",
+          "NekiRouter",
+          "PostgresBouncer"
+        ],
+        "type": "string"
       },
       "ListChangeRequestsPeriodParameter": {
         "enum": [
@@ -66578,13 +68962,9 @@
           "planetscale_neki_router_queries",
           "planetscale_neki_router_query_errors",
           "planetscale_neki_router_query_latency_avg",
-          "planetscale_neki_router_query_latency_avg_by_database",
           "planetscale_neki_router_query_latency_p50",
-          "planetscale_neki_router_query_latency_p50_by_database",
           "planetscale_neki_router_query_latency_p95",
-          "planetscale_neki_router_query_latency_p95_by_database",
           "planetscale_neki_router_query_latency_p99",
-          "planetscale_neki_router_query_latency_p99_by_database",
           "planetscale_neki_sidecar_pool_capacity",
           "planetscale_neki_sidecar_pool_connections_active",
           "planetscale_neki_sidecar_pool_connections_available",
@@ -66823,32 +69203,16 @@
               "name": "PlanetscaleNekiRouterQueryLatencyAvg"
             },
             {
-              "value": "planetscale_neki_router_query_latency_avg_by_database",
-              "name": "PlanetscaleNekiRouterQueryLatencyAvgByDatabase"
-            },
-            {
               "value": "planetscale_neki_router_query_latency_p50",
               "name": "PlanetscaleNekiRouterQueryLatencyP50"
-            },
-            {
-              "value": "planetscale_neki_router_query_latency_p50_by_database",
-              "name": "PlanetscaleNekiRouterQueryLatencyP50ByDatabase"
             },
             {
               "value": "planetscale_neki_router_query_latency_p95",
               "name": "PlanetscaleNekiRouterQueryLatencyP95"
             },
             {
-              "value": "planetscale_neki_router_query_latency_p95_by_database",
-              "name": "PlanetscaleNekiRouterQueryLatencyP95ByDatabase"
-            },
-            {
               "value": "planetscale_neki_router_query_latency_p99",
               "name": "PlanetscaleNekiRouterQueryLatencyP99"
-            },
-            {
-              "value": "planetscale_neki_router_query_latency_p99_by_database",
-              "name": "PlanetscaleNekiRouterQueryLatencyP99ByDatabase"
             },
             {
               "value": "planetscale_neki_sidecar_pool_capacity",
@@ -68359,6 +70723,16 @@
           ]
         }
       },
+      "ListNekiChangeRequestsTargetTypesParameterItem": {
+        "enum": [
+          "NekiAdmin",
+          "NekiCluster",
+          "NekiConfigurationProfile",
+          "NekiExternalShard",
+          "NekiRouter"
+        ],
+        "type": "string"
+      },
       "ListNekiChangeRequestsPeriodParameter": {
         "enum": [
           "15m",
@@ -68523,6 +70897,32 @@
             {
               "value": "8d",
               "name": "Value8D"
+            }
+          ]
+        }
+      },
+      "ListDeployRequestsStateParameter": {
+        "enum": [
+          "open",
+          "closed",
+          "deployed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListDeployRequestsStateParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "open",
+              "name": "Open"
+            },
+            {
+              "value": "closed",
+              "name": "Closed"
+            },
+            {
+              "value": "deployed",
+              "name": "Deployed"
             }
           ]
         }
@@ -68722,6 +71122,7 @@
               "database:deploy_deploy_requests": "Deploy deploy requests in a database",
               "database:manage_branch_topologies": "Manage shard primaries and tablet serving for development branches in a database",
               "database:manage_event_subscriptions": "Subscribe to database events",
+              "database:manage_insights_agent_suggestions": "Accept or dismiss Insights Agent suggestions that change cluster sizes, replicas, and parameters, including on production branches, in a database",
               "database:manage_passwords": "Read, write, and delete database branch passwords",
               "database:manage_production_branch_passwords": "Read, write, and delete production branch passwords",
               "database:manage_production_branch_topologies": "Manage shard primaries and tablet serving for production branches in a database",
@@ -68770,6 +71171,7 @@
               "organization:deploy_deploy_requests": "Deploy deploy requests in an organization",
               "organization:manage_branch_topologies": "Manage shard primaries and tablet serving for development branches in an organization",
               "organization:manage_event_subscriptions": "Subscribe to events from databases in an organization",
+              "organization:manage_insights_agent_suggestions": "Accept or dismiss Insights Agent suggestions that change cluster sizes, replicas, and parameters, including on production branches, in an organization",
               "organization:manage_passwords": "Read, write, and delete branch passwords in an organization",
               "organization:manage_production_branch_passwords": "Read, write, and delete production branch passwords in an organization",
               "organization:manage_production_branch_topologies": "Manage shard primaries and tablet serving for production branches in an organization",
@@ -69024,6 +71426,10 @@
       "description": "Resources for enabling or disabling the regions an organization can create new databases in.\nDisabling a region does not affect existing databases."
     },
     {
+      "name": "Organization security groups",
+      "description": "Resources for registering AWS security groups for an organization\u0027s Postgres databases."
+    },
+    {
       "name": "Organization SSO",
       "description": "Resources for enabling SSO, verifying email domains, and configuring an identity provider."
     },
@@ -69271,20 +71677,6 @@
       ],
       "description": "The request to revert the schema operations in this deployment"
     },
-    "InsightsAgentRunSuggestionsItemTarget": {
-      "type": "object",
-      "description": "The cluster, keyspace, shard, or VTGates the suggestion changes"
-    },
-    "InsightsAgentRunSuggestionsItemParameter": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "The parameter\u0027s namespace and name, for parameter suggestions"
-    },
-    "InsightsAgentRunSuggestionsItemEvidenceItem": {
-      "type": "object"
-    },
     "MetricSeriesSeriesItemLabels": {
       "type": "object",
       "description": "Key/value labels, also known as tags, identifying the time series"
@@ -69398,6 +71790,18 @@
         "$ref": "#/components/schemas/PostgresExtension"
       }
     },
+    "ListInsightsAgentSuggestions200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/InsightsAgentSuggestion"
+      }
+    },
+    "AcceptInsightsAgentSuggestions200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/InsightsAgentSuggestion"
+      }
+    },
     "ListInsightsAgentSchedules200Response": {
       "type": "array",
       "items": {
@@ -69461,6 +71865,24 @@
     "ExamplePayload": {
       "type": "object",
       "description": "Placeholder schema for path example refs"
+    },
+    "NekiRouterTargetCpuUtilization": {
+      "description": "The target average CPU utilization percentage when autoscaling",
+      "anyOf": [
+        {
+          "enum": [
+            40,
+            50,
+            60,
+            70
+          ],
+          "type": "integer",
+          "description": "The target average CPU utilization percentage when autoscaling"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   }
 }

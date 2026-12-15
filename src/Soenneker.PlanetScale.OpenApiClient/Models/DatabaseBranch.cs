@@ -103,7 +103,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("vtgate_target_cpu_utilization") is { } nullNodeVtgateTargetCpuUtilization && nullNodeVtgateTargetCpuUtilization.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VtgateTargetCpuUtilization = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The actor who created the branch</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -258,7 +258,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not the branch is ready to serve queries</summary>
         public bool? Ready { get => _explicitNullValueReady; set { _explicitNullValueReady = value; AdditionalData?.Remove("ready"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ready"); else _explicitNullProperties?.Remove("ready"); } }
         private bool? _explicitNullValueReady = default!;
-        /// <summary>The region property</summary>
+        /// <summary>Region in which the branch is deployed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchRegion? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
@@ -278,7 +278,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string RestoreChecklistCompletedAt { get => _explicitNullValueRestoreChecklistCompletedAt; set { _explicitNullValueRestoreChecklistCompletedAt = value; AdditionalData?.Remove("restore_checklist_completed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restore_checklist_completed_at"); else _explicitNullProperties?.Remove("restore_checklist_completed_at"); } }
         private string _explicitNullValueRestoreChecklistCompletedAt = default!;
 #endif
-        /// <summary>The restored_from_branch property</summary>
+        /// <summary>The parent branch from which the branch was restored</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchRestoredFromBranch? RestoredFromBranch { get => _explicitNullValueRestoredFromBranch; set { _explicitNullValueRestoredFromBranch = value; AdditionalData?.Remove("restored_from_branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restored_from_branch"); else _explicitNullProperties?.Remove("restored_from_branch"); } }

@@ -97,7 +97,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The actor that initiated the deployment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -118,7 +118,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not to automatically delete the head branch once deployment is finished</summary>
         public bool? AutoDeleteBranch { get => _explicitNullValueAutoDeleteBranch; set { _explicitNullValueAutoDeleteBranch = value; AdditionalData?.Remove("auto_delete_branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_delete_branch"); else _explicitNullProperties?.Remove("auto_delete_branch"); } }
         private bool? _explicitNullValueAutoDeleteBranch = default!;
-        /// <summary>The cancelled_actor property</summary>
+        /// <summary>The actor that cancelled the deployment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentCancelledActor? CancelledActor { get => _explicitNullValueCancelledActor; set { _explicitNullValueCancelledActor = value; AdditionalData?.Remove("cancelled_actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancelled_actor"); else _explicitNullProperties?.Remove("cancelled_actor"); } }
@@ -138,7 +138,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
 #endif
-        /// <summary>The cutover_actor property</summary>
+        /// <summary>The actor that initiated the cutover for the deployment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentCutoverActor? CutoverActor { get => _explicitNullValueCutoverActor; set { _explicitNullValueCutoverActor = value; AdditionalData?.Remove("cutover_actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cutover_actor"); else _explicitNullProperties?.Remove("cutover_actor"); } }
@@ -184,7 +184,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeploymentRevertRequestProperty DeploymentRevertRequest { get => _explicitNullValueDeploymentRevertRequest; set { _explicitNullValueDeploymentRevertRequest = value; AdditionalData?.Remove("deployment_revert_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment_revert_request"); else _explicitNullProperties?.Remove("deployment_revert_request"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeploymentRevertRequestProperty _explicitNullValueDeploymentRevertRequest = default!;
 #endif
-        /// <summary>The deploy_operations property</summary>
+        /// <summary>The schema operations the deployment will perform</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeployOperationsItem>? DeployOperations { get => _explicitNullValueDeployOperations; set { _explicitNullValueDeployOperations = value; AdditionalData?.Remove("deploy_operations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_operations"); else _explicitNullProperties?.Remove("deploy_operations"); } }
@@ -194,7 +194,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeployOperationsItem> DeployOperations { get => _explicitNullValueDeployOperations; set { _explicitNullValueDeployOperations = value; AdditionalData?.Remove("deploy_operations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_operations"); else _explicitNullProperties?.Remove("deploy_operations"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeployOperationsItem> _explicitNullValueDeployOperations = default!;
 #endif
-        /// <summary>The deploy_operation_summaries property</summary>
+        /// <summary>The summary of schema operations the deployment will perform</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeployOperationSummariesItem>? DeployOperationSummaries { get => _explicitNullValueDeployOperationSummaries; set { _explicitNullValueDeployOperationSummaries = value; AdditionalData?.Remove("deploy_operation_summaries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_operation_summaries"); else _explicitNullProperties?.Remove("deploy_operation_summaries"); } }

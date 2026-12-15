@@ -69,7 +69,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The actor who created the deploy request</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseDeployRequestActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -107,7 +107,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string BranchDeletedAt { get => _explicitNullValueBranchDeletedAt; set { _explicitNullValueBranchDeletedAt = value; AdditionalData?.Remove("branch_deleted_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch_deleted_at"); else _explicitNullProperties?.Remove("branch_deleted_at"); } }
         private string _explicitNullValueBranchDeletedAt = default!;
 #endif
-        /// <summary>The branch_deleted_by property</summary>
+        /// <summary>The actor who deleted the deploy request branch. Excluded from the slim view.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseDeployRequestBranchDeletedBy? BranchDeletedBy { get => _explicitNullValueBranchDeletedBy; set { _explicitNullValueBranchDeletedBy = value; AdditionalData?.Remove("branch_deleted_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch_deleted_by"); else _explicitNullProperties?.Remove("branch_deleted_by"); } }
@@ -137,7 +137,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string ClosedAt { get => _explicitNullValueClosedAt; set { _explicitNullValueClosedAt = value; AdditionalData?.Remove("closed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_at"); else _explicitNullProperties?.Remove("closed_at"); } }
         private string _explicitNullValueClosedAt = default!;
 #endif
-        /// <summary>The closed_by property</summary>
+        /// <summary>The actor who closed the deploy request. Excluded from the slim view.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseDeployRequestClosedBy? ClosedBy { get => _explicitNullValueClosedBy; set { _explicitNullValueClosedBy = value; AdditionalData?.Remove("closed_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_by"); else _explicitNullProperties?.Remove("closed_by"); } }
@@ -167,7 +167,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string DeployedAt { get => _explicitNullValueDeployedAt; set { _explicitNullValueDeployedAt = value; AdditionalData?.Remove("deployed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployed_at"); else _explicitNullProperties?.Remove("deployed_at"); } }
         private string _explicitNullValueDeployedAt = default!;
 #endif
-        /// <summary>The deployment property</summary>
+        /// <summary>The deployment for the deploy request</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseDeployRequestDeployment? Deployment { get => _explicitNullValueDeployment; set { _explicitNullValueDeployment = value; AdditionalData?.Remove("deployment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment"); else _explicitNullProperties?.Remove("deployment"); } }

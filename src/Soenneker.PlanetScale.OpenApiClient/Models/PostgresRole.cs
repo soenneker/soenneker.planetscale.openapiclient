@@ -81,7 +81,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string AccessHostUrl { get => _explicitNullValueAccessHostUrl; set { _explicitNullValueAccessHostUrl = value; AdditionalData?.Remove("access_host_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_host_url"); else _explicitNullProperties?.Remove("access_host_url"); } }
         private string _explicitNullValueAccessHostUrl = default!;
 #endif
-        /// <summary>The actor property</summary>
+        /// <summary>The actor who created the role</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresRoleActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -103,7 +103,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string BaseUsername { get => _explicitNullValueBaseUsername; set { _explicitNullValueBaseUsername = value; AdditionalData?.Remove("base_username"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_username"); else _explicitNullProperties?.Remove("base_username"); } }
         private string _explicitNullValueBaseUsername = default!;
 #endif
-        /// <summary>The branch property</summary>
+        /// <summary>The branch that owns the role</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresRoleBranch? Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
@@ -259,7 +259,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string PublicAccessHostUrl { get => _explicitNullValuePublicAccessHostUrl; set { _explicitNullValuePublicAccessHostUrl = value; AdditionalData?.Remove("public_access_host_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_access_host_url"); else _explicitNullProperties?.Remove("public_access_host_url"); } }
         private string _explicitNullValuePublicAccessHostUrl = default!;
 #endif
-        /// <summary>The query_safety_settings property</summary>
+        /// <summary>Query safety settings for the role</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresRoleQuerySafetySettings? QuerySafetySettings { get => _explicitNullValueQuerySafetySettings; set { _explicitNullValueQuerySafetySettings = value; AdditionalData?.Remove("query_safety_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query_safety_settings"); else _explicitNullProperties?.Remove("query_safety_settings"); } }

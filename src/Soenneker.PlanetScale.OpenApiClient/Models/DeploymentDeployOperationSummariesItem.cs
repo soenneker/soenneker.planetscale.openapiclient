@@ -84,7 +84,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string DdlStatement { get => _explicitNullValueDdlStatement; set { _explicitNullValueDdlStatement = value; AdditionalData?.Remove("ddl_statement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ddl_statement"); else _explicitNullProperties?.Remove("ddl_statement"); } }
         private string _explicitNullValueDdlStatement = default!;
 #endif
-        /// <summary>The deploy_errors property</summary>
+        /// <summary>Deploy errors for the deploy operation summary</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeployOperationSummariesItemDeployErrorsItem>? DeployErrors { get => _explicitNullValueDeployErrors; set { _explicitNullValueDeployErrors = value; AdditionalData?.Remove("deploy_errors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_errors"); else _explicitNullProperties?.Remove("deploy_errors"); } }
@@ -127,7 +127,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string OperationName { get => _explicitNullValueOperationName; set { _explicitNullValueOperationName = value; AdditionalData?.Remove("operation_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation_name"); else _explicitNullProperties?.Remove("operation_name"); } }
         private string _explicitNullValueOperationName = default!;
 #endif
-        /// <summary>The operations property</summary>
+        /// <summary>The individual deploy operations that make up this summary</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.DeploymentDeployOperationSummariesItemOperationsItem>? Operations { get => _explicitNullValueOperations; set { _explicitNullValueOperations = value; AdditionalData?.Remove("operations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operations"); else _explicitNullProperties?.Remove("operations"); } }

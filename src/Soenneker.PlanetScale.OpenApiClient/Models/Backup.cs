@@ -63,7 +63,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The actor who created the backup</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.BackupActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -75,7 +75,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The backup_policy property</summary>
+        /// <summary>The backup policy that created this backup</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.BackupBackupPolicy? BackupPolicy { get => _explicitNullValueBackupPolicy; set { _explicitNullValueBackupPolicy = value; AdditionalData?.Remove("backup_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("backup_policy"); else _explicitNullProperties?.Remove("backup_policy"); } }
@@ -105,7 +105,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
 #endif
-        /// <summary>The database_branch property</summary>
+        /// <summary>The database branch that this backup belongs to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.BackupDatabaseBranch? DatabaseBranch { get => _explicitNullValueDatabaseBranch; set { _explicitNullValueDatabaseBranch = value; AdditionalData?.Remove("database_branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("database_branch"); else _explicitNullProperties?.Remove("database_branch"); } }
@@ -180,7 +180,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not the backup policy is required</summary>
         public bool? Required { get => _explicitNullValueRequired; set { _explicitNullValueRequired = value; AdditionalData?.Remove("required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required"); else _explicitNullProperties?.Remove("required"); } }
         private bool? _explicitNullValueRequired = default!;
-        /// <summary>The restored_branches property</summary>
+        /// <summary>Branches that have been restored with this backup</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupRestoredBranchesItem>? RestoredBranches { get => _explicitNullValueRestoredBranches; set { _explicitNullValueRestoredBranches = value; AdditionalData?.Remove("restored_branches"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restored_branches"); else _explicitNullProperties?.Remove("restored_branches"); } }
@@ -190,7 +190,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupRestoredBranchesItem> RestoredBranches { get => _explicitNullValueRestoredBranches; set { _explicitNullValueRestoredBranches = value; AdditionalData?.Remove("restored_branches"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restored_branches"); else _explicitNullProperties?.Remove("restored_branches"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.BackupRestoredBranchesItem> _explicitNullValueRestoredBranches = default!;
 #endif
-        /// <summary>The schema_snapshot property</summary>
+        /// <summary>The schema snapshot associated with this backup</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.BackupSchemaSnapshot? SchemaSnapshot { get => _explicitNullValueSchemaSnapshot; set { _explicitNullValueSchemaSnapshot = value; AdditionalData?.Remove("schema_snapshot"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema_snapshot"); else _explicitNullProperties?.Remove("schema_snapshot"); } }

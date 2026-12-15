@@ -145,16 +145,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not the organization has managed tenancy enabled</summary>
         public bool? ManagedTenancy { get => _explicitNullValueManagedTenancy; set { _explicitNullValueManagedTenancy = value; AdditionalData?.Remove("managed_tenancy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("managed_tenancy"); else _explicitNullProperties?.Remove("managed_tenancy"); } }
         private bool? _explicitNullValueManagedTenancy = default!;
-        /// <summary>The query access level MCP clients can be granted for the organization (none, read_only, or read_write)</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? McpAccessLevel { get => _explicitNullValueMcpAccessLevel; set { _explicitNullValueMcpAccessLevel = value; AdditionalData?.Remove("mcp_access_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcp_access_level"); else _explicitNullProperties?.Remove("mcp_access_level"); } }
-        private string? _explicitNullValueMcpAccessLevel = default!;
-#nullable restore
-#else
-        public string McpAccessLevel { get => _explicitNullValueMcpAccessLevel; set { _explicitNullValueMcpAccessLevel = value; AdditionalData?.Remove("mcp_access_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcp_access_level"); else _explicitNullProperties?.Remove("mcp_access_level"); } }
-        private string _explicitNullValueMcpAccessLevel = default!;
-#endif
+        /// <summary>The query access level MCP clients can be granted for the organization</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMcpAccessLevel? McpAccessLevel { get => _explicitNullValueMcpAccessLevel; set { _explicitNullValueMcpAccessLevel = value; AdditionalData?.Remove("mcp_access_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcp_access_level"); else _explicitNullProperties?.Remove("mcp_access_level"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMcpAccessLevel? _explicitNullValueMcpAccessLevel = default!;
         /// <summary>Whether deleting any database in the organization needs approval from two admins</summary>
         public bool? MultipleAdminsRequiredForDatabaseDeletion { get => _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion; set { _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = value; AdditionalData?.Remove("multiple_admins_required_for_database_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multiple_admins_required_for_database_deletion"); else _explicitNullProperties?.Remove("multiple_admins_required_for_database_deletion"); } }
         private bool? _explicitNullValueMultipleAdminsRequiredForDatabaseDeletion = default!;
@@ -254,7 +247,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "keyspace_shard_limit", n => { KeyspaceShardLimit = n.GetIntValue(); } },
                 { "llm_usage_blocked", n => { LlmUsageBlocked = n.GetBoolValue(); } },
                 { "managed_tenancy", n => { ManagedTenancy = n.GetBoolValue(); } },
-                { "mcp_access_level", n => { McpAccessLevel = n.GetStringValue(); } },
+                { "mcp_access_level", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMcpAccessLevel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMcpAccessLevel = default; _explicitNullProperties?.Remove("mcp_access_level"); AdditionalData["mcp_access_level"] = unknown; } else { McpAccessLevel = parsed; AdditionalData.Remove("mcp_access_level"); } } },
                 { "multiple_admins_required_for_database_deletion", n => { MultipleAdminsRequiredForDatabaseDeletion = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "neki_router_replicas_per_cell_limit", n => { NekiRouterReplicasPerCellLimit = n.GetIntValue(); } },
@@ -288,7 +281,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteIntValue("keyspace_shard_limit", KeyspaceShardLimit);
             writer.WriteBoolValue("llm_usage_blocked", LlmUsageBlocked);
             writer.WriteBoolValue("managed_tenancy", ManagedTenancy);
-            writer.WriteStringValue("mcp_access_level", McpAccessLevel);
+            writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationMcpAccessLevel>("mcp_access_level", McpAccessLevel);
             writer.WriteBoolValue("multiple_admins_required_for_database_deletion", MultipleAdminsRequiredForDatabaseDeletion);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("neki_router_replicas_per_cell_limit", NekiRouterReplicasPerCellLimit);

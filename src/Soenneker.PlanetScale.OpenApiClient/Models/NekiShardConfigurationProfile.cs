@@ -166,7 +166,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The current state of the configuration profile</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiShardConfigurationProfileState? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.NekiShardConfigurationProfileState? _explicitNullValueState = default!;
-        /// <summary>The storage property</summary>
+        /// <summary>The storage configuration for the configuration profile</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiShardConfigurationProfileStorage? Storage { get => _explicitNullValueStorage; set { _explicitNullValueStorage = value; AdditionalData?.Remove("storage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage"); else _explicitNullProperties?.Remove("storage"); } }

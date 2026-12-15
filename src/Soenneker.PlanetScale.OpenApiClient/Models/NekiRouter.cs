@@ -97,7 +97,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string RouterSize { get => _explicitNullValueRouterSize; set { _explicitNullValueRouterSize = value; AdditionalData?.Remove("router_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("router_size"); else _explicitNullProperties?.Remove("router_size"); } }
         private string _explicitNullValueRouterSize = default!;
 #endif
-        /// <summary>The sku property</summary>
+        /// <summary>The size of the router</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterSku? Sku { get => _explicitNullValueSku; set { _explicitNullValueSku = value; AdditionalData?.Remove("sku"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sku"); else _explicitNullProperties?.Remove("sku"); } }
@@ -110,9 +110,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The current state of the router</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterState? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterState? _explicitNullValueState = default!;
-        /// <summary>The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70</summary>
-        public int? TargetCpuUtilization { get => _explicitNullValueTargetCpuUtilization; set { _explicitNullValueTargetCpuUtilization = value; AdditionalData?.Remove("target_cpu_utilization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_cpu_utilization"); else _explicitNullProperties?.Remove("target_cpu_utilization"); } }
-        private int? _explicitNullValueTargetCpuUtilization = default!;
+        /// <summary>The target average CPU utilization percentage when autoscaling</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization? TargetCpuUtilization { get => _explicitNullValueTargetCpuUtilization; set { _explicitNullValueTargetCpuUtilization = value; AdditionalData?.Remove("target_cpu_utilization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_cpu_utilization"); else _explicitNullProperties?.Remove("target_cpu_utilization"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization? _explicitNullValueTargetCpuUtilization = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization TargetCpuUtilization { get => _explicitNullValueTargetCpuUtilization; set { _explicitNullValueTargetCpuUtilization = value; AdditionalData?.Remove("target_cpu_utilization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_cpu_utilization"); else _explicitNullProperties?.Remove("target_cpu_utilization"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization _explicitNullValueTargetCpuUtilization = default!;
+#endif
         /// <summary>When the router was last updated</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -158,7 +165,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "router_size", n => { RouterSize = n.GetStringValue(); } },
                 { "sku", n => { Sku = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterSku>(global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterSku.CreateFromDiscriminatorValue); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
-                { "target_cpu_utilization", n => { TargetCpuUtilization = n.GetIntValue(); } },
+                { "target_cpu_utilization", n => { TargetCpuUtilization = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization>(global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
         }
@@ -179,7 +186,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("router_size", RouterSize);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterSku>("sku", Sku);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.NekiRouterState>("state", State);
-            writer.WriteIntValue("target_cpu_utilization", TargetCpuUtilization);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ChangeRequestTargetCpuUtilization>("target_cpu_utilization", TargetCpuUtilization);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

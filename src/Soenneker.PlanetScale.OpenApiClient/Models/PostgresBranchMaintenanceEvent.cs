@@ -57,7 +57,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<string> AvailableTimes { get => _explicitNullValueAvailableTimes; set { _explicitNullValueAvailableTimes = value; AdditionalData?.Remove("available_times"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("available_times"); else _explicitNullProperties?.Remove("available_times"); } }
         private List<string> _explicitNullValueAvailableTimes = default!;
 #endif
-        /// <summary>The branch property</summary>
+        /// <summary>The branch the maintenance applies to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBranchMaintenanceEventBranch? Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }

@@ -160,33 +160,17 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         PlanetscaleNekiRouterQueryLatencyAvg,
         #pragma warning restore CS1591
-        [EnumMember(Value = "planetscale_neki_router_query_latency_avg_by_database")]
-        #pragma warning disable CS1591
-        PlanetscaleNekiRouterQueryLatencyAvgByDatabase,
-        #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_neki_router_query_latency_p50")]
         #pragma warning disable CS1591
         PlanetscaleNekiRouterQueryLatencyP50,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "planetscale_neki_router_query_latency_p50_by_database")]
-        #pragma warning disable CS1591
-        PlanetscaleNekiRouterQueryLatencyP50ByDatabase,
         #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_neki_router_query_latency_p95")]
         #pragma warning disable CS1591
         PlanetscaleNekiRouterQueryLatencyP95,
         #pragma warning restore CS1591
-        [EnumMember(Value = "planetscale_neki_router_query_latency_p95_by_database")]
-        #pragma warning disable CS1591
-        PlanetscaleNekiRouterQueryLatencyP95ByDatabase,
-        #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_neki_router_query_latency_p99")]
         #pragma warning disable CS1591
         PlanetscaleNekiRouterQueryLatencyP99,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "planetscale_neki_router_query_latency_p99_by_database")]
-        #pragma warning disable CS1591
-        PlanetscaleNekiRouterQueryLatencyP99ByDatabase,
         #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_neki_sidecar_pool_capacity")]
         #pragma warning disable CS1591

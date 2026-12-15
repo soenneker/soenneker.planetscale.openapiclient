@@ -47,7 +47,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private string _explicitNullValueType = default!;
 #endif
-        /// <summary>The vtgate property</summary>
+        /// <summary>The VTGate parameters for the branch. `min` and `max` are included when a parameter has a range: numbers for integer, float, and bytes parameters, and duration strings such as `720h` for duration parameters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.VitessParameterDefinitionBranchParametersVtgateItem>? Vtgate { get => _explicitNullValueVtgate; set { _explicitNullValueVtgate = value; AdditionalData?.Remove("vtgate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vtgate"); else _explicitNullProperties?.Remove("vtgate"); } }

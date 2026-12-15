@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
+    /// <summary>
+    /// The user who is a member of the team
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class OrganizationTeamMembershipUser : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -67,7 +68,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
 #endif
-        /// <summary>The default_organization property</summary>
+        /// <summary>The default organization for the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationTeamMembershipUserDefaultOrganization? DefaultOrganization { get => _explicitNullValueDefaultOrganization; set { _explicitNullValueDefaultOrganization = value; AdditionalData?.Remove("default_organization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_organization"); else _explicitNullProperties?.Remove("default_organization"); } }

@@ -87,6 +87,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("ready") is { } nullNodeReady && nullNodeReady.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ready = null;
             if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
             else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
+            if (parseNode.GetChildNode("repository_connected") is null) { _explicitNullValueRepositoryConnected = default!; _explicitNullProperties?.Remove("repository_connected"); }
+            else if (parseNode.GetChildNode("repository_connected") is { } nullNodeRepositoryConnected && nullNodeRepositoryConnected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryConnected = null;
             if (parseNode.GetChildNode("require_approval_for_deploy") is null) { _explicitNullValueRequireApprovalForDeploy = default!; _explicitNullProperties?.Remove("require_approval_for_deploy"); }
             else if (parseNode.GetChildNode("require_approval_for_deploy") is { } nullNodeRequireApprovalForDeploy && nullNodeRequireApprovalForDeploy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireApprovalForDeploy = null;
             if (parseNode.GetChildNode("resize_queued") is null) { _explicitNullValueResizeQueued = default!; _explicitNullProperties?.Remove("resize_queued"); }
@@ -281,7 +283,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>If the database is ready to be used</summary>
         public bool? Ready { get => _explicitNullValueReady; set { _explicitNullValueReady = value; AdditionalData?.Remove("ready"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ready"); else _explicitNullProperties?.Remove("ready"); } }
         private bool? _explicitNullValueReady = default!;
-        /// <summary>The region property</summary>
+        /// <summary>The default branch region</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseRegion? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
@@ -291,6 +293,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseRegion Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseRegion _explicitNullValueRegion = default!;
 #endif
+        /// <summary>Whether a repository is connected to the database</summary>
+        public bool? RepositoryConnected { get => _explicitNullValueRepositoryConnected; set { _explicitNullValueRepositoryConnected = value; AdditionalData?.Remove("repository_connected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_connected"); else _explicitNullProperties?.Remove("repository_connected"); } }
+        private bool? _explicitNullValueRepositoryConnected = default!;
         /// <summary>Whether an approval is required to deploy schema changes to this database</summary>
         public bool? RequireApprovalForDeploy { get => _explicitNullValueRequireApprovalForDeploy; set { _explicitNullValueRequireApprovalForDeploy = value; AdditionalData?.Remove("require_approval_for_deploy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_approval_for_deploy"); else _explicitNullProperties?.Remove("require_approval_for_deploy"); } }
         private bool? _explicitNullValueRequireApprovalForDeploy = default!;
@@ -362,7 +367,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(44)
+            return new Dictionary<string, Action<IParseNode>>(45)
             {
                 { "allow_data_branching", n => { AllowDataBranching = n.GetBoolValue(); } },
                 { "at_backup_restore_branches_limit", n => { AtBackupRestoreBranchesLimit = n.GetBoolValue(); } },
@@ -399,6 +404,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "production_branches_count", n => { ProductionBranchesCount = n.GetIntValue(); } },
                 { "ready", n => { Ready = n.GetBoolValue(); } },
                 { "region", n => { Region = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseRegion>(global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseRegion.CreateFromDiscriminatorValue); } },
+                { "repository_connected", n => { RepositoryConnected = n.GetBoolValue(); } },
                 { "require_approval_for_deploy", n => { RequireApprovalForDeploy = n.GetBoolValue(); } },
                 { "resize_queued", n => { ResizeQueued = n.GetBoolValue(); } },
                 { "resizing", n => { Resizing = n.GetBoolValue(); } },
@@ -452,6 +458,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("production_branch_web_console", ProductionBranchWebConsole);
             writer.WriteBoolValue("ready", Ready);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseRegion>("region", Region);
+            writer.WriteBoolValue("repository_connected", RepositoryConnected);
             writer.WriteBoolValue("require_approval_for_deploy", RequireApprovalForDeploy);
             writer.WriteBoolValue("resize_queued", ResizeQueued);
             writer.WriteBoolValue("resizing", Resizing);

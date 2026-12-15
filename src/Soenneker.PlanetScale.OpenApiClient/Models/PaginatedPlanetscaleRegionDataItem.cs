@@ -49,7 +49,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The availability_zones property</summary>
+        /// <summary>Availability zones in this region</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPlanetscaleRegionDataItemAvailabilityZonesItem>? AvailabilityZones { get => _explicitNullValueAvailabilityZones; set { _explicitNullValueAvailabilityZones = value; AdditionalData?.Remove("availability_zones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("availability_zones"); else _explicitNullProperties?.Remove("availability_zones"); } }

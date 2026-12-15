@@ -79,7 +79,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The actor who initiated the change</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -221,7 +221,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string PreviousStorageType { get => _explicitNullValuePreviousStorageType; set { _explicitNullValuePreviousStorageType = value; AdditionalData?.Remove("previous_storage_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous_storage_type"); else _explicitNullProperties?.Remove("previous_storage_type"); } }
         private string _explicitNullValuePreviousStorageType = default!;
 #endif
-        /// <summary>The replica property</summary>
+        /// <summary>The dedicated read replica being changed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedPostgresReadOnlyReplicaChangeRequestDataItemReplica? Replica { get => _explicitNullValueReplica; set { _explicitNullValueReplica = value; AdditionalData?.Remove("replica"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replica"); else _explicitNullProperties?.Remove("replica"); } }

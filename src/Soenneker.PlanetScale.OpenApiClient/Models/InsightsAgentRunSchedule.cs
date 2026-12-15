@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
+    /// <summary>
+    /// The schedule that started the run
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class InsightsAgentRunSchedule : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -31,6 +32,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("next_run_at") is null) { _explicitNullValueNextRunAt = default!; _explicitNullProperties?.Remove("next_run_at"); }
             else if (parseNode.GetChildNode("next_run_at") is { } nullNodeNextRunAt && nullNodeNextRunAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextRunAt = null;
+            if (parseNode.GetChildNode("open_pull_request_limit_reached") is null) { _explicitNullValueOpenPullRequestLimitReached = default!; _explicitNullProperties?.Remove("open_pull_request_limit_reached"); }
+            else if (parseNode.GetChildNode("open_pull_request_limit_reached") is { } nullNodeOpenPullRequestLimitReached && nullNodeOpenPullRequestLimitReached.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OpenPullRequestLimitReached = null;
             if (parseNode.GetChildNode("paused_at") is null) { _explicitNullValuePausedAt = default!; _explicitNullProperties?.Remove("paused_at"); }
             else if (parseNode.GetChildNode("paused_at") is { } nullNodePausedAt && nullNodePausedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PausedAt = null;
             if (parseNode.GetChildNode("run_type") is null) { _explicitNullValueRunType = default!; _explicitNullProperties?.Remove("run_type"); }
@@ -41,7 +44,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("time_zone") is { } nullNodeTimeZone && nullNodeTimeZone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TimeZone = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>Who created the schedule</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -85,6 +88,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string NextRunAt { get => _explicitNullValueNextRunAt; set { _explicitNullValueNextRunAt = value; AdditionalData?.Remove("next_run_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_run_at"); else _explicitNullProperties?.Remove("next_run_at"); } }
         private string _explicitNullValueNextRunAt = default!;
 #endif
+        /// <summary>Whether scheduled runs are skipped until some of the database&apos;s open Insights Agent pull requests are merged or closed</summary>
+        public bool? OpenPullRequestLimitReached { get => _explicitNullValueOpenPullRequestLimitReached; set { _explicitNullValueOpenPullRequestLimitReached = value; AdditionalData?.Remove("open_pull_request_limit_reached"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("open_pull_request_limit_reached"); else _explicitNullProperties?.Remove("open_pull_request_limit_reached"); } }
+        private bool? _explicitNullValueOpenPullRequestLimitReached = default!;
         /// <summary>When the schedule was paused after repeated publish failures. Enabling the schedule clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,7 +149,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleActor.CreateFromDiscriminatorValue); } },
                 { "day_of_month", n => { DayOfMonth = n.GetIntValue(); } },
@@ -152,6 +158,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "frequency_unit", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleFrequencyUnit>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFrequencyUnit = default; _explicitNullProperties?.Remove("frequency_unit"); AdditionalData["frequency_unit"] = unknown; } else { FrequencyUnit = parsed; AdditionalData.Remove("frequency_unit"); } } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "next_run_at", n => { NextRunAt = n.GetStringValue(); } },
+                { "open_pull_request_limit_reached", n => { OpenPullRequestLimitReached = n.GetBoolValue(); } },
                 { "paused_at", n => { PausedAt = n.GetStringValue(); } },
                 { "run_type", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleRunType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRunType = default; _explicitNullProperties?.Remove("run_type"); AdditionalData["run_type"] = unknown; } else { RunType = parsed; AdditionalData.Remove("run_type"); } } },
                 { "schedule_time", n => { ScheduleTime = n.GetStringValue(); } },
@@ -172,6 +179,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleFrequencyUnit>("frequency_unit", FrequencyUnit);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("next_run_at", NextRunAt);
+            writer.WriteBoolValue("open_pull_request_limit_reached", OpenPullRequestLimitReached);
             writer.WriteStringValue("paused_at", PausedAt);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunScheduleRunType>("run_type", RunType);
             writer.WriteStringValue("schedule_time", ScheduleTime);

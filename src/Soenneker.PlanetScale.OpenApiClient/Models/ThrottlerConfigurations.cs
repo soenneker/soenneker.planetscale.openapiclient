@@ -27,7 +27,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The configurable property</summary>
+        /// <summary>The resource that owns the throttler configurations; either a database or deploy request</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.ThrottlerConfigurationsConfigurable? Configurable { get => _explicitNullValueConfigurable; set { _explicitNullValueConfigurable = value; AdditionalData?.Remove("configurable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("configurable"); else _explicitNullProperties?.Remove("configurable"); } }
@@ -37,7 +37,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.ThrottlerConfigurationsConfigurable Configurable { get => _explicitNullValueConfigurable; set { _explicitNullValueConfigurable = value; AdditionalData?.Remove("configurable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("configurable"); else _explicitNullProperties?.Remove("configurable"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.ThrottlerConfigurationsConfigurable _explicitNullValueConfigurable = default!;
 #endif
-        /// <summary>The configurations property</summary>
+        /// <summary>Keyspace throttler configurations that exist in the configurable resource (database or deploy request)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.ThrottlerConfigurationsConfigurationsItem>? Configurations { get => _explicitNullValueConfigurations; set { _explicitNullValueConfigurations = value; AdditionalData?.Remove("configurations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("configurations"); else _explicitNullProperties?.Remove("configurations"); } }

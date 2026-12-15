@@ -204,7 +204,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The oauth_accesses_by_resource property</summary>
+        /// <summary>The oauth accesses issued to this service token</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.ServiceTokenOAuthAccessesByResource? OauthAccessesByResource { get => _explicitNullValueOauthAccessesByResource; set { _explicitNullValueOauthAccessesByResource = value; AdditionalData?.Remove("oauth_accesses_by_resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oauth_accesses_by_resource"); else _explicitNullProperties?.Remove("oauth_accesses_by_resource"); } }
@@ -224,7 +224,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string PlainTextRefreshToken { get => _explicitNullValuePlainTextRefreshToken; set { _explicitNullValuePlainTextRefreshToken = value; AdditionalData?.Remove("plain_text_refresh_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plain_text_refresh_token"); else _explicitNullProperties?.Remove("plain_text_refresh_token"); } }
         private string _explicitNullValuePlainTextRefreshToken = default!;
 #endif
-        /// <summary>The service_token_accesses property</summary>
+        /// <summary>The accesses issued to this service token</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.ServiceTokenServiceTokenAccessesItem>? ServiceTokenAccesses { get => _explicitNullValueServiceTokenAccesses; set { _explicitNullValueServiceTokenAccesses = value; AdditionalData?.Remove("service_token_accesses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_token_accesses"); else _explicitNullProperties?.Remove("service_token_accesses"); } }

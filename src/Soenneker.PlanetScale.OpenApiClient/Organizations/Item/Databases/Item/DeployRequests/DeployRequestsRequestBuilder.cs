@@ -180,16 +180,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
             [QueryParameter("running_at")]
             public string RunningAt { get; set; }
 #endif
-            /// <summary>Filter by state of the deploy request (open, closed, deployed)</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
+            /// <summary>Filter by state of the deploy request</summary>
             [QueryParameter("state")]
-            public string? State { get; set; }
-#nullable restore
-#else
-            [QueryParameter("state")]
-            public string State { get; set; }
-#endif
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.ListDeployRequestsStateParameter? State { get; set; }
         }
     }
 }

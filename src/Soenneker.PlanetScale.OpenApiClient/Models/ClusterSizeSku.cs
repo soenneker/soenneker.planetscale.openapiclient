@@ -140,15 +140,15 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether or not the cluster SKU is a production SKU</summary>
         public bool? Production { get => _explicitNullValueProduction; set { _explicitNullValueProduction = value; AdditionalData?.Remove("production"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("production"); else _explicitNullProperties?.Remove("production"); } }
         private bool? _explicitNullValueProduction = default!;
-        /// <summary>The provider of the cluster SKU (nil, AWS or GCP)</summary>
+        /// <summary>The provider of the cluster SKU</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
-        private string? _explicitNullValueProvider = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider? _explicitNullValueProvider = default!;
 #nullable restore
 #else
-        public string Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
-        private string _explicitNullValueProvider = default!;
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider _explicitNullValueProvider = default!;
 #endif
         /// <summary>The amount of memory in bytes</summary>
         public int? Ram { get => _explicitNullValueRam; set { _explicitNullValueRam = value; AdditionalData?.Remove("ram"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ram"); else _explicitNullProperties?.Remove("ram"); } }
@@ -203,7 +203,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "metal", n => { Metal = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "production", n => { Production = n.GetBoolValue(); } },
-                { "provider", n => { Provider = n.GetStringValue(); } },
+                { "provider", n => { Provider = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider>(global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider.CreateFromDiscriminatorValue); } },
                 { "ram", n => { Ram = n.GetIntValue(); } },
                 { "rate", n => { Rate = n.GetDoubleValue(); } },
                 { "replica_rate", n => { ReplicaRate = n.GetDoubleValue(); } },
@@ -231,7 +231,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("metal", Metal);
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("production", Production);
-            writer.WriteStringValue("provider", Provider);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.ClusterSizeSkuProvider>("provider", Provider);
             writer.WriteIntValue("ram", Ram);
             writer.WriteDoubleValue("rate", Rate);
             writer.WriteDoubleValue("replica_rate", ReplicaRate);

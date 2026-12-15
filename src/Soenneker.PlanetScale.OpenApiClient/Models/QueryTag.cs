@@ -57,7 +57,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The source of the tag</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.QueryTagSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.QueryTagSource? _explicitNullValueSource = default!;
-        /// <summary>The values property</summary>
+        /// <summary>The tag values</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.QueryTagValuesItem>? Values { get => _explicitNullValueValues; set { _explicitNullValueValues = value; AdditionalData?.Remove("values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("values"); else _explicitNullProperties?.Remove("values"); } }

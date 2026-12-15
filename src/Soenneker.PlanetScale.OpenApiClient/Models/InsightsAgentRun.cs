@@ -83,7 +83,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
         }
 
-        /// <summary>The actor property</summary>
+        /// <summary>The user or service token that started the run, or the PlanetScale bot for scheduled runs</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunActor? Actor { get => _explicitNullValueActor; set { _explicitNullValueActor = value; AdditionalData?.Remove("actor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor"); else _explicitNullProperties?.Remove("actor"); } }
@@ -108,7 +108,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The run&apos;s latest attempt, starting at 1, once it has reported a stage</summary>
         public int? Attempt { get => _explicitNullValueAttempt; set { _explicitNullValueAttempt = value; AdditionalData?.Remove("attempt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attempt"); else _explicitNullProperties?.Remove("attempt"); } }
         private int? _explicitNullValueAttempt = default!;
-        /// <summary>The branch property</summary>
+        /// <summary>The branch the run belongs to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunBranch? Branch { get => _explicitNullValueBranch; set { _explicitNullValueBranch = value; AdditionalData?.Remove("branch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branch"); else _explicitNullProperties?.Remove("branch"); } }
@@ -158,7 +158,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string FailureMessage { get => _explicitNullValueFailureMessage; set { _explicitNullValueFailureMessage = value; AdditionalData?.Remove("failure_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failure_message"); else _explicitNullProperties?.Remove("failure_message"); } }
         private string _explicitNullValueFailureMessage = default!;
 #endif
-        /// <summary>The feedback property</summary>
+        /// <summary>The caller&apos;s feedback on the run</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunFeedbackProperty? Feedback { get => _explicitNullValueFeedback; set { _explicitNullValueFeedback = value; AdditionalData?.Remove("feedback"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feedback"); else _explicitNullProperties?.Remove("feedback"); } }
@@ -224,7 +224,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunOutcome _explicitNullValueOutcome = default!;
 #endif
-        /// <summary>The pull_request property</summary>
+        /// <summary>The pull request the run opened</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequest? PullRequest { get => _explicitNullValuePullRequest; set { _explicitNullValuePullRequest = value; AdditionalData?.Remove("pull_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pull_request"); else _explicitNullProperties?.Remove("pull_request"); } }
@@ -234,7 +234,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequest PullRequest { get => _explicitNullValuePullRequest; set { _explicitNullValuePullRequest = value; AdditionalData?.Remove("pull_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pull_request"); else _explicitNullProperties?.Remove("pull_request"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequest _explicitNullValuePullRequest = default!;
 #endif
-        /// <summary>The query_patterns property</summary>
+        /// <summary>The slow query patterns the run reviews</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunQueryPatternsItem>? QueryPatterns { get => _explicitNullValueQueryPatterns; set { _explicitNullValueQueryPatterns = value; AdditionalData?.Remove("query_patterns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query_patterns"); else _explicitNullProperties?.Remove("query_patterns"); } }
@@ -257,7 +257,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The work performed by the run</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunRunType? RunType { get => _explicitNullValueRunType; set { _explicitNullValueRunType = value; AdditionalData?.Remove("run_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_type"); else _explicitNullProperties?.Remove("run_type"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunRunType? _explicitNullValueRunType = default!;
-        /// <summary>The schedule property</summary>
+        /// <summary>The schedule that started the run</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSchedule? Schedule { get => _explicitNullValueSchedule; set { _explicitNullValueSchedule = value; AdditionalData?.Remove("schedule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedule"); else _explicitNullProperties?.Remove("schedule"); } }
@@ -267,7 +267,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSchedule Schedule { get => _explicitNullValueSchedule; set { _explicitNullValueSchedule = value; AdditionalData?.Remove("schedule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedule"); else _explicitNullProperties?.Remove("schedule"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSchedule _explicitNullValueSchedule = default!;
 #endif
-        /// <summary>The schema_recommendations property</summary>
+        /// <summary>The schema recommendations the run implements</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSchemaRecommendationsItem>? SchemaRecommendations { get => _explicitNullValueSchemaRecommendations; set { _explicitNullValueSchemaRecommendations = value; AdditionalData?.Remove("schema_recommendations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema_recommendations"); else _explicitNullProperties?.Remove("schema_recommendations"); } }
@@ -277,7 +277,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSchemaRecommendationsItem> SchemaRecommendations { get => _explicitNullValueSchemaRecommendations; set { _explicitNullValueSchemaRecommendations = value; AdditionalData?.Remove("schema_recommendations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema_recommendations"); else _explicitNullProperties?.Remove("schema_recommendations"); } }
         private List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSchemaRecommendationsItem> _explicitNullValueSchemaRecommendations = default!;
 #endif
-        /// <summary>The stages property</summary>
+        /// <summary>The stages of the run&apos;s latest attempt, in the order they started</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunStagesItem>? Stages { get => _explicitNullValueStages; set { _explicitNullValueStages = value; AdditionalData?.Remove("stages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stages"); else _explicitNullProperties?.Remove("stages"); } }
@@ -310,7 +310,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string SubmittedAt { get => _explicitNullValueSubmittedAt; set { _explicitNullValueSubmittedAt = value; AdditionalData?.Remove("submitted_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("submitted_at"); else _explicitNullProperties?.Remove("submitted_at"); } }
         private string _explicitNullValueSubmittedAt = default!;
 #endif
-        /// <summary>The suggestions property</summary>
+        /// <summary>The configuration changes a branch tuning run suggests</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItem>? Suggestions { get => _explicitNullValueSuggestions; set { _explicitNullValueSuggestions = value; AdditionalData?.Remove("suggestions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("suggestions"); else _explicitNullProperties?.Remove("suggestions"); } }

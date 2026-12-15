@@ -42,7 +42,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private bool? _explicitNullValueActive = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The correlations property</summary>
+        /// <summary>Queries correlated with the anomaly. Only included when retrieving a single anomaly.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.PlanetScale.OpenApiClient.Models.AnomalyCorrelationsItem>? Correlations { get => _explicitNullValueCorrelations; set { _explicitNullValueCorrelations = value; AdditionalData?.Remove("correlations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("correlations"); else _explicitNullProperties?.Remove("correlations"); } }

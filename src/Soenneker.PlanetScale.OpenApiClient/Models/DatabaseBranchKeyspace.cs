@@ -172,7 +172,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Total number of replicas in the keyspace</summary>
         public int? Replicas { get => _explicitNullValueReplicas; set { _explicitNullValueReplicas = value; AdditionalData?.Remove("replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas"); else _explicitNullProperties?.Remove("replicas"); } }
         private int? _explicitNullValueReplicas = default!;
-        /// <summary>The replication_durability_constraints property</summary>
+        /// <summary>Replication durability configuration</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceReplicationDurabilityConstraints? ReplicationDurabilityConstraints { get => _explicitNullValueReplicationDurabilityConstraints; set { _explicitNullValueReplicationDurabilityConstraints = value; AdditionalData?.Remove("replication_durability_constraints"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replication_durability_constraints"); else _explicitNullProperties?.Remove("replication_durability_constraints"); } }
@@ -197,7 +197,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of keyspace shards</summary>
         public int? Shards { get => _explicitNullValueShards; set { _explicitNullValueShards = value; AdditionalData?.Remove("shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shards"); else _explicitNullProperties?.Remove("shards"); } }
         private int? _explicitNullValueShards = default!;
-        /// <summary>The storage property</summary>
+        /// <summary>Disk storage configuration for the keyspace&apos;s dedicated disks</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceStorage? Storage { get => _explicitNullValueStorage; set { _explicitNullValueStorage = value; AdditionalData?.Remove("storage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage"); else _explicitNullProperties?.Remove("storage"); } }
@@ -207,7 +207,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceStorage Storage { get => _explicitNullValueStorage; set { _explicitNullValueStorage = value; AdditionalData?.Remove("storage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage"); else _explicitNullProperties?.Remove("storage"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceStorage _explicitNullValueStorage = default!;
 #endif
-        /// <summary>The throttler property</summary>
+        /// <summary>Tablet throttler configuration</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceThrottler? Throttler { get => _explicitNullValueThrottler; set { _explicitNullValueThrottler = value; AdditionalData?.Remove("throttler"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttler"); else _explicitNullProperties?.Remove("throttler"); } }
@@ -230,7 +230,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Percentage of buffer pool memory allocated to vector indexes</summary>
         public double? VectorPoolAllocation { get => _explicitNullValueVectorPoolAllocation; set { _explicitNullValueVectorPoolAllocation = value; AdditionalData?.Remove("vector_pool_allocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vector_pool_allocation"); else _explicitNullProperties?.Remove("vector_pool_allocation"); } }
         private double? _explicitNullValueVectorPoolAllocation = default!;
-        /// <summary>The vreplication_flags property</summary>
+        /// <summary>VReplication configuration</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.DatabaseBranchKeyspaceVreplicationFlags? VreplicationFlags { get => _explicitNullValueVreplicationFlags; set { _explicitNullValueVreplicationFlags = value; AdditionalData?.Remove("vreplication_flags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vreplication_flags"); else _explicitNullProperties?.Remove("vreplication_flags"); } }

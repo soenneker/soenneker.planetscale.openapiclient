@@ -208,7 +208,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Where the identity provider data came from</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemSource? _explicitNullValueSource = default!;
-        /// <summary>The team property</summary>
+        /// <summary>The team, for team changes</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemTeam? Team { get => _explicitNullValueTeam; set { _explicitNullValueTeam = value; AdditionalData?.Remove("team"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("team"); else _explicitNullProperties?.Remove("team"); } }
@@ -221,7 +221,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The resource type</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.SsoChangeType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.SsoChangeType? _explicitNullValueType = default!;
-        /// <summary>The user property</summary>
+        /// <summary>The member the change applies to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSsoChangeDataItemUser? User { get => _explicitNullValueUser; set { _explicitNullValueUser = value; AdditionalData?.Remove("user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user"); else _explicitNullProperties?.Remove("user"); } }

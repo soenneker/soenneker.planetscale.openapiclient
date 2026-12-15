@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
+    /// <summary>
+    /// The pull request the run opened
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class InsightsAgentRunPullRequest : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -43,7 +44,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string ClosedAt { get => _explicitNullValueClosedAt; set { _explicitNullValueClosedAt = value; AdditionalData?.Remove("closed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_at"); else _explicitNullProperties?.Remove("closed_at"); } }
         private string _explicitNullValueClosedAt = default!;
 #endif
-        /// <summary>The deploy_request property</summary>
+        /// <summary>The deploy request opened for the pull request&apos;s migration</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunPullRequestDeployRequest? DeployRequest { get => _explicitNullValueDeployRequest; set { _explicitNullValueDeployRequest = value; AdditionalData?.Remove("deploy_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_request"); else _explicitNullProperties?.Remove("deploy_request"); } }
