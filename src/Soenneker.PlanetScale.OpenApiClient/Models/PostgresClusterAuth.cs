@@ -21,6 +21,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("oidc_audience") is null) { _explicitNullValueOidcAudience = default!; _explicitNullProperties?.Remove("oidc_audience"); }
             else if (parseNode.GetChildNode("oidc_audience") is { } nullNodeOidcAudience && nullNodeOidcAudience.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcAudience = null;
+            if (parseNode.GetChildNode("oidc_audiences") is null) { _explicitNullValueOidcAudiences = default!; _explicitNullProperties?.Remove("oidc_audiences"); }
+            else if (parseNode.GetChildNode("oidc_audiences") is { } nullNodeOidcAudiences && nullNodeOidcAudiences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcAudiences = null;
             if (parseNode.GetChildNode("oidc_enabled") is null) { _explicitNullValueOidcEnabled = default!; _explicitNullProperties?.Remove("oidc_enabled"); }
             else if (parseNode.GetChildNode("oidc_enabled") is { } nullNodeOidcEnabled && nullNodeOidcEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcEnabled = null;
             if (parseNode.GetChildNode("oidc_trust") is null) { _explicitNullValueOidcTrust = default!; _explicitNullProperties?.Remove("oidc_trust"); }
@@ -52,6 +54,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string OidcAudience { get => _explicitNullValueOidcAudience; set { _explicitNullValueOidcAudience = value; AdditionalData?.Remove("oidc_audience"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidc_audience"); else _explicitNullProperties?.Remove("oidc_audience"); } }
         private string _explicitNullValueOidcAudience = default!;
+#endif
+        /// <summary>The audiences that OIDC tokens must use for the primary branch and each dedicated read replica</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem>? OidcAudiences { get => _explicitNullValueOidcAudiences; set { _explicitNullValueOidcAudiences = value; AdditionalData?.Remove("oidc_audiences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidc_audiences"); else _explicitNullProperties?.Remove("oidc_audiences"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem>? _explicitNullValueOidcAudiences = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem> OidcAudiences { get => _explicitNullValueOidcAudiences; set { _explicitNullValueOidcAudiences = value; AdditionalData?.Remove("oidc_audiences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidc_audiences"); else _explicitNullProperties?.Remove("oidc_audiences"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem> _explicitNullValueOidcAudiences = default!;
 #endif
         /// <summary>Whether roles can log in with an OIDC token</summary>
         public bool? OidcEnabled { get => _explicitNullValueOidcEnabled; set { _explicitNullValueOidcEnabled = value; AdditionalData?.Remove("oidc_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidc_enabled"); else _explicitNullProperties?.Remove("oidc_enabled"); } }
@@ -102,10 +114,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "oidc_audience", n => { OidcAudience = n.GetStringValue(); } },
+                { "oidc_audiences", n => { OidcAudiences = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "oidc_enabled", n => { OidcEnabled = n.GetBoolValue(); } },
                 { "oidc_trust", n => { OidcTrust = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcTrust>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcTrust.CreateFromDiscriminatorValue); } },
                 { "scram_enabled", n => { ScramEnabled = n.GetBoolValue(); } },
@@ -121,6 +134,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("oidc_audience", OidcAudience);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcAudiencesItem>("oidc_audiences", OidcAudiences);
             writer.WriteBoolValue("oidc_enabled", OidcEnabled);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresClusterAuthOidcTrust>("oidc_trust", OidcTrust);
             writer.WriteBoolValue("scram_enabled", ScramEnabled);

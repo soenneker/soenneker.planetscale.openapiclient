@@ -119,6 +119,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         ReadOAuthAuthorizations,
         #pragma warning restore CS1591
+        [EnumMember(Value = "read_oauth_trusted_issuers")]
+        #pragma warning disable CS1591
+        ReadOAuthTrustedIssuers,
+        #pragma warning restore CS1591
         [EnumMember(Value = "read_oidc_trusts")]
         #pragma warning disable CS1591
         ReadOidcTrusts,
