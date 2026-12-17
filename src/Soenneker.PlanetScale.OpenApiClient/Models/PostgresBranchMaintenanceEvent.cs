@@ -29,6 +29,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("not_after") is null) { _explicitNullValueNotAfter = default!; _explicitNullProperties?.Remove("not_after"); }
             else if (parseNode.GetChildNode("not_after") is { } nullNodeNotAfter && nullNodeNotAfter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotAfter = null;
+            if (parseNode.GetChildNode("reschedulable") is null) { _explicitNullValueReschedulable = default!; _explicitNullProperties?.Remove("reschedulable"); }
+            else if (parseNode.GetChildNode("reschedulable") is { } nullNodeReschedulable && nullNodeReschedulable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reschedulable = null;
             if (parseNode.GetChildNode("reschedules_remaining") is null) { _explicitNullValueReschedulesRemaining = default!; _explicitNullProperties?.Remove("reschedules_remaining"); }
             else if (parseNode.GetChildNode("reschedules_remaining") is { } nullNodeReschedulesRemaining && nullNodeReschedulesRemaining.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReschedulesRemaining = null;
             if (parseNode.GetChildNode("scheduled_at") is null) { _explicitNullValueScheduledAt = default!; _explicitNullProperties?.Remove("scheduled_at"); }
@@ -107,6 +109,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string NotAfter { get => _explicitNullValueNotAfter; set { _explicitNullValueNotAfter = value; AdditionalData?.Remove("not_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("not_after"); else _explicitNullProperties?.Remove("not_after"); } }
         private string _explicitNullValueNotAfter = default!;
 #endif
+        /// <summary>Whether this maintenance can be rescheduled at all</summary>
+        public bool? Reschedulable { get => _explicitNullValueReschedulable; set { _explicitNullValueReschedulable = value; AdditionalData?.Remove("reschedulable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reschedulable"); else _explicitNullProperties?.Remove("reschedulable"); } }
+        private bool? _explicitNullValueReschedulable = default!;
         /// <summary>How many more times the maintenance can be rescheduled</summary>
         public int? ReschedulesRemaining { get => _explicitNullValueReschedulesRemaining; set { _explicitNullValueReschedulesRemaining = value; AdditionalData?.Remove("reschedules_remaining"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reschedules_remaining"); else _explicitNullProperties?.Remove("reschedules_remaining"); } }
         private int? _explicitNullValueReschedulesRemaining = default!;
@@ -179,7 +184,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "available_times", n => { AvailableTimes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "branch", n => { Branch = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBranchMaintenanceEventBranch>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBranchMaintenanceEventBranch.CreateFromDiscriminatorValue); } },
@@ -187,6 +192,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "expected_impact", n => { ExpectedImpact = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "not_after", n => { NotAfter = n.GetStringValue(); } },
+                { "reschedulable", n => { Reschedulable = n.GetBoolValue(); } },
                 { "reschedules_remaining", n => { ReschedulesRemaining = n.GetIntValue(); } },
                 { "scheduled_at", n => { ScheduledAt = n.GetStringValue(); } },
                 { "state", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBranchMaintenanceEventState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueState = default; _explicitNullProperties?.Remove("state"); AdditionalData["state"] = unknown; } else { State = parsed; AdditionalData.Remove("state"); } } },
@@ -209,6 +215,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("expected_impact", ExpectedImpact);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("not_after", NotAfter);
+            writer.WriteBoolValue("reschedulable", Reschedulable);
             writer.WriteIntValue("reschedules_remaining", ReschedulesRemaining);
             writer.WriteStringValue("scheduled_at", ScheduledAt);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresBranchMaintenanceEventState>("state", State);

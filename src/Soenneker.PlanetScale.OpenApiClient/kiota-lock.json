@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "788D395F1841FDD0BD0816B928FD146DCAB9E2AA550351A0399A45C38CA42EB9EC43C12EB50955326343387A3C33C2EAAC2040E3E27D553AB84572F763672018",
+  "descriptionHash": "0EC13AA8B6DD56992011FA68A3D5F2B9F8FC6F67C0B32439BB4DAEE7AF000DEE308FD24492917807F776E7DA988FC4B56315AF344FB642608CB86610F48DED4C",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "PlanetScaleOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.PlanetScale.OpenApiClient",

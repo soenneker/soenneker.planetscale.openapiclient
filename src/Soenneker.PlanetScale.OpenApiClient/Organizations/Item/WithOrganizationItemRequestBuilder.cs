@@ -17,8 +17,11 @@ using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Invitations;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Invoices;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Members;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OauthApplications;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OidcTrustProviders;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OidcTrusts;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Regions;
+using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.SecurityGroups;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ServiceTokens;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Sso;
 using Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Teams;
@@ -101,6 +104,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item
         {
             get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OauthApplications.OauthApplicationsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The oidcTrustProviders property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OidcTrustProviders.OidcTrustProvidersRequestBuilder OidcTrustProviders
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OidcTrustProviders.OidcTrustProvidersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The oidcTrusts property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OidcTrusts.OidcTrustsRequestBuilder OidcTrusts
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.OidcTrusts.OidcTrustsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The postgresVersions property</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.PostgresVersions.PostgresVersionsRequestBuilder PostgresVersions
         {
@@ -110,6 +123,11 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Regions.RegionsRequestBuilder Regions
         {
             get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Regions.RegionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The securityGroups property</summary>
+        public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.SecurityGroups.SecurityGroupsRequestBuilder SecurityGroups
+        {
+            get => new global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.SecurityGroups.SecurityGroupsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The serviceTokens property</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Organizations.Item.ServiceTokens.ServiceTokensRequestBuilder ServiceTokens

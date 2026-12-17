@@ -12410,6 +12410,14 @@
             }
           },
           {
+            "name": "actionable",
+            "in": "query",
+            "description": "Only return runs with an open pull request or an open or failed branch tuning suggestion",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "page",
             "in": "query",
             "description": "If provided, specifies the page offset of returned results",
@@ -35142,6 +35150,431 @@
         ]
       }
     },
+    "/organizations/{organization}/oidc-trust-providers": {
+      "get": {
+        "tags": [
+          "OIDC trust providers"
+        ],
+        "summary": "List OIDC trust providers",
+        "description": "List the OIDC providers available to an organization and their supported token claims\n",
+        "operationId": "ListOidcTrustProviders",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Ignored. This endpoint is not paginated and always returns all available providers.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Ignored. This endpoint is not paginated and always returns all available providers.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the supported OIDC providers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedOidcTrustProvider"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "service_token": [
+              "read_oidc_trusts"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/oidc-trusts": {
+      "get": {
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "List OIDC trusts",
+        "description": "List the OIDC trusts for an organization\n",
+        "operationId": "ListOidcTrusts",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "If provided, specifies the page offset of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "If provided, specifies the number of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the organization\u0027s OIDC trusts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedOidcTrust"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "service_token": [
+              "read_oidc_trusts"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Create an OIDC trust",
+        "description": "Create an OIDC trust to exchange matching OIDC tokens for short-lived service tokens\n",
+        "operationId": "CreateOidcTrust",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOidcTrustRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "201": {
+            "description": "Returns the created OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the created OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "service_token": [
+              "write_oidc_trusts"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/oidc-trusts/{id}": {
+      "get": {
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Get an OIDC trust",
+        "description": "Get an OIDC trust, including its conditions and accesses\n",
+        "operationId": "GetOidcTrust",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "OIDC trust ID from \u0060list_oidc_trusts\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "service_token": [
+              "read_oidc_trusts"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Update an OIDC trust",
+        "description": "Update an OIDC trust. Provided conditions, accesses, and bulk database accesses replace the existing ones.\n",
+        "operationId": "UpdateOidcTrust",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "OIDC trust ID from \u0060list_oidc_trusts\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOidcTrustRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the updated OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "service_token": [
+              "write_oidc_trusts"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Delete an OIDC trust",
+        "description": "Delete an OIDC trust and expire any active service tokens it issued\n",
+        "operationId": "DeleteOidcTrust",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "OIDC trust ID from \u0060list_oidc_trusts\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "204": {
+            "description": "OIDC trust deleted successfully"
+          }
+        },
+        "security": [
+          {
+            "service_token": [
+              "write_oidc_trusts"
+            ]
+          }
+        ]
+      }
+    },
     "/organizations/{organization}/postgres-versions": {
       "get": {
         "tags": [
@@ -35297,6 +35730,398 @@
             ]
           }
         ]
+      }
+    },
+    "/organizations/{organization}/security-groups": {
+      "get": {
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "List security groups",
+        "description": "List the registered AWS security groups for an organization\n",
+        "operationId": "ListOrganizationSecurityGroups",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "If provided, specifies the page offset of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "If provided, specifies the number of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the registered security groups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedSecurityGroup"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "organization:read_organization"
+            ]
+          },
+          {
+            "oauth2": [
+              "user:read_organizations"
+            ]
+          },
+          {
+            "service_token": [
+              "read_organization"
+            ]
+          }
+        ],
+        "x-experimental": true
+      },
+      "post": {
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Register a security group",
+        "description": "Register an AWS security group for an organization in a region\n",
+        "operationId": "CreateOrganizationSecurityGroup",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrganizationSecurityGroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "201": {
+            "description": "Returns the registered security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the registered security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "organization:write_organization"
+            ]
+          },
+          {
+            "service_token": [
+              "write_security_groups"
+            ]
+          }
+        ],
+        "x-experimental": true
+      }
+    },
+    "/organizations/{organization}/security-groups/{id}": {
+      "get": {
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Get a security group",
+        "description": "Get a registered AWS security group\n",
+        "operationId": "GetOrganizationSecurityGroup",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Security group ID from \u0060list_organization_security_groups\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "organization:read_organization"
+            ]
+          },
+          {
+            "oauth2": [
+              "user:read_organizations"
+            ]
+          },
+          {
+            "service_token": [
+              "read_organization"
+            ]
+          }
+        ],
+        "x-experimental": true
+      },
+      "patch": {
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Update a security group",
+        "description": "Update a registered AWS security group\u0027s description\n",
+        "operationId": "UpdateOrganizationSecurityGroup",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Security group ID from \u0060list_organization_security_groups\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrganizationSecurityGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the updated security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "organization:write_organization"
+            ]
+          },
+          {
+            "service_token": [
+              "write_security_groups"
+            ]
+          }
+        ],
+        "x-experimental": true
+      },
+      "delete": {
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Delete a security group",
+        "description": "Delete a registered AWS security group. Security groups in use by a branch or an unfinished branch change can\u0027t be deleted.\n",
+        "operationId": "DeleteOrganizationSecurityGroup",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Security group ID from \u0060list_organization_security_groups\u0060. Example: \u0060aabb12123434\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "204": {
+            "description": "Security group deleted"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "organization:write_organization"
+            ]
+          },
+          {
+            "service_token": [
+              "write_security_groups"
+            ]
+          }
+        ],
+        "x-experimental": true
       }
     },
     "/organizations/{organization}/service-tokens": {
@@ -41935,6 +42760,79 @@
           }
         }
       },
+      "OidcTrust": {
+        "required": [
+          "id",
+          "display_name",
+          "provider",
+          "issuer_url",
+          "audience",
+          "max_ttl_seconds",
+          "created_at",
+          "updated_at",
+          "conditions",
+          "accesses",
+          "bulk_database_accesses"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the OIDC trust"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The display name of the OIDC trust"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/OidcTrustProvider"
+          },
+          "issuer_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The issuer URL of trusted tokens for providers that require a per-trust issuer, or null otherwise"
+          },
+          "audience": {
+            "type": "string",
+            "description": "The audience (\u0060aud\u0060) claim required in OIDC tokens exchanged with the OIDC trust"
+          },
+          "max_ttl_seconds": {
+            "type": "integer",
+            "description": "The time to live, in seconds, for service tokens issued by the OIDC trust"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the OIDC trust was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the OIDC trust was last updated"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OidcTrustConditionsItem"
+            },
+            "description": "The claims an OIDC token must match to be exchanged for a service token"
+          },
+          "accesses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OidcTrustAccessesItem"
+            },
+            "description": "The accesses granted to service tokens issued by the OIDC trust"
+          },
+          "bulk_database_accesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The database accesses granted on every database in the organization to service tokens issued by the OIDC trust"
+          }
+        }
+      },
       "Organization": {
         "required": [
           "id",
@@ -44446,6 +45344,130 @@
           }
         }
       },
+      "PaginatedOidcTrust": {
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \u0022list\u0022 for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OidcTrust"
+            }
+          }
+        }
+      },
+      "PaginatedOidcTrustProvider": {
+        "required": [
+          "type",
+          "next_page",
+          "prev_page",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \u0022list\u0022 for paginated responses."
+          },
+          "current_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaginatedOidcTrustProviderDataItem"
+            }
+          }
+        }
+      },
       "PaginatedOrganization": {
         "required": [
           "type",
@@ -45990,6 +47012,67 @@
           }
         }
       },
+      "PaginatedSecurityGroup": {
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \u0022list\u0022 for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SecurityGroup"
+            }
+          }
+        }
+      },
       "PaginatedServiceToken": {
         "required": [
           "type",
@@ -46423,6 +47506,7 @@
           "not_after",
           "completed_at",
           "reschedules_remaining",
+          "reschedulable",
           "branch",
           "available_times"
         ],
@@ -46479,6 +47563,10 @@
           "reschedules_remaining": {
             "type": "integer",
             "description": "How many more times the maintenance can be rescheduled"
+          },
+          "reschedulable": {
+            "type": "boolean",
+            "description": "Whether this maintenance can be rescheduled at all"
           },
           "branch": {
             "$ref": "#/components/schemas/PostgresBranchMaintenanceEventBranch"
@@ -48022,6 +49110,50 @@
           },
           "dismissed_by": {
             "$ref": "#/components/schemas/SchemaRecommendationDismissedBy"
+          }
+        }
+      },
+      "SecurityGroup": {
+        "required": [
+          "id",
+          "group_id",
+          "owner_id",
+          "description",
+          "region",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the security group"
+          },
+          "group_id": {
+            "type": "string",
+            "description": "The AWS security group ID (e.g., sg-0123456789abcdef0)"
+          },
+          "owner_id": {
+            "type": "string",
+            "description": "The 12-digit AWS account ID that owns the security group"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The description for the security group"
+          },
+          "region": {
+            "$ref": "#/components/schemas/SecurityGroupRegion"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the security group was registered"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the security group was last updated"
           }
         }
       },
@@ -51736,6 +52868,64 @@
         },
         "description": "The storage configuration for the configuration profile"
       },
+      "OidcTrustConditionsItem": {
+        "required": [
+          "id",
+          "claim",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the OIDC trust condition"
+          },
+          "claim": {
+            "type": "string",
+            "description": "The OIDC token claim that must match"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value the OIDC token claim must equal"
+          }
+        }
+      },
+      "OidcTrustAccessesItem": {
+        "required": [
+          "id",
+          "access",
+          "resource_name",
+          "resource_id",
+          "resource_type",
+          "resource"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the OIDC trust access"
+          },
+          "access": {
+            "type": "string",
+            "description": "The access granted to service tokens issued by the OIDC trust"
+          },
+          "resource_name": {
+            "type": "string",
+            "description": "The name of the resource the access applies to"
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "The ID of the resource the access applies to"
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The type of the resource the access applies to"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/OidcTrustAccessesItemResource"
+          }
+        }
+      },
       "OrganizationCustomRolePermissionsItem": {
         "required": [
           "action"
@@ -53171,6 +54361,50 @@
           },
           "resource": {
             "$ref": "#/components/schemas/PaginatedLineItemDataItemResource"
+          }
+        }
+      },
+      "PaginatedOidcTrustProviderDataItem": {
+        "required": [
+          "name",
+          "display_name",
+          "issuer",
+          "issuer_url",
+          "required_claims",
+          "claims"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/PaginatedOidcTrustProviderDataItemName"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The human-readable name of the OIDC provider"
+          },
+          "issuer": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The issuer URL for tokens from the OIDC provider, or null when each OIDC trust sets its own issuer"
+          },
+          "issuer_url": {
+            "$ref": "#/components/schemas/PaginatedOidcTrustProviderDataItemIssuerUrl"
+          },
+          "required_claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The claim names that every OIDC trust for this provider must include in its conditions"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaginatedOidcTrustProviderDataItemClaimsItem"
+            },
+            "description": "The token claims supported in conditions for this provider"
           }
         }
       },
@@ -54980,6 +56214,93 @@
         },
         "description": "The actor who dismissed the recommendation"
       },
+      "SecurityGroupRegion": {
+        "required": [
+          "id",
+          "provider",
+          "enabled",
+          "public_ip_addresses",
+          "display_name",
+          "location",
+          "slug",
+          "current_default",
+          "mysql_supported",
+          "postgresql_supported",
+          "neki_supported",
+          "tenancy"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the region"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider for the region (ex. AWS)"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether or not the region is currently active"
+          },
+          "public_ip_addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Public IP addresses for the region"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Name of the region"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location of the region"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The slug of the region"
+          },
+          "current_default": {
+            "type": "boolean",
+            "description": "True if the region is the default for new branch creation"
+          },
+          "mysql_supported": {
+            "type": "boolean",
+            "description": "Whether the region supports MySQL/Vitess databases"
+          },
+          "postgresql_supported": {
+            "type": "boolean",
+            "description": "Whether the region supports PostgreSQL databases"
+          },
+          "neki_supported": {
+            "type": "boolean",
+            "description": "Whether the region supports Neki databases"
+          },
+          "tenancy": {
+            "$ref": "#/components/schemas/SecurityGroupRegionTenancy"
+          },
+          "available": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether new databases can be created in the region"
+          },
+          "availability_zones": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SecurityGroupRegionAvailabilityZonesItem"
+            },
+            "description": "Availability zones in this region"
+          }
+        },
+        "description": "The AWS region for the security group"
+      },
       "ServiceTokenServiceTokenAccessesItem": {
         "required": [
           "id",
@@ -56176,6 +57497,42 @@
         },
         "description": "The actor who created the parameter"
       },
+      "OidcTrustAccessesItemResource": {
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID for the resource"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name for the resource"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the resource was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the resource was last updated"
+          },
+          "deleted_at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the resource was deleted, if deleted"
+          }
+        },
+        "description": "The resource the access applies to"
+      },
       "OrganizationInvitationSenderDefaultOrganization": {
         "required": [
           "id",
@@ -56572,6 +57929,66 @@
         },
         "description": "The resource for the line item, like a branch or database."
       },
+      "PaginatedOidcTrustProviderDataItemIssuerUrl": {
+        "required": [
+          "label",
+          "description",
+          "placeholder"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The human-readable label for the issuer URL field"
+          },
+          "description": {
+            "type": "string",
+            "description": "Help text for the issuer URL field"
+          },
+          "placeholder": {
+            "type": "string",
+            "description": "An example issuer URL"
+          }
+        },
+        "description": "Metadata for the issuer URL field when each OIDC trust sets its own issuer, or null when the provider has a fixed issuer"
+      },
+      "PaginatedOidcTrustProviderDataItemClaimsItem": {
+        "required": [
+          "name",
+          "label",
+          "description",
+          "required"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the claim"
+          },
+          "label": {
+            "type": "string",
+            "description": "The human-readable label for the claim"
+          },
+          "description": {
+            "type": "string",
+            "description": "A description of the claim"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether every OIDC trust for this provider must include a condition for this claim"
+          },
+          "placeholder": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An example value for the claim"
+          }
+        }
+      },
       "PaginatedPlanetscaleRegionDataItemAvailabilityZonesItem": {
         "required": [
           "name",
@@ -56824,6 +58241,31 @@
           }
         },
         "description": "The actor who created the parameter"
+      },
+      "SecurityGroupRegionAvailabilityZonesItem": {
+        "required": [
+          "name",
+          "id",
+          "default"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)"
+          },
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Provider availability zone ID when available (e.g. AWS use1-az1)."
+          },
+          "default": {
+            "type": "boolean",
+            "description": "Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)"
+          }
+        }
       },
       "ServiceTokenServiceTokenAccessesItemResource": {
         "required": [
@@ -57445,6 +58887,14 @@
             "type": "string",
             "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. It encrypts backups and EBS volumes (on Metal, backups only) and can\u0027t be changed after creation.",
             "x-experimental": true
+          },
+          "security_group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Beta: for PostgreSQL databases on AWS, up to 30 registered security group IDs from \u0060list_organization_security_groups\u0060 in the database\u0027s region. Requires an isolated cluster size with Direct-to-DB network peering.",
+            "x-experimental": true
           }
         }
       },
@@ -57592,6 +59042,14 @@
           "encryption_key_id": {
             "type": "string",
             "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. Used when create_database_if_missing creates the database; for an existing database, it must match the database\u0027s key.",
+            "x-experimental": true
+          },
+          "security_group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Beta: for PostgreSQL branch creation, backup restores, and point-in-time recovery on AWS, up to 30 registered security group IDs from \u0060list_organization_security_groups\u0060 in the branch\u0027s region. Requires an isolated cluster size with Direct-to-DB network peering.",
             "x-experimental": true
           }
         }
@@ -57768,6 +59226,14 @@
           },
           "storage": {
             "$ref": "#/components/schemas/UpdateBranchChangeRequestRequestStorage"
+          },
+          "security_group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Beta: for PostgreSQL branches on AWS, up to 30 registered security group IDs from \u0060list_organization_security_groups\u0060 in the branch\u0027s region. This replaces the current set; omit it to leave them unchanged. Requires an isolated cluster size with Direct-to-DB network peering.",
+            "x-experimental": true
           }
         }
       },
@@ -59054,6 +60520,129 @@
           }
         }
       },
+      "CreateOidcTrustRequest": {
+        "required": [
+          "display_name",
+          "provider",
+          "max_ttl_seconds",
+          "conditions",
+          "accesses"
+        ],
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The display name of the OIDC trust"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/CreateOidcTrustRequestProvider"
+          },
+          "issuer_url": {
+            "type": "string",
+            "description": "The issuer URL of trusted tokens. Required for the \u0060aws\u0060 provider (the AWS account\u0027s outbound identity federation issuer); not allowed for other providers."
+          },
+          "max_ttl_seconds": {
+            "type": "integer",
+            "description": "The time to live, in seconds, for service tokens issued by the OIDC trust"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateOidcTrustRequestConditionsItem"
+            },
+            "description": "Claims that an OIDC token must match exactly"
+          },
+          "accesses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateOidcTrustRequestAccessesItem"
+            },
+            "description": "Accesses granted to service tokens issued by the OIDC trust"
+          },
+          "bulk_database_accesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Database accesses granted on every database in the organization to service tokens issued by the OIDC trust"
+          }
+        }
+      },
+      "UpdateOidcTrustRequest": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The display name of the OIDC trust"
+          },
+          "max_ttl_seconds": {
+            "type": "integer",
+            "description": "The time to live, in seconds, for service tokens issued by the OIDC trust"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateOidcTrustRequestConditionsItem"
+            },
+            "description": "Claims that an OIDC token must match exactly"
+          },
+          "accesses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateOidcTrustRequestAccessesItem"
+            },
+            "description": "Accesses granted to service tokens issued by the OIDC trust"
+          },
+          "bulk_database_accesses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Database accesses granted on every database in the organization to service tokens issued by the OIDC trust"
+          }
+        }
+      },
+      "CreateOrganizationSecurityGroupRequest": {
+        "required": [
+          "region",
+          "group_id",
+          "owner_id"
+        ],
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string",
+            "description": "The slug or ID of the AWS region"
+          },
+          "group_id": {
+            "type": "string",
+            "description": "The AWS security group ID (\u0060sg-\u0060 followed by 8 or 17 lowercase hex characters)"
+          },
+          "owner_id": {
+            "type": "string",
+            "description": "The 12-digit AWS account ID that owns the security group"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "An optional description for the security group"
+          }
+        }
+      },
+      "UpdateOrganizationSecurityGroupRequest": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A description for the security group. Pass \u0060null\u0060 to clear it."
+          }
+        }
+      },
       "CreateServiceTokenRequest": {
         "required": [
           "ttl"
@@ -59903,7 +61492,7 @@
           },
           "storage_bytes": {
             "type": "integer",
-            "description": "The disk size in bytes to shrink to. Only applies when \u0060disk_scaling_strategy\u0060 is \u0060shrink\u0060. Must be a multiple of 1 GB and no more than the organization\u0027s storage limit (4 TB by default). Rejected if any disk is using more than 80% of the requested size."
+            "description": "The disk size in bytes to shrink to. Only applies when \u0060disk_scaling_strategy\u0060 is \u0060shrink\u0060. Must be a multiple of 1 GB, at least 12 GB, and no more than the organization\u0027s storage limit (4 TB by default). Rejected if any disk is using more than 80% of the requested size, or if gp3 disks with IOPS set would allow fewer IOPS than they use, at 500 IOPS per GB."
           }
         }
       },
@@ -60003,6 +61592,72 @@
           "$ref": "#/components/schemas/CheckDeployRequestStorage200ResponseStorageReportAdditionalProperties"
         },
         "description": "Per-keyspace and per-shard storage report. Keys are keyspace names."
+      },
+      "CreateOidcTrustRequestConditionsItem": {
+        "required": [
+          "claim",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "The OIDC token claim that must match"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value the OIDC token claim must equal"
+          }
+        }
+      },
+      "CreateOidcTrustRequestAccessesItem": {
+        "required": [
+          "access"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "description": "The name of the access to grant"
+          },
+          "database": {
+            "type": "string",
+            "description": "The name of the database the access applies to. Omit for organization-level accesses."
+          }
+        }
+      },
+      "UpdateOidcTrustRequestConditionsItem": {
+        "required": [
+          "claim",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "The OIDC token claim that must match"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value the OIDC token claim must equal"
+          }
+        }
+      },
+      "UpdateOidcTrustRequestAccessesItem": {
+        "required": [
+          "access"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "description": "The name of the access to grant"
+          },
+          "database": {
+            "type": "string",
+            "description": "The name of the database the access applies to. Omit for organization-level accesses."
+          }
+        }
       },
       "ListMoveTablesWorkflows200ResponseDataWorkflowsItem": {
         "type": "object"
@@ -62156,6 +63811,48 @@
             {
               "value": "ready",
               "name": "Ready"
+            }
+          ]
+        }
+      },
+      "OidcTrustProvider": {
+        "enum": [
+          "github_actions",
+          "depot_ci",
+          "cursor",
+          "buildkite",
+          "laravel_cloud",
+          "aws"
+        ],
+        "type": "string",
+        "description": "The OIDC provider that issues trusted tokens",
+        "x-ms-enum": {
+          "name": "OidcTrustProvider",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "github_actions",
+              "name": "GithubActions"
+            },
+            {
+              "value": "depot_ci",
+              "name": "DepotCi"
+            },
+            {
+              "value": "cursor",
+              "name": "Cursor"
+            },
+            {
+              "value": "buildkite",
+              "name": "Buildkite"
+            },
+            {
+              "value": "laravel_cloud",
+              "name": "LaravelCloud"
+            },
+            {
+              "value": "aws",
+              "name": "Aws"
             }
           ]
         }
@@ -65333,6 +67030,48 @@
           }
         ]
       },
+      "PaginatedOidcTrustProviderDataItemName": {
+        "enum": [
+          "github_actions",
+          "depot_ci",
+          "cursor",
+          "buildkite",
+          "laravel_cloud",
+          "aws"
+        ],
+        "type": "string",
+        "description": "The name of the OIDC provider",
+        "x-ms-enum": {
+          "name": "PaginatedOidcTrustProviderDataItemName",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "github_actions",
+              "name": "GithubActions"
+            },
+            {
+              "value": "depot_ci",
+              "name": "DepotCi"
+            },
+            {
+              "value": "cursor",
+              "name": "Cursor"
+            },
+            {
+              "value": "buildkite",
+              "name": "Buildkite"
+            },
+            {
+              "value": "laravel_cloud",
+              "name": "LaravelCloud"
+            },
+            {
+              "value": "aws",
+              "name": "Aws"
+            }
+          ]
+        }
+      },
       "PaginatedPlanetscaleRegionDataItemTenancy": {
         "enum": [
           "shared",
@@ -66022,6 +67761,33 @@
             {
               "value": "collapsed",
               "name": "Collapsed"
+            }
+          ]
+        }
+      },
+      "SecurityGroupRegionTenancy": {
+        "enum": [
+          "shared",
+          "single",
+          "managed"
+        ],
+        "type": "string",
+        "description": "Whether the region is shared, or private to the organization (single or managed)",
+        "x-ms-enum": {
+          "name": "SecurityGroupRegionTenancy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "managed",
+              "name": "Managed"
             }
           ]
         }
@@ -68387,6 +70153,48 @@
             {
               "value": "refresh_token",
               "name": "RefreshToken"
+            }
+          ]
+        }
+      },
+      "CreateOidcTrustRequestProvider": {
+        "enum": [
+          "github_actions",
+          "depot_ci",
+          "cursor",
+          "buildkite",
+          "laravel_cloud",
+          "aws"
+        ],
+        "type": "string",
+        "description": "The OIDC provider that issues trusted tokens",
+        "x-ms-enum": {
+          "name": "CreateOidcTrustRequestProvider",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "github_actions",
+              "name": "GithubActions"
+            },
+            {
+              "value": "depot_ci",
+              "name": "DepotCi"
+            },
+            {
+              "value": "cursor",
+              "name": "Cursor"
+            },
+            {
+              "value": "buildkite",
+              "name": "Buildkite"
+            },
+            {
+              "value": "laravel_cloud",
+              "name": "LaravelCloud"
+            },
+            {
+              "value": "aws",
+              "name": "Aws"
             }
           ]
         }
@@ -72659,7 +74467,7 @@
     },
     {
       "name": "OIDC trust providers",
-      "description": "Resources for listing the OIDC providers that OIDC trusts can trust and the claims of their\ntokens."
+      "description": "Resources for listing the OIDC providers supported for OIDC trusts and their token claims."
     },
     {
       "name": "OIDC trusts",
@@ -72687,7 +74495,7 @@
     },
     {
       "name": "Organization security groups",
-      "description": "Resources for registering AWS security groups for an organization\u0027s Postgres databases."
+      "description": "Resources for registering and managing AWS security groups for an organization\u0027s PostgreSQL databases."
     },
     {
       "name": "Organization SSO",

@@ -49,6 +49,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("restore_point") is { } nullNodeRestorePoint && nullNodeRestorePoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RestorePoint = null;
             if (parseNode.GetChildNode("router_sizes") is null) { _explicitNullValueRouterSizes = default!; _explicitNullProperties?.Remove("router_sizes"); }
             else if (parseNode.GetChildNode("router_sizes") is { } nullNodeRouterSizes && nullNodeRouterSizes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RouterSizes = null;
+            if (parseNode.GetChildNode("security_group_ids") is null) { _explicitNullValueSecurityGroupIds = default!; _explicitNullProperties?.Remove("security_group_ids"); }
+            else if (parseNode.GetChildNode("security_group_ids") is { } nullNodeSecurityGroupIds && nullNodeSecurityGroupIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecurityGroupIds = null;
             if (parseNode.GetChildNode("seed_data") is null) { _explicitNullValueSeedData = default!; _explicitNullProperties?.Remove("seed_data"); }
             else if (parseNode.GetChildNode("seed_data") is { } nullNodeSeedData && nullNodeSeedData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SeedData = null;
             if (parseNode.GetChildNode("storage") is null) { _explicitNullValueStorage = default!; _explicitNullProperties?.Remove("storage"); }
@@ -189,6 +191,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public List<string> RouterSizes { get => _explicitNullValueRouterSizes; set { _explicitNullValueRouterSizes = value; AdditionalData?.Remove("router_sizes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("router_sizes"); else _explicitNullProperties?.Remove("router_sizes"); } }
         private List<string> _explicitNullValueRouterSizes = default!;
 #endif
+        /// <summary>Beta: for PostgreSQL branch creation, backup restores, and point-in-time recovery on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch&apos;s region. Requires an isolated cluster size with Direct-to-DB network peering.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SecurityGroupIds { get => _explicitNullValueSecurityGroupIds; set { _explicitNullValueSecurityGroupIds = value; AdditionalData?.Remove("security_group_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_group_ids"); else _explicitNullProperties?.Remove("security_group_ids"); } }
+        private List<string>? _explicitNullValueSecurityGroupIds = default!;
+#nullable restore
+#else
+        public List<string> SecurityGroupIds { get => _explicitNullValueSecurityGroupIds; set { _explicitNullValueSecurityGroupIds = value; AdditionalData?.Remove("security_group_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_group_ids"); else _explicitNullProperties?.Remove("security_group_ids"); } }
+        private List<string> _explicitNullValueSecurityGroupIds = default!;
+#endif
         /// <summary>If provided, restores the last successful backup&apos;s schema and data to the new branch. Must have `restore_production_branch_backup(s)` or `restore_backup(s)` access to do this, in addition to Data Branching™ being enabled for the branch.</summary>
         public global::Soenneker.PlanetScale.OpenApiClient.Models.LastSuccessfulBackupSeedData? SeedData { get => _explicitNullValueSeedData; set { _explicitNullValueSeedData = value; AdditionalData?.Remove("seed_data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seed_data"); else _explicitNullProperties?.Remove("seed_data"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.LastSuccessfulBackupSeedData? _explicitNullValueSeedData = default!;
@@ -225,7 +237,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "backup_id", n => { BackupId = n.GetStringValue(); } },
                 { "cluster_size", n => { ClusterSize = n.GetStringValue(); } },
@@ -243,6 +255,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
                 { "restore_point", n => { RestorePoint = n.GetStringValue(); } },
                 { "router_sizes", n => { RouterSizes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "security_group_ids", n => { SecurityGroupIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "seed_data", n => { var parsed = n.GetEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.LastSuccessfulBackupSeedData>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSeedData = default; _explicitNullProperties?.Remove("seed_data"); AdditionalData["seed_data"] = unknown; } else { SeedData = parsed; AdditionalData.Remove("seed_data"); } } },
                 { "storage", n => { Storage = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBranchRequestStorage>(global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBranchRequestStorage.CreateFromDiscriminatorValue); } },
             };
@@ -270,6 +283,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteIntValue("replicas", Replicas);
             writer.WriteStringValue("restore_point", RestorePoint);
             writer.WriteCollectionOfPrimitiveValues<string>("router_sizes", RouterSizes);
+            writer.WriteCollectionOfPrimitiveValues<string>("security_group_ids", SecurityGroupIds);
             writer.WriteEnumValue<global::Soenneker.PlanetScale.OpenApiClient.Models.LastSuccessfulBackupSeedData>("seed_data", SeedData);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateBranchRequestStorage>("storage", Storage);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

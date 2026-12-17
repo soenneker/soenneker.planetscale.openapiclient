@@ -35,7 +35,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state,superseded*}", pathParameters)
+        public RunsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?actionable*,fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state,superseded*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state,superseded*}", rawUrl)
+        public RunsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs{?actionable*,fingerprint*,keyspace*,outcome,page*,per_page*,schema_recommendation*,state,superseded*}", rawUrl)
         {
         }
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedInsightsAgentRun"/></returns>
@@ -127,6 +127,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         public partial class RunsRequestBuilderGetQueryParameters 
         #pragma warning restore CS1591
         {
+            /// <summary>Only return runs with an open pull request or an open or failed branch tuning suggestion</summary>
+            [QueryParameter("actionable")]
+            public bool? Actionable { get; set; }
             /// <summary>Only return runs for the slow query with this fingerprint</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

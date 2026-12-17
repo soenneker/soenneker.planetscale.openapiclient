@@ -33,6 +33,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
             if (parseNode.GetChildNode("replicas") is null) { _explicitNullValueReplicas = default!; _explicitNullProperties?.Remove("replicas"); }
             else if (parseNode.GetChildNode("replicas") is { } nullNodeReplicas && nullNodeReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Replicas = null;
+            if (parseNode.GetChildNode("security_group_ids") is null) { _explicitNullValueSecurityGroupIds = default!; _explicitNullProperties?.Remove("security_group_ids"); }
+            else if (parseNode.GetChildNode("security_group_ids") is { } nullNodeSecurityGroupIds && nullNodeSecurityGroupIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecurityGroupIds = null;
             if (parseNode.GetChildNode("storage") is null) { _explicitNullValueStorage = default!; _explicitNullProperties?.Remove("storage"); }
             else if (parseNode.GetChildNode("storage") is { } nullNodeStorage && nullNodeStorage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Storage = null;
         }
@@ -105,6 +107,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The number of replicas for the database. 0 for non-HA, 2+ for HA.</summary>
         public int? Replicas { get => _explicitNullValueReplicas; set { _explicitNullValueReplicas = value; AdditionalData?.Remove("replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas"); else _explicitNullProperties?.Remove("replicas"); } }
         private int? _explicitNullValueReplicas = default!;
+        /// <summary>Beta: for PostgreSQL databases on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the database&apos;s region. Requires an isolated cluster size with Direct-to-DB network peering.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SecurityGroupIds { get => _explicitNullValueSecurityGroupIds; set { _explicitNullValueSecurityGroupIds = value; AdditionalData?.Remove("security_group_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_group_ids"); else _explicitNullProperties?.Remove("security_group_ids"); } }
+        private List<string>? _explicitNullValueSecurityGroupIds = default!;
+#nullable restore
+#else
+        public List<string> SecurityGroupIds { get => _explicitNullValueSecurityGroupIds; set { _explicitNullValueSecurityGroupIds = value; AdditionalData?.Remove("security_group_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_group_ids"); else _explicitNullProperties?.Remove("security_group_ids"); } }
+        private List<string> _explicitNullValueSecurityGroupIds = default!;
+#endif
         /// <summary>The storage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -138,7 +150,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "cluster_size", n => { ClusterSize = n.GetStringValue(); } },
                 { "encryption_key_id", n => { EncryptionKeyId = n.GetStringValue(); } },
@@ -148,6 +160,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "replicas", n => { Replicas = n.GetIntValue(); } },
+                { "security_group_ids", n => { SecurityGroupIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "storage", n => { Storage = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateDatabaseRequestStorage>(global::Soenneker.PlanetScale.OpenApiClient.Models.CreateDatabaseRequestStorage.CreateFromDiscriminatorValue); } },
             };
         }
@@ -166,6 +179,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("region", Region);
             writer.WriteIntValue("replicas", Replicas);
+            writer.WriteCollectionOfPrimitiveValues<string>("security_group_ids", SecurityGroupIds);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.CreateDatabaseRequestStorage>("storage", Storage);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
