@@ -17,6 +17,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("blocked_reason") is null) { _explicitNullValueBlockedReason = default!; _explicitNullProperties?.Remove("blocked_reason"); }
+            else if (parseNode.GetChildNode("blocked_reason") is { } nullNodeBlockedReason && nullNodeBlockedReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlockedReason = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("current_cluster") is null) { _explicitNullValueCurrentCluster = default!; _explicitNullProperties?.Remove("current_cluster"); }
@@ -61,6 +63,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Why the suggestion can&apos;t be applied yet, such as a resize of its keyspace, shard, or cluster in progress</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BlockedReason { get => _explicitNullValueBlockedReason; set { _explicitNullValueBlockedReason = value; AdditionalData?.Remove("blocked_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blocked_reason"); else _explicitNullProperties?.Remove("blocked_reason"); } }
+        private string? _explicitNullValueBlockedReason = default!;
+#nullable restore
+#else
+        public string BlockedReason { get => _explicitNullValueBlockedReason; set { _explicitNullValueBlockedReason = value; AdditionalData?.Remove("blocked_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blocked_reason"); else _explicitNullProperties?.Remove("blocked_reason"); } }
+        private string _explicitNullValueBlockedReason = default!;
+#endif
         /// <summary>When the suggestion was created</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,7 +93,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster CurrentCluster { get => _explicitNullValueCurrentCluster; set { _explicitNullValueCurrentCluster = value; AdditionalData?.Remove("current_cluster"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_cluster"); else _explicitNullProperties?.Remove("current_cluster"); } }
         private global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster _explicitNullValueCurrentCluster = default!;
 #endif
-        /// <summary>The value when the suggestion was last checked</summary>
+        /// <summary>The value the suggestion was made against</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CurrentValue { get => _explicitNullValueCurrentValue; set { _explicitNullValueCurrentValue = value; AdditionalData?.Remove("current_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_value"); else _explicitNullProperties?.Remove("current_value"); } }
@@ -242,8 +254,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(21)
             {
+                { "blocked_reason", n => { BlockedReason = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "current_cluster", n => { CurrentCluster = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster>(global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster.CreateFromDiscriminatorValue); } },
                 { "current_value", n => { CurrentValue = n.GetStringValue(); } },
@@ -273,6 +286,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("blocked_reason", BlockedReason);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.InsightsAgentRunSuggestionsItemCurrentCluster>("current_cluster", CurrentCluster);
             writer.WriteStringValue("current_value", CurrentValue);

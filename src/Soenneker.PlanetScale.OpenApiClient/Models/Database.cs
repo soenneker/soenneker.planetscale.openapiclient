@@ -25,6 +25,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("at_development_branch_usage_limit") is { } nullNodeAtDevelopmentBranchUsageLimit && nullNodeAtDevelopmentBranchUsageLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AtDevelopmentBranchUsageLimit = null;
             if (parseNode.GetChildNode("automatic_migrations") is null) { _explicitNullValueAutomaticMigrations = default!; _explicitNullProperties?.Remove("automatic_migrations"); }
             else if (parseNode.GetChildNode("automatic_migrations") is { } nullNodeAutomaticMigrations && nullNodeAutomaticMigrations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AutomaticMigrations = null;
+            if (parseNode.GetChildNode("backup_bucket") is null) { _explicitNullValueBackupBucket = default!; _explicitNullProperties?.Remove("backup_bucket"); }
+            else if (parseNode.GetChildNode("backup_bucket") is { } nullNodeBackupBucket && nullNodeBackupBucket.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BackupBucket = null;
             if (parseNode.GetChildNode("branches_count") is null) { _explicitNullValueBranchesCount = default!; _explicitNullProperties?.Remove("branches_count"); }
             else if (parseNode.GetChildNode("branches_count") is { } nullNodeBranchesCount && nullNodeBranchesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BranchesCount = null;
             if (parseNode.GetChildNode("branches_url") is null) { _explicitNullValueBranchesUrl = default!; _explicitNullProperties?.Remove("branches_url"); }
@@ -123,6 +125,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>Whether to automatically manage Rails migrations during deploy requests.</summary>
         public bool? AutomaticMigrations { get => _explicitNullValueAutomaticMigrations; set { _explicitNullValueAutomaticMigrations = value; AdditionalData?.Remove("automatic_migrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_migrations"); else _explicitNullProperties?.Remove("automatic_migrations"); } }
         private bool? _explicitNullValueAutomaticMigrations = default!;
+        /// <summary>Beta: the S3 bucket that stores the database&apos;s backups and WAL archive</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BackupBucket { get => _explicitNullValueBackupBucket; set { _explicitNullValueBackupBucket = value; AdditionalData?.Remove("backup_bucket"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("backup_bucket"); else _explicitNullProperties?.Remove("backup_bucket"); } }
+        private string? _explicitNullValueBackupBucket = default!;
+#nullable restore
+#else
+        public string BackupBucket { get => _explicitNullValueBackupBucket; set { _explicitNullValueBackupBucket = value; AdditionalData?.Remove("backup_bucket"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("backup_bucket"); else _explicitNullProperties?.Remove("backup_bucket"); } }
+        private string _explicitNullValueBackupBucket = default!;
+#endif
         /// <summary>The total number of database branches</summary>
         public int? BranchesCount { get => _explicitNullValueBranchesCount; set { _explicitNullValueBranchesCount = value; AdditionalData?.Remove("branches_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branches_count"); else _explicitNullProperties?.Remove("branches_count"); } }
         private int? _explicitNullValueBranchesCount = default!;
@@ -367,12 +379,13 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(45)
+            return new Dictionary<string, Action<IParseNode>>(46)
             {
                 { "allow_data_branching", n => { AllowDataBranching = n.GetBoolValue(); } },
                 { "at_backup_restore_branches_limit", n => { AtBackupRestoreBranchesLimit = n.GetBoolValue(); } },
                 { "at_development_branch_usage_limit", n => { AtDevelopmentBranchUsageLimit = n.GetBoolValue(); } },
                 { "automatic_migrations", n => { AutomaticMigrations = n.GetBoolValue(); } },
+                { "backup_bucket", n => { BackupBucket = n.GetStringValue(); } },
                 { "branches_count", n => { BranchesCount = n.GetIntValue(); } },
                 { "branches_url", n => { BranchesUrl = n.GetStringValue(); } },
                 { "config_change_queued", n => { ConfigChangeQueued = n.GetBoolValue(); } },
@@ -427,6 +440,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteBoolValue("at_backup_restore_branches_limit", AtBackupRestoreBranchesLimit);
             writer.WriteBoolValue("at_development_branch_usage_limit", AtDevelopmentBranchUsageLimit);
             writer.WriteBoolValue("automatic_migrations", AutomaticMigrations);
+            writer.WriteStringValue("backup_bucket", BackupBucket);
             writer.WriteIntValue("branches_count", BranchesCount);
             writer.WriteStringValue("branches_url", BranchesUrl);
             writer.WriteBoolValue("config_change_queued", ConfigChangeQueued);

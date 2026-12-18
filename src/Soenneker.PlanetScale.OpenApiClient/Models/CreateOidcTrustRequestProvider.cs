@@ -23,10 +23,6 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         Buildkite,
         #pragma warning restore CS1591
-        [EnumMember(Value = "laravel_cloud")]
-        #pragma warning disable CS1591
-        LaravelCloud,
-        #pragma warning restore CS1591
         [EnumMember(Value = "aws")]
         #pragma warning disable CS1591
         Aws,

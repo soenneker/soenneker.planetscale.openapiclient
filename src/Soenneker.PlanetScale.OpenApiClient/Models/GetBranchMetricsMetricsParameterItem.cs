@@ -96,6 +96,10 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         MaxShardQueries,
         #pragma warning restore CS1591
+        [EnumMember(Value = "missing_statistics_count")]
+        #pragma warning disable CS1591
+        MissingStatisticsCount,
+        #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_dedicated_pgbouncer_cpu_usage")]
         #pragma warning disable CS1591
         PlanetscaleDedicatedPgbouncerCpuUsage,
@@ -455,6 +459,18 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         [EnumMember(Value = "traffic_control_warnings")]
         #pragma warning disable CS1591
         TrafficControlWarnings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "underestimated_1000x_count")]
+        #pragma warning disable CS1591
+        Underestimated1000XCount,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "underestimated_100x_count")]
+        #pragma warning disable CS1591
+        Underestimated100XCount,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "underestimated_10x_count")]
+        #pragma warning disable CS1591
+        Underestimated10XCount,
         #pragma warning restore CS1591
         [EnumMember(Value = "violations")]
         #pragma warning disable CS1591

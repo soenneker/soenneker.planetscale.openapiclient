@@ -9,7 +9,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OrganizationCustomRole : IAdditionalDataHolder, IParsable
+    public partial class PaginatedOrganizationCustomRoleDataItem : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -78,12 +78,12 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <summary>The permissions granted by the custom role. Must include show_organization.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem>? Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem>? _explicitNullValuePermissions = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem>? Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem>? _explicitNullValuePermissions = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem> Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
-        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem> _explicitNullValuePermissions = default!;
+        public List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem> Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
+        private List<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem> _explicitNullValuePermissions = default!;
 #endif
         /// <summary>The unique slug of the custom role in the organization</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -106,21 +106,21 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         private string _explicitNullValueUpdatedAt = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRole"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItem"/> and sets the default values.
         /// </summary>
-        public OrganizationCustomRole()
+        public PaginatedOrganizationCustomRoleDataItem()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRole"/></returns>
+        /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItem"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRole CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRole(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItem(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -134,7 +134,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "permissions", n => { Permissions = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "permissions", n => { Permissions = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
@@ -150,7 +150,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.OrganizationCustomRolePermissionsItem>("permissions", Permissions);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedOrganizationCustomRoleDataItemPermissionsItem>("permissions", Permissions);
             writer.WriteStringValue("slug", Slug);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

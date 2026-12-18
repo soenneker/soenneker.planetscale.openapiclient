@@ -5,7 +5,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 {
     /// <summary>The action granted by the custom role</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum OrganizationCustomRolePermissionsItemAction
+    public enum PaginatedOrganizationCustomRoleDataItemPermissionsItemAction
     {
         [EnumMember(Value = "add_billing_source")]
         #pragma warning disable CS1591

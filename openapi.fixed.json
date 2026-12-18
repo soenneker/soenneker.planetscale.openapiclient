@@ -1218,195 +1218,6 @@
             ]
           }
         ]
-      },
-      "post": {
-        "tags": [
-          "Organization custom roles"
-        ],
-        "summary": "Create a custom organization role",
-        "description": "\n",
-        "operationId": "CreateOrganizationCustomRole",
-        "parameters": [
-          {
-            "name": "organization",
-            "in": "path",
-            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateOrganizationCustomRoleRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "401": {
-            "description": "Unauthorized"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          },
-          "201": {
-            "description": "Returns the created custom role",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationCustomRole"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Returns the created custom role",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationCustomRole"
-                }
-              }
-            },
-            "x-client-success-response-status": "201"
-          }
-        }
-      }
-    },
-    "/organizations/{organization}/custom-roles/{id}": {
-      "patch": {
-        "tags": [
-          "Organization custom roles"
-        ],
-        "summary": "Update a custom organization role",
-        "description": "\n",
-        "operationId": "UpdateOrganizationCustomRole",
-        "parameters": [
-          {
-            "name": "organization",
-            "in": "path",
-            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "in": "path",
-            "description": "The slug of the custom role",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateOrganizationCustomRoleRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "401": {
-            "description": "Unauthorized"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          },
-          "200": {
-            "description": "Returns the updated custom role",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationCustomRole"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Organization custom roles"
-        ],
-        "summary": "Delete a custom organization role",
-        "description": "\n",
-        "operationId": "DeleteOrganizationCustomRole",
-        "parameters": [
-          {
-            "name": "organization",
-            "in": "path",
-            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "in": "path",
-            "description": "The slug of the custom role",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          },
-          "204": {
-            "description": "Custom role deleted"
-          }
-        }
       }
     },
     "/organizations/{organization}/database-subscriptions": {
@@ -1710,6 +1521,16 @@
           {
             "service_token": [
               "demote_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
             ]
           },
           {
@@ -2043,6 +1864,16 @@
           {
             "service_token": [
               "demote_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
             ]
           },
           {
@@ -12116,6 +11947,548 @@
           {
             "service_token": [
               "read_branch"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards": {
+      "get": {
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "List external shards for a Neki branch",
+        "description": "\n",
+        "operationId": "ListExternalShards",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "If provided, specifies the page offset of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "If provided, specifies the number of returned results",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns external shards for the branch",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNekiExternalShard"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "create_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "delete_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "read_branch"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Create an external shard for a Neki branch",
+        "description": "\n",
+        "operationId": "CreateExternalShard",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExternalShardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Invalid parameters"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "201": {
+            "description": "Returns the created external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Returns the created external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ]
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards/{id}": {
+      "get": {
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Get an external shard for a Neki branch",
+        "description": "\n",
+        "operationId": "GetExternalShard",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External shard ID from \u0060list_external_shards\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "External shard not found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "create_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "delete_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "read_branch"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Update an external shard for a Neki branch",
+        "description": "\n",
+        "operationId": "UpdateExternalShard",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External shard ID from \u0060list_external_shards\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExternalShardRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "External shard not found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Invalid parameters"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "200": {
+            "description": "Returns the updated external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Delete an external shard from a Neki branch",
+        "description": "\n",
+        "operationId": "DeleteExternalShard",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "External shard ID from \u0060list_external_shards\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "External shard not found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "204": {
+            "description": "External shard deleted"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
             ]
           }
         ]
@@ -32135,6 +32508,16 @@
           },
           {
             "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
+            ]
+          },
+          {
+            "service_token": [
               "promote_branches"
             ]
           },
@@ -32401,6 +32784,16 @@
           {
             "service_token": [
               "demote_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
             ]
           },
           {
@@ -38177,6 +38570,16 @@
           },
           {
             "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
+            ]
+          },
+          {
+            "service_token": [
               "promote_branches"
             ]
           },
@@ -39950,6 +40353,14 @@
             ],
             "description": "Beta: the ARN of the multi-region KMS key that encrypts the database\u0027s backups and EBS volumes (on Metal, backups only)",
             "x-experimental": true
+          },
+          "backup_bucket": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beta: the S3 bucket that stores the database\u0027s backups and WAL archive",
+            "x-experimental": true
           }
         }
       },
@@ -41530,6 +41941,7 @@
           "state",
           "expires_at",
           "error",
+          "blocked_reason",
           "superseded_by_run_number",
           "created_at",
           "updated_at"
@@ -41554,7 +41966,7 @@
               "null",
               "string"
             ],
-            "description": "The value when the suggestion was last checked"
+            "description": "The value the suggestion was made against"
           },
           "proposed_value": {
             "type": "string",
@@ -41608,6 +42020,13 @@
               "string"
             ],
             "description": "Why the suggestion was skipped or could not be applied"
+          },
+          "blocked_reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the suggestion can\u0027t be applied yet, such as a resize of its keyspace, shard, or cluster in progress"
           },
           "superseded_by_run_number": {
             "type": [
@@ -42242,6 +42661,76 @@
           "url": {
             "type": "string",
             "description": "The URL of the extension"
+          }
+        }
+      },
+      "NekiExternalShard": {
+        "required": [
+          "id",
+          "name",
+          "cluster_name",
+          "cluster_display_name",
+          "replicas",
+          "read_only",
+          "ready",
+          "postgres_branch_connected",
+          "primary",
+          "replica",
+          "billing_starts_at",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the external shard"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the external shard"
+          },
+          "cluster_name": {
+            "type": "string",
+            "description": "The name of the external sidecar size SKU"
+          },
+          "cluster_display_name": {
+            "type": "string",
+            "description": "The display name of the external sidecar size SKU"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of sidecar replicas for the external shard"
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Whether the primary sidecar is read-only"
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether the external shard has been created on the cluster"
+          },
+          "postgres_branch_connected": {
+            "type": "boolean",
+            "description": "Whether the external shard is connected to a PlanetScale Postgres branch"
+          },
+          "primary": {
+            "$ref": "#/components/schemas/NekiExternalShardPrimary"
+          },
+          "replica": {
+            "$ref": "#/components/schemas/NekiExternalShardReplica"
+          },
+          "billing_starts_at": {
+            "type": "string",
+            "description": "When billing starts for the external shard"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the external shard was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the external shard was last updated"
           }
         }
       },
@@ -42964,54 +43453,6 @@
           "multiple_admins_required_for_database_deletion": {
             "type": "boolean",
             "description": "Whether deleting any database in the organization needs approval from two admins"
-          }
-        }
-      },
-      "OrganizationCustomRole": {
-        "required": [
-          "id",
-          "name",
-          "slug",
-          "description",
-          "permissions",
-          "created_at",
-          "updated_at"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the custom role"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name of the custom role"
-          },
-          "slug": {
-            "type": "string",
-            "description": "The unique slug of the custom role in the organization"
-          },
-          "description": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The description of the custom role"
-          },
-          "permissions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrganizationCustomRolePermissionsItem"
-            },
-            "description": "The permissions granted by the custom role. Must include show_organization."
-          },
-          "created_at": {
-            "type": "string",
-            "description": "When the custom role was created"
-          },
-          "updated_at": {
-            "type": "string",
-            "description": "When the custom role was last updated"
           }
         }
       },
@@ -45202,6 +45643,77 @@
           }
         }
       },
+      "PaginatedNekiExternalShard": {
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "total_count",
+          "total_pages",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \u0022list\u0022 for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "The total number of matching results"
+          },
+          "total_pages": {
+            "type": "integer",
+            "description": "The total number of pages of matching results"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NekiExternalShard"
+            }
+          }
+        }
+      },
       "PaginatedNekiShard": {
         "required": [
           "type",
@@ -45595,7 +46107,7 @@
           "data": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/OrganizationCustomRole"
+              "$ref": "#/components/schemas/PaginatedOrganizationCustomRoleDataItem"
             }
           }
         }
@@ -52121,6 +52633,7 @@
           "state",
           "expires_at",
           "error",
+          "blocked_reason",
           "superseded_by_run_number",
           "created_at",
           "updated_at"
@@ -52145,7 +52658,7 @@
               "null",
               "string"
             ],
-            "description": "The value when the suggestion was last checked"
+            "description": "The value the suggestion was made against"
           },
           "proposed_value": {
             "type": "string",
@@ -52199,6 +52712,13 @@
               "string"
             ],
             "description": "Why the suggestion was skipped or could not be applied"
+          },
+          "blocked_reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the suggestion can\u0027t be applied yet, such as a resize of its keyspace, shard, or cluster in progress"
           },
           "superseded_by_run_number": {
             "type": [
@@ -52751,6 +53271,73 @@
           }
         }
       },
+      "NekiExternalShardPrimary": {
+        "required": [
+          "host",
+          "port",
+          "database",
+          "user",
+          "ssl_mode"
+        ],
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The hostname or IP address"
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port number"
+          },
+          "database": {
+            "type": "string",
+            "description": "The database name"
+          },
+          "user": {
+            "type": "string",
+            "description": "The username"
+          },
+          "ssl_mode": {
+            "$ref": "#/components/schemas/NekiExternalShardPrimarySslMode"
+          }
+        },
+        "description": "The primary Postgres connection"
+      },
+      "NekiExternalShardReplica": {
+        "required": [
+          "host",
+          "port",
+          "database",
+          "user",
+          "ssl_mode"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The hostname or IP address"
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port number"
+          },
+          "database": {
+            "type": "string",
+            "description": "The database name"
+          },
+          "user": {
+            "type": "string",
+            "description": "The username"
+          },
+          "ssl_mode": {
+            "$ref": "#/components/schemas/NekiExternalShardReplicaSslMode"
+          }
+        },
+        "description": "The replica Postgres connection, or null if not configured"
+      },
       "NekiParameterActor": {
         "required": [
           "id",
@@ -52923,17 +53510,6 @@
           },
           "resource": {
             "$ref": "#/components/schemas/OidcTrustAccessesItemResource"
-          }
-        }
-      },
-      "OrganizationCustomRolePermissionsItem": {
-        "required": [
-          "action"
-        ],
-        "type": "object",
-        "properties": {
-          "action": {
-            "$ref": "#/components/schemas/OrganizationCustomRolePermissionsItemAction"
           }
         }
       },
@@ -54405,6 +54981,54 @@
               "$ref": "#/components/schemas/PaginatedOidcTrustProviderDataItemClaimsItem"
             },
             "description": "The token claims supported in conditions for this provider"
+          }
+        }
+      },
+      "PaginatedOrganizationCustomRoleDataItem": {
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "permissions",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the custom role"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the custom role"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The unique slug of the custom role in the organization"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The description of the custom role"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaginatedOrganizationCustomRoleDataItemPermissionsItem"
+            },
+            "description": "The permissions granted by the custom role. Must include show_organization."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the custom role was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the custom role was last updated"
           }
         }
       },
@@ -57989,6 +58613,17 @@
           }
         }
       },
+      "PaginatedOrganizationCustomRoleDataItemPermissionsItem": {
+        "required": [
+          "action"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/PaginatedOrganizationCustomRoleDataItemPermissionsItemAction"
+          }
+        }
+      },
       "PaginatedPlanetscaleRegionDataItemAvailabilityZonesItem": {
         "required": [
           "name",
@@ -58802,50 +59437,6 @@
           }
         }
       },
-      "CreateOrganizationCustomRoleRequest": {
-        "required": [
-          "name",
-          "permissions"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The custom role name"
-          },
-          "description": {
-            "type": "string",
-            "description": "An optional description of the custom role"
-          },
-          "permissions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateOrganizationCustomRoleRequestPermissionsItem"
-            },
-            "description": "The actions granted by the custom role. Must include show_organization. Replaces the full set."
-          }
-        }
-      },
-      "UpdateOrganizationCustomRoleRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The custom role name"
-          },
-          "description": {
-            "type": "string",
-            "description": "The description of the custom role"
-          },
-          "permissions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UpdateOrganizationCustomRoleRequestPermissionsItem"
-            },
-            "description": "The actions granted by the custom role. Must include show_organization. Replaces the full set when provided."
-          }
-        }
-      },
       "CreateDatabaseRequest": {
         "required": [
           "name",
@@ -58886,6 +59477,11 @@
           "encryption_key_id": {
             "type": "string",
             "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. It encrypts backups and EBS volumes (on Metal, backups only) and can\u0027t be changed after creation.",
+            "x-experimental": true
+          },
+          "backup_bucket": {
+            "type": "string",
+            "description": "Beta: for PostgreSQL databases on AWS, the name of an S3 bucket in the database\u0027s region that stores its backups and WAL archive. Can\u0027t be changed after creation.",
             "x-experimental": true
           },
           "security_group_ids": {
@@ -59534,6 +60130,63 @@
           "replicas": {
             "type": "integer",
             "description": "Postgres replica count, not including the primary. 0 is a single node. 2 to 8 is high availability. Changing the replica count requires write_database."
+          }
+        }
+      },
+      "CreateExternalShardRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the external shard"
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Whether the primary sidecar is read-only. Defaults to false."
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of sidecar replicas for the external shard. Defaults to 0."
+          },
+          "cluster_size": {
+            "type": "string",
+            "description": "The external sidecar size, such as \u0060PS-20E\u0060, or a full SKU name such as \u0060PS_20E_AWS_X86_NEKI\u0060. Defaults to \u0060PS-10E\u0060."
+          },
+          "postgres_branch": {
+            "type": "string",
+            "description": "The ID of a PlanetScale Postgres branch in the organization to connect to. Cannot be combined with \u0060primary\u0060 or \u0060replica\u0060."
+          },
+          "postgres_database": {
+            "type": "string",
+            "description": "The database name on the Postgres branch. Defaults to \u0060postgres\u0060. Requires \u0060postgres_branch\u0060. The created role inherits table-owner roles in this database and is deleted with the external shard."
+          },
+          "primary": {
+            "$ref": "#/components/schemas/CreateExternalShardRequestPrimary"
+          },
+          "replica": {
+            "$ref": "#/components/schemas/CreateExternalShardRequestReplica"
+          }
+        }
+      },
+      "UpdateExternalShardRequest": {
+        "type": "object",
+        "properties": {
+          "replicas": {
+            "type": "integer",
+            "description": "The new number of sidecar replicas for the external shard"
+          },
+          "cluster_size": {
+            "type": "string",
+            "description": "The new external sidecar size, such as \u0060PS-20E\u0060, or a full SKU name such as \u0060PS_20E_AWS_X86_NEKI\u0060"
+          },
+          "primary": {
+            "$ref": "#/components/schemas/UpdateExternalShardRequestPrimary"
+          },
+          "replica": {
+            "$ref": "#/components/schemas/UpdateExternalShardRequestReplica"
           }
         }
       },
@@ -61440,6 +62093,137 @@
             "description": "The storage throughput in MiB/s."
           }
         }
+      },
+      "CreateExternalShardRequestPrimary": {
+        "required": [
+          "host",
+          "database",
+          "user",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The hostname or IP address"
+          },
+          "database": {
+            "type": "string",
+            "description": "The database name"
+          },
+          "user": {
+            "type": "string",
+            "description": "The username"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password"
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port number. Defaults to 5432."
+          },
+          "ssl_mode": {
+            "$ref": "#/components/schemas/RequireSslMode"
+          }
+        },
+        "description": "Primary Postgres connection details. Required unless \u0060postgres_branch\u0060 is provided."
+      },
+      "CreateExternalShardRequestReplica": {
+        "required": [
+          "host",
+          "database",
+          "user",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The hostname or IP address"
+          },
+          "database": {
+            "type": "string",
+            "description": "The database name"
+          },
+          "user": {
+            "type": "string",
+            "description": "The username"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password"
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port number. Defaults to 5432."
+          },
+          "ssl_mode": {
+            "$ref": "#/components/schemas/RequireSslMode"
+          }
+        },
+        "description": "Optional replica Postgres connection details."
+      },
+      "UpdateExternalShardRequestPrimary": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The hostname or IP address"
+          },
+          "database": {
+            "type": "string",
+            "description": "The database name"
+          },
+          "user": {
+            "type": "string",
+            "description": "The username"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password. Required when \u0060host\u0060, \u0060port\u0060, \u0060user\u0060, or \u0060database\u0060 changes."
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port number"
+          },
+          "ssl_mode": {
+            "$ref": "#/components/schemas/RequireSslMode"
+          }
+        },
+        "description": "Primary Postgres connection details to update."
+      },
+      "UpdateExternalShardRequestReplica": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The hostname or IP address"
+          },
+          "database": {
+            "type": "string",
+            "description": "The database name"
+          },
+          "user": {
+            "type": "string",
+            "description": "The username"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password. Required when \u0060host\u0060, \u0060port\u0060, \u0060user\u0060, or \u0060database\u0060 changes."
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port number. Defaults to 5432 when adding a replica."
+          },
+          "ssl_mode": {
+            "$ref": "#/components/schemas/RequireSslMode"
+          }
+        },
+        "description": "Replica Postgres connection details to update, or null to remove the replica."
       },
       "UpdateKeyspaceRequestReplicationDurabilityConstraints": {
         "type": "object",
@@ -63821,7 +64605,6 @@
           "depot_ci",
           "cursor",
           "buildkite",
-          "laravel_cloud",
           "aws"
         ],
         "type": "string",
@@ -63845,10 +64628,6 @@
             {
               "value": "buildkite",
               "name": "Buildkite"
-            },
-            {
-              "value": "laravel_cloud",
-              "name": "LaravelCloud"
             },
             {
               "value": "aws",
@@ -66160,694 +66939,56 @@
           }
         ]
       },
-      "OrganizationCustomRolePermissionsItemAction": {
+      "NekiExternalShardPrimarySslMode": {
         "enum": [
-          "add_billing_source",
-          "add_team_member",
-          "approve_planetscale_admin_access_request",
-          "cancel_organization_invite",
-          "create_baa_request",
-          "create_oauth_application",
-          "create_production_service_token_grant",
-          "create_team",
-          "delete_databases",
-          "delete_oauth_authorizations",
-          "delete_oauth_tokens",
-          "deny_planetscale_admin_access_request",
-          "destroy_organization",
-          "destroy_team",
-          "download_organization_invoice",
-          "export_auth_attempts",
-          "invite_organization_member",
-          "list_baa_requests",
-          "list_billing_sources",
-          "list_billing_summaries",
-          "list_organization_audit_logs",
-          "list_organization_invitations",
-          "list_organization_invoices",
-          "list_planetscale_admin_access_requests",
-          "manage_all_service_tokens",
-          "manage_organization_webhooks",
-          "pay_organization_invoice",
-          "read_oauth_authorizations",
-          "read_oauth_trusted_issuers",
-          "read_oidc_trusts",
-          "remove_organization_member",
-          "remove_team_member",
-          "revoke_planetscale_admin_access",
-          "update_billing_plan",
-          "update_bulk_database_accesses",
-          "update_integration",
-          "update_organization",
-          "update_organization_beta_feature",
-          "update_organization_member",
-          "update_sso",
-          "update_team",
-          "write_oauth_tokens",
-          "write_oauth_applications",
-          "create_databases",
-          "create_schema_recommendation_requests",
-          "create_service_token",
-          "create_service_token_grant",
-          "destroy_service_token",
-          "destroy_service_token_grant",
-          "list_databases",
-          "list_organization_members",
-          "list_service_token_grants",
-          "list_service_tokens",
-          "list_team_members",
-          "list_teams",
-          "list_vercel_projects",
-          "read_metrics_endpoints",
-          "read_oauth_applications",
-          "read_oauth_tokens",
-          "read_organization_webhooks",
-          "read_schema_recommendations",
-          "show_database",
-          "show_organization",
-          "show_organization_member",
-          "show_service_token",
-          "show_service_token_grant",
-          "show_team",
-          "show_team_member",
-          "update_service_token_grant",
-          "close_schema_recommendations",
-          "connect_branch_console",
-          "create_branch",
-          "create_branch_keyspace",
-          "create_branch_password",
-          "delete_backups",
-          "deploy_deploy_request",
-          "destroy_branch",
-          "destroy_branch_keyspace",
-          "destroy_branch_password",
-          "list_database_members",
-          "list_live_connections",
-          "list_query_stats",
-          "list_workflows",
-          "manage_branch_password_cidrs",
-          "manage_live_connections",
-          "read_backups",
-          "read_backup_policies",
-          "read_database_webhooks",
-          "read_maintenance_schedules",
-          "rename_branch",
-          "request_deploy",
-          "restore_backup",
-          "review_deploy_request",
-          "show_branch",
-          "show_database_member",
-          "update_branch_vschema",
-          "write_backups",
-          "connect_production_read_only_branch",
-          "connect_production_read_only_branch_console",
-          "create_production_read_only_branch_password",
-          "destroy_production_read_only_branch_password",
-          "add_database_member",
-          "add_vercel_integration",
-          "approve_deploy_request",
-          "connect_production_branch",
-          "connect_production_branch_console",
-          "create_production_branch_keyspace",
-          "create_production_branch_password",
-          "create_read_only_region",
-          "create_workflow",
-          "delete_production_branch_backups",
-          "destroy_database",
-          "destroy_production_branch",
-          "destroy_production_branch_keyspace",
-          "destroy_production_branch_password",
-          "destroy_workflow",
-          "import_database",
-          "manage_branch_topology",
-          "manage_database_branches",
-          "manage_database_throttler",
-          "manage_database_webhooks",
-          "manage_insights_agent",
-          "manage_production_branch_password_cidrs",
-          "manage_production_branch_topology",
-          "manage_production_live_connections",
-          "remove_database_member",
-          "rename_production_branch",
-          "restore_production_branch_backup",
-          "update_database",
-          "update_database_beta_feature",
-          "update_database_billing",
-          "update_database_member",
-          "update_maintenance_schedule",
-          "update_production_branch_vschema",
-          "write_backup_policies",
-          "list_production_live_connections"
+          "disable",
+          "prefer",
+          "require"
         ],
         "type": "string",
-        "description": "The action granted by the custom role",
+        "description": "The SSL mode. New and updated connections always use \u0060require\u0060.",
         "x-ms-enum": {
-          "name": "OrganizationCustomRolePermissionsItemAction",
+          "name": "NekiExternalShardPrimarySslMode",
           "modelAsString": false,
           "values": [
             {
-              "value": "add_billing_source",
-              "name": "AddBillingSource"
-            },
-            {
-              "value": "add_team_member",
-              "name": "AddTeamMember"
-            },
-            {
-              "value": "approve_planetscale_admin_access_request",
-              "name": "ApprovePlanetscaleAdminAccessRequest"
-            },
-            {
-              "value": "cancel_organization_invite",
-              "name": "CancelOrganizationInvite"
-            },
-            {
-              "value": "create_baa_request",
-              "name": "CreateBaaRequest"
-            },
-            {
-              "value": "create_oauth_application",
-              "name": "CreateOAuthApplication"
-            },
-            {
-              "value": "create_production_service_token_grant",
-              "name": "CreateProductionServiceTokenGrant"
-            },
-            {
-              "value": "create_team",
-              "name": "CreateTeam"
-            },
-            {
-              "value": "delete_databases",
-              "name": "DeleteDatabases"
-            },
-            {
-              "value": "delete_oauth_authorizations",
-              "name": "DeleteOAuthAuthorizations"
-            },
-            {
-              "value": "delete_oauth_tokens",
-              "name": "DeleteOAuthTokens"
-            },
-            {
-              "value": "deny_planetscale_admin_access_request",
-              "name": "DenyPlanetscaleAdminAccessRequest"
-            },
-            {
-              "value": "destroy_organization",
-              "name": "DestroyOrganization"
-            },
-            {
-              "value": "destroy_team",
-              "name": "DestroyTeam"
-            },
-            {
-              "value": "download_organization_invoice",
-              "name": "DownloadOrganizationInvoice"
-            },
-            {
-              "value": "export_auth_attempts",
-              "name": "ExportAuthAttempts"
-            },
-            {
-              "value": "invite_organization_member",
-              "name": "InviteOrganizationMember"
-            },
-            {
-              "value": "list_baa_requests",
-              "name": "ListBaaRequests"
-            },
-            {
-              "value": "list_billing_sources",
-              "name": "ListBillingSources"
-            },
-            {
-              "value": "list_billing_summaries",
-              "name": "ListBillingSummaries"
-            },
-            {
-              "value": "list_organization_audit_logs",
-              "name": "ListOrganizationAuditLogs"
-            },
-            {
-              "value": "list_organization_invitations",
-              "name": "ListOrganizationInvitations"
-            },
-            {
-              "value": "list_organization_invoices",
-              "name": "ListOrganizationInvoices"
-            },
-            {
-              "value": "list_planetscale_admin_access_requests",
-              "name": "ListPlanetscaleAdminAccessRequests"
-            },
-            {
-              "value": "manage_all_service_tokens",
-              "name": "ManageAllServiceTokens"
-            },
-            {
-              "value": "manage_organization_webhooks",
-              "name": "ManageOrganizationWebhooks"
-            },
-            {
-              "value": "pay_organization_invoice",
-              "name": "PayOrganizationInvoice"
-            },
-            {
-              "value": "read_oauth_authorizations",
-              "name": "ReadOAuthAuthorizations"
-            },
-            {
-              "value": "read_oauth_trusted_issuers",
-              "name": "ReadOAuthTrustedIssuers"
-            },
-            {
-              "value": "read_oidc_trusts",
-              "name": "ReadOidcTrusts"
-            },
-            {
-              "value": "remove_organization_member",
-              "name": "RemoveOrganizationMember"
-            },
-            {
-              "value": "remove_team_member",
-              "name": "RemoveTeamMember"
-            },
-            {
-              "value": "revoke_planetscale_admin_access",
-              "name": "RevokePlanetscaleAdminAccess"
-            },
-            {
-              "value": "update_billing_plan",
-              "name": "UpdateBillingPlan"
-            },
-            {
-              "value": "update_bulk_database_accesses",
-              "name": "UpdateBulkDatabaseAccesses"
-            },
-            {
-              "value": "update_integration",
-              "name": "UpdateIntegration"
-            },
-            {
-              "value": "update_organization",
-              "name": "UpdateOrganization"
-            },
-            {
-              "value": "update_organization_beta_feature",
-              "name": "UpdateOrganizationBetaFeature"
-            },
-            {
-              "value": "update_organization_member",
-              "name": "UpdateOrganizationMember"
-            },
-            {
-              "value": "update_sso",
-              "name": "UpdateSso"
-            },
-            {
-              "value": "update_team",
-              "name": "UpdateTeam"
-            },
-            {
-              "value": "write_oauth_tokens",
-              "name": "WriteOAuthTokens"
-            },
-            {
-              "value": "write_oauth_applications",
-              "name": "WriteOAuthApplications"
-            },
-            {
-              "value": "create_databases",
-              "name": "CreateDatabases"
-            },
-            {
-              "value": "create_schema_recommendation_requests",
-              "name": "CreateSchemaRecommendationRequests"
-            },
-            {
-              "value": "create_service_token",
-              "name": "CreateServiceToken"
-            },
-            {
-              "value": "create_service_token_grant",
-              "name": "CreateServiceTokenGrant"
-            },
-            {
-              "value": "destroy_service_token",
-              "name": "DestroyServiceToken"
-            },
-            {
-              "value": "destroy_service_token_grant",
-              "name": "DestroyServiceTokenGrant"
-            },
-            {
-              "value": "list_databases",
-              "name": "ListDatabases"
-            },
-            {
-              "value": "list_organization_members",
-              "name": "ListOrganizationMembers"
-            },
-            {
-              "value": "list_service_token_grants",
-              "name": "ListServiceTokenGrants"
-            },
-            {
-              "value": "list_service_tokens",
-              "name": "ListServiceTokens"
-            },
-            {
-              "value": "list_team_members",
-              "name": "ListTeamMembers"
-            },
-            {
-              "value": "list_teams",
-              "name": "ListTeams"
-            },
-            {
-              "value": "list_vercel_projects",
-              "name": "ListVercelProjects"
-            },
-            {
-              "value": "read_metrics_endpoints",
-              "name": "ReadMetricsEndpoints"
-            },
-            {
-              "value": "read_oauth_applications",
-              "name": "ReadOAuthApplications"
-            },
-            {
-              "value": "read_oauth_tokens",
-              "name": "ReadOAuthTokens"
-            },
-            {
-              "value": "read_organization_webhooks",
-              "name": "ReadOrganizationWebhooks"
-            },
-            {
-              "value": "read_schema_recommendations",
-              "name": "ReadSchemaRecommendations"
-            },
-            {
-              "value": "show_database",
-              "name": "ShowDatabase"
-            },
-            {
-              "value": "show_organization",
-              "name": "ShowOrganization"
-            },
-            {
-              "value": "show_organization_member",
-              "name": "ShowOrganizationMember"
-            },
-            {
-              "value": "show_service_token",
-              "name": "ShowServiceToken"
-            },
-            {
-              "value": "show_service_token_grant",
-              "name": "ShowServiceTokenGrant"
-            },
-            {
-              "value": "show_team",
-              "name": "ShowTeam"
-            },
-            {
-              "value": "show_team_member",
-              "name": "ShowTeamMember"
-            },
-            {
-              "value": "update_service_token_grant",
-              "name": "UpdateServiceTokenGrant"
-            },
-            {
-              "value": "close_schema_recommendations",
-              "name": "CloseSchemaRecommendations"
-            },
-            {
-              "value": "connect_branch_console",
-              "name": "ConnectBranchConsole"
-            },
-            {
-              "value": "create_branch",
-              "name": "CreateBranch"
-            },
-            {
-              "value": "create_branch_keyspace",
-              "name": "CreateBranchKeyspace"
-            },
-            {
-              "value": "create_branch_password",
-              "name": "CreateBranchPassword"
-            },
-            {
-              "value": "delete_backups",
-              "name": "DeleteBackups"
-            },
-            {
-              "value": "deploy_deploy_request",
-              "name": "DeployDeployRequest"
-            },
-            {
-              "value": "destroy_branch",
-              "name": "DestroyBranch"
-            },
-            {
-              "value": "destroy_branch_keyspace",
-              "name": "DestroyBranchKeyspace"
-            },
-            {
-              "value": "destroy_branch_password",
-              "name": "DestroyBranchPassword"
-            },
-            {
-              "value": "list_database_members",
-              "name": "ListDatabaseMembers"
-            },
-            {
-              "value": "list_live_connections",
-              "name": "ListLiveConnections"
-            },
-            {
-              "value": "list_query_stats",
-              "name": "ListQueryStats"
-            },
-            {
-              "value": "list_workflows",
-              "name": "ListWorkflows"
-            },
-            {
-              "value": "manage_branch_password_cidrs",
-              "name": "ManageBranchPasswordCidrs"
-            },
-            {
-              "value": "manage_live_connections",
-              "name": "ManageLiveConnections"
-            },
-            {
-              "value": "read_backups",
-              "name": "ReadBackups"
-            },
-            {
-              "value": "read_backup_policies",
-              "name": "ReadBackupPolicies"
-            },
-            {
-              "value": "read_database_webhooks",
-              "name": "ReadDatabaseWebhooks"
-            },
-            {
-              "value": "read_maintenance_schedules",
-              "name": "ReadMaintenanceSchedules"
-            },
-            {
-              "value": "rename_branch",
-              "name": "RenameBranch"
-            },
-            {
-              "value": "request_deploy",
-              "name": "RequestDeploy"
-            },
-            {
-              "value": "restore_backup",
-              "name": "RestoreBackup"
-            },
-            {
-              "value": "review_deploy_request",
-              "name": "ReviewDeployRequest"
-            },
-            {
-              "value": "show_branch",
-              "name": "ShowBranch"
-            },
-            {
-              "value": "show_database_member",
-              "name": "ShowDatabaseMember"
-            },
-            {
-              "value": "update_branch_vschema",
-              "name": "UpdateBranchVschema"
-            },
-            {
-              "value": "write_backups",
-              "name": "WriteBackups"
-            },
-            {
-              "value": "connect_production_read_only_branch",
-              "name": "ConnectProductionReadOnlyBranch"
-            },
-            {
-              "value": "connect_production_read_only_branch_console",
-              "name": "ConnectProductionReadOnlyBranchConsole"
-            },
-            {
-              "value": "create_production_read_only_branch_password",
-              "name": "CreateProductionReadOnlyBranchPassword"
-            },
-            {
-              "value": "destroy_production_read_only_branch_password",
-              "name": "DestroyProductionReadOnlyBranchPassword"
-            },
-            {
-              "value": "add_database_member",
-              "name": "AddDatabaseMember"
-            },
-            {
-              "value": "add_vercel_integration",
-              "name": "AddVercelIntegration"
-            },
-            {
-              "value": "approve_deploy_request",
-              "name": "ApproveDeployRequest"
-            },
-            {
-              "value": "connect_production_branch",
-              "name": "ConnectProductionBranch"
-            },
-            {
-              "value": "connect_production_branch_console",
-              "name": "ConnectProductionBranchConsole"
-            },
-            {
-              "value": "create_production_branch_keyspace",
-              "name": "CreateProductionBranchKeyspace"
-            },
-            {
-              "value": "create_production_branch_password",
-              "name": "CreateProductionBranchPassword"
-            },
-            {
-              "value": "create_read_only_region",
-              "name": "CreateReadOnlyRegion"
-            },
-            {
-              "value": "create_workflow",
-              "name": "CreateWorkflow"
-            },
-            {
-              "value": "delete_production_branch_backups",
-              "name": "DeleteProductionBranchBackups"
-            },
-            {
-              "value": "destroy_database",
-              "name": "DestroyDatabase"
-            },
-            {
-              "value": "destroy_production_branch",
-              "name": "DestroyProductionBranch"
-            },
-            {
-              "value": "destroy_production_branch_keyspace",
-              "name": "DestroyProductionBranchKeyspace"
-            },
-            {
-              "value": "destroy_production_branch_password",
-              "name": "DestroyProductionBranchPassword"
-            },
-            {
-              "value": "destroy_workflow",
-              "name": "DestroyWorkflow"
-            },
-            {
-              "value": "import_database",
-              "name": "ImportDatabase"
-            },
-            {
-              "value": "manage_branch_topology",
-              "name": "ManageBranchTopology"
-            },
-            {
-              "value": "manage_database_branches",
-              "name": "ManageDatabaseBranches"
-            },
-            {
-              "value": "manage_database_throttler",
-              "name": "ManageDatabaseThrottler"
-            },
-            {
-              "value": "manage_database_webhooks",
-              "name": "ManageDatabaseWebhooks"
-            },
-            {
-              "value": "manage_insights_agent",
-              "name": "ManageInsightsAgent"
-            },
-            {
-              "value": "manage_production_branch_password_cidrs",
-              "name": "ManageProductionBranchPasswordCidrs"
-            },
-            {
-              "value": "manage_production_branch_topology",
-              "name": "ManageProductionBranchTopology"
-            },
-            {
-              "value": "manage_production_live_connections",
-              "name": "ManageProductionLiveConnections"
-            },
-            {
-              "value": "remove_database_member",
-              "name": "RemoveDatabaseMember"
-            },
-            {
-              "value": "rename_production_branch",
-              "name": "RenameProductionBranch"
-            },
-            {
-              "value": "restore_production_branch_backup",
-              "name": "RestoreProductionBranchBackup"
-            },
-            {
-              "value": "update_database",
-              "name": "UpdateDatabase"
-            },
-            {
-              "value": "update_database_beta_feature",
-              "name": "UpdateDatabaseBetaFeature"
-            },
-            {
-              "value": "update_database_billing",
-              "name": "UpdateDatabaseBilling"
-            },
-            {
-              "value": "update_database_member",
-              "name": "UpdateDatabaseMember"
-            },
-            {
-              "value": "update_maintenance_schedule",
-              "name": "UpdateMaintenanceSchedule"
-            },
-            {
-              "value": "update_production_branch_vschema",
-              "name": "UpdateProductionBranchVschema"
-            },
-            {
-              "value": "write_backup_policies",
-              "name": "WriteBackupPolicies"
-            },
-            {
-              "value": "list_production_live_connections",
-              "name": "ListProductionLiveConnections"
+              "value": "disable",
+              "name": "Disable"
+            },
+            {
+              "value": "prefer",
+              "name": "Prefer"
+            },
+            {
+              "value": "require",
+              "name": "Require"
+            }
+          ]
+        }
+      },
+      "NekiExternalShardReplicaSslMode": {
+        "enum": [
+          "disable",
+          "prefer",
+          "require"
+        ],
+        "type": "string",
+        "description": "The SSL mode. New and updated connections always use \u0060require\u0060.",
+        "x-ms-enum": {
+          "name": "NekiExternalShardReplicaSslMode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "disable",
+              "name": "Disable"
+            },
+            {
+              "value": "prefer",
+              "name": "Prefer"
+            },
+            {
+              "value": "require",
+              "name": "Require"
             }
           ]
         }
@@ -67036,7 +67177,6 @@
           "depot_ci",
           "cursor",
           "buildkite",
-          "laravel_cloud",
           "aws"
         ],
         "type": "string",
@@ -67060,10 +67200,6 @@
             {
               "value": "buildkite",
               "name": "Buildkite"
-            },
-            {
-              "value": "laravel_cloud",
-              "name": "LaravelCloud"
             },
             {
               "value": "aws",
@@ -68155,6 +68291,698 @@
           ]
         }
       },
+      "PaginatedOrganizationCustomRoleDataItemPermissionsItemAction": {
+        "enum": [
+          "add_billing_source",
+          "add_team_member",
+          "approve_planetscale_admin_access_request",
+          "cancel_organization_invite",
+          "create_baa_request",
+          "create_oauth_application",
+          "create_production_service_token_grant",
+          "create_team",
+          "delete_databases",
+          "delete_oauth_authorizations",
+          "delete_oauth_tokens",
+          "deny_planetscale_admin_access_request",
+          "destroy_organization",
+          "destroy_team",
+          "download_organization_invoice",
+          "export_auth_attempts",
+          "invite_organization_member",
+          "list_baa_requests",
+          "list_billing_sources",
+          "list_billing_summaries",
+          "list_organization_audit_logs",
+          "list_organization_invitations",
+          "list_organization_invoices",
+          "list_planetscale_admin_access_requests",
+          "manage_all_service_tokens",
+          "manage_organization_webhooks",
+          "pay_organization_invoice",
+          "read_oauth_authorizations",
+          "read_oauth_trusted_issuers",
+          "read_oidc_trusts",
+          "remove_organization_member",
+          "remove_team_member",
+          "revoke_planetscale_admin_access",
+          "update_billing_plan",
+          "update_bulk_database_accesses",
+          "update_integration",
+          "update_organization",
+          "update_organization_beta_feature",
+          "update_organization_member",
+          "update_sso",
+          "update_team",
+          "write_oauth_tokens",
+          "write_oauth_applications",
+          "create_databases",
+          "create_schema_recommendation_requests",
+          "create_service_token",
+          "create_service_token_grant",
+          "destroy_service_token",
+          "destroy_service_token_grant",
+          "list_databases",
+          "list_organization_members",
+          "list_service_token_grants",
+          "list_service_tokens",
+          "list_team_members",
+          "list_teams",
+          "list_vercel_projects",
+          "read_metrics_endpoints",
+          "read_oauth_applications",
+          "read_oauth_tokens",
+          "read_organization_webhooks",
+          "read_schema_recommendations",
+          "show_database",
+          "show_organization",
+          "show_organization_member",
+          "show_service_token",
+          "show_service_token_grant",
+          "show_team",
+          "show_team_member",
+          "update_service_token_grant",
+          "close_schema_recommendations",
+          "connect_branch_console",
+          "create_branch",
+          "create_branch_keyspace",
+          "create_branch_password",
+          "delete_backups",
+          "deploy_deploy_request",
+          "destroy_branch",
+          "destroy_branch_keyspace",
+          "destroy_branch_password",
+          "list_database_members",
+          "list_live_connections",
+          "list_query_stats",
+          "list_workflows",
+          "manage_branch_password_cidrs",
+          "manage_live_connections",
+          "read_backups",
+          "read_backup_policies",
+          "read_database_webhooks",
+          "read_maintenance_schedules",
+          "rename_branch",
+          "request_deploy",
+          "restore_backup",
+          "review_deploy_request",
+          "show_branch",
+          "show_database_member",
+          "update_branch_vschema",
+          "write_backups",
+          "connect_production_read_only_branch",
+          "connect_production_read_only_branch_console",
+          "create_production_read_only_branch_password",
+          "destroy_production_read_only_branch_password",
+          "add_database_member",
+          "add_vercel_integration",
+          "approve_deploy_request",
+          "connect_production_branch",
+          "connect_production_branch_console",
+          "create_production_branch_keyspace",
+          "create_production_branch_password",
+          "create_read_only_region",
+          "create_workflow",
+          "delete_production_branch_backups",
+          "destroy_database",
+          "destroy_production_branch",
+          "destroy_production_branch_keyspace",
+          "destroy_production_branch_password",
+          "destroy_workflow",
+          "import_database",
+          "manage_branch_topology",
+          "manage_database_branches",
+          "manage_database_throttler",
+          "manage_database_webhooks",
+          "manage_insights_agent",
+          "manage_production_branch_password_cidrs",
+          "manage_production_branch_topology",
+          "manage_production_live_connections",
+          "remove_database_member",
+          "rename_production_branch",
+          "restore_production_branch_backup",
+          "update_database",
+          "update_database_beta_feature",
+          "update_database_billing",
+          "update_database_member",
+          "update_maintenance_schedule",
+          "update_production_branch_vschema",
+          "write_backup_policies",
+          "list_production_live_connections"
+        ],
+        "type": "string",
+        "description": "The action granted by the custom role",
+        "x-ms-enum": {
+          "name": "PaginatedOrganizationCustomRoleDataItemPermissionsItemAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "add_billing_source",
+              "name": "AddBillingSource"
+            },
+            {
+              "value": "add_team_member",
+              "name": "AddTeamMember"
+            },
+            {
+              "value": "approve_planetscale_admin_access_request",
+              "name": "ApprovePlanetscaleAdminAccessRequest"
+            },
+            {
+              "value": "cancel_organization_invite",
+              "name": "CancelOrganizationInvite"
+            },
+            {
+              "value": "create_baa_request",
+              "name": "CreateBaaRequest"
+            },
+            {
+              "value": "create_oauth_application",
+              "name": "CreateOAuthApplication"
+            },
+            {
+              "value": "create_production_service_token_grant",
+              "name": "CreateProductionServiceTokenGrant"
+            },
+            {
+              "value": "create_team",
+              "name": "CreateTeam"
+            },
+            {
+              "value": "delete_databases",
+              "name": "DeleteDatabases"
+            },
+            {
+              "value": "delete_oauth_authorizations",
+              "name": "DeleteOAuthAuthorizations"
+            },
+            {
+              "value": "delete_oauth_tokens",
+              "name": "DeleteOAuthTokens"
+            },
+            {
+              "value": "deny_planetscale_admin_access_request",
+              "name": "DenyPlanetscaleAdminAccessRequest"
+            },
+            {
+              "value": "destroy_organization",
+              "name": "DestroyOrganization"
+            },
+            {
+              "value": "destroy_team",
+              "name": "DestroyTeam"
+            },
+            {
+              "value": "download_organization_invoice",
+              "name": "DownloadOrganizationInvoice"
+            },
+            {
+              "value": "export_auth_attempts",
+              "name": "ExportAuthAttempts"
+            },
+            {
+              "value": "invite_organization_member",
+              "name": "InviteOrganizationMember"
+            },
+            {
+              "value": "list_baa_requests",
+              "name": "ListBaaRequests"
+            },
+            {
+              "value": "list_billing_sources",
+              "name": "ListBillingSources"
+            },
+            {
+              "value": "list_billing_summaries",
+              "name": "ListBillingSummaries"
+            },
+            {
+              "value": "list_organization_audit_logs",
+              "name": "ListOrganizationAuditLogs"
+            },
+            {
+              "value": "list_organization_invitations",
+              "name": "ListOrganizationInvitations"
+            },
+            {
+              "value": "list_organization_invoices",
+              "name": "ListOrganizationInvoices"
+            },
+            {
+              "value": "list_planetscale_admin_access_requests",
+              "name": "ListPlanetscaleAdminAccessRequests"
+            },
+            {
+              "value": "manage_all_service_tokens",
+              "name": "ManageAllServiceTokens"
+            },
+            {
+              "value": "manage_organization_webhooks",
+              "name": "ManageOrganizationWebhooks"
+            },
+            {
+              "value": "pay_organization_invoice",
+              "name": "PayOrganizationInvoice"
+            },
+            {
+              "value": "read_oauth_authorizations",
+              "name": "ReadOAuthAuthorizations"
+            },
+            {
+              "value": "read_oauth_trusted_issuers",
+              "name": "ReadOAuthTrustedIssuers"
+            },
+            {
+              "value": "read_oidc_trusts",
+              "name": "ReadOidcTrusts"
+            },
+            {
+              "value": "remove_organization_member",
+              "name": "RemoveOrganizationMember"
+            },
+            {
+              "value": "remove_team_member",
+              "name": "RemoveTeamMember"
+            },
+            {
+              "value": "revoke_planetscale_admin_access",
+              "name": "RevokePlanetscaleAdminAccess"
+            },
+            {
+              "value": "update_billing_plan",
+              "name": "UpdateBillingPlan"
+            },
+            {
+              "value": "update_bulk_database_accesses",
+              "name": "UpdateBulkDatabaseAccesses"
+            },
+            {
+              "value": "update_integration",
+              "name": "UpdateIntegration"
+            },
+            {
+              "value": "update_organization",
+              "name": "UpdateOrganization"
+            },
+            {
+              "value": "update_organization_beta_feature",
+              "name": "UpdateOrganizationBetaFeature"
+            },
+            {
+              "value": "update_organization_member",
+              "name": "UpdateOrganizationMember"
+            },
+            {
+              "value": "update_sso",
+              "name": "UpdateSso"
+            },
+            {
+              "value": "update_team",
+              "name": "UpdateTeam"
+            },
+            {
+              "value": "write_oauth_tokens",
+              "name": "WriteOAuthTokens"
+            },
+            {
+              "value": "write_oauth_applications",
+              "name": "WriteOAuthApplications"
+            },
+            {
+              "value": "create_databases",
+              "name": "CreateDatabases"
+            },
+            {
+              "value": "create_schema_recommendation_requests",
+              "name": "CreateSchemaRecommendationRequests"
+            },
+            {
+              "value": "create_service_token",
+              "name": "CreateServiceToken"
+            },
+            {
+              "value": "create_service_token_grant",
+              "name": "CreateServiceTokenGrant"
+            },
+            {
+              "value": "destroy_service_token",
+              "name": "DestroyServiceToken"
+            },
+            {
+              "value": "destroy_service_token_grant",
+              "name": "DestroyServiceTokenGrant"
+            },
+            {
+              "value": "list_databases",
+              "name": "ListDatabases"
+            },
+            {
+              "value": "list_organization_members",
+              "name": "ListOrganizationMembers"
+            },
+            {
+              "value": "list_service_token_grants",
+              "name": "ListServiceTokenGrants"
+            },
+            {
+              "value": "list_service_tokens",
+              "name": "ListServiceTokens"
+            },
+            {
+              "value": "list_team_members",
+              "name": "ListTeamMembers"
+            },
+            {
+              "value": "list_teams",
+              "name": "ListTeams"
+            },
+            {
+              "value": "list_vercel_projects",
+              "name": "ListVercelProjects"
+            },
+            {
+              "value": "read_metrics_endpoints",
+              "name": "ReadMetricsEndpoints"
+            },
+            {
+              "value": "read_oauth_applications",
+              "name": "ReadOAuthApplications"
+            },
+            {
+              "value": "read_oauth_tokens",
+              "name": "ReadOAuthTokens"
+            },
+            {
+              "value": "read_organization_webhooks",
+              "name": "ReadOrganizationWebhooks"
+            },
+            {
+              "value": "read_schema_recommendations",
+              "name": "ReadSchemaRecommendations"
+            },
+            {
+              "value": "show_database",
+              "name": "ShowDatabase"
+            },
+            {
+              "value": "show_organization",
+              "name": "ShowOrganization"
+            },
+            {
+              "value": "show_organization_member",
+              "name": "ShowOrganizationMember"
+            },
+            {
+              "value": "show_service_token",
+              "name": "ShowServiceToken"
+            },
+            {
+              "value": "show_service_token_grant",
+              "name": "ShowServiceTokenGrant"
+            },
+            {
+              "value": "show_team",
+              "name": "ShowTeam"
+            },
+            {
+              "value": "show_team_member",
+              "name": "ShowTeamMember"
+            },
+            {
+              "value": "update_service_token_grant",
+              "name": "UpdateServiceTokenGrant"
+            },
+            {
+              "value": "close_schema_recommendations",
+              "name": "CloseSchemaRecommendations"
+            },
+            {
+              "value": "connect_branch_console",
+              "name": "ConnectBranchConsole"
+            },
+            {
+              "value": "create_branch",
+              "name": "CreateBranch"
+            },
+            {
+              "value": "create_branch_keyspace",
+              "name": "CreateBranchKeyspace"
+            },
+            {
+              "value": "create_branch_password",
+              "name": "CreateBranchPassword"
+            },
+            {
+              "value": "delete_backups",
+              "name": "DeleteBackups"
+            },
+            {
+              "value": "deploy_deploy_request",
+              "name": "DeployDeployRequest"
+            },
+            {
+              "value": "destroy_branch",
+              "name": "DestroyBranch"
+            },
+            {
+              "value": "destroy_branch_keyspace",
+              "name": "DestroyBranchKeyspace"
+            },
+            {
+              "value": "destroy_branch_password",
+              "name": "DestroyBranchPassword"
+            },
+            {
+              "value": "list_database_members",
+              "name": "ListDatabaseMembers"
+            },
+            {
+              "value": "list_live_connections",
+              "name": "ListLiveConnections"
+            },
+            {
+              "value": "list_query_stats",
+              "name": "ListQueryStats"
+            },
+            {
+              "value": "list_workflows",
+              "name": "ListWorkflows"
+            },
+            {
+              "value": "manage_branch_password_cidrs",
+              "name": "ManageBranchPasswordCidrs"
+            },
+            {
+              "value": "manage_live_connections",
+              "name": "ManageLiveConnections"
+            },
+            {
+              "value": "read_backups",
+              "name": "ReadBackups"
+            },
+            {
+              "value": "read_backup_policies",
+              "name": "ReadBackupPolicies"
+            },
+            {
+              "value": "read_database_webhooks",
+              "name": "ReadDatabaseWebhooks"
+            },
+            {
+              "value": "read_maintenance_schedules",
+              "name": "ReadMaintenanceSchedules"
+            },
+            {
+              "value": "rename_branch",
+              "name": "RenameBranch"
+            },
+            {
+              "value": "request_deploy",
+              "name": "RequestDeploy"
+            },
+            {
+              "value": "restore_backup",
+              "name": "RestoreBackup"
+            },
+            {
+              "value": "review_deploy_request",
+              "name": "ReviewDeployRequest"
+            },
+            {
+              "value": "show_branch",
+              "name": "ShowBranch"
+            },
+            {
+              "value": "show_database_member",
+              "name": "ShowDatabaseMember"
+            },
+            {
+              "value": "update_branch_vschema",
+              "name": "UpdateBranchVschema"
+            },
+            {
+              "value": "write_backups",
+              "name": "WriteBackups"
+            },
+            {
+              "value": "connect_production_read_only_branch",
+              "name": "ConnectProductionReadOnlyBranch"
+            },
+            {
+              "value": "connect_production_read_only_branch_console",
+              "name": "ConnectProductionReadOnlyBranchConsole"
+            },
+            {
+              "value": "create_production_read_only_branch_password",
+              "name": "CreateProductionReadOnlyBranchPassword"
+            },
+            {
+              "value": "destroy_production_read_only_branch_password",
+              "name": "DestroyProductionReadOnlyBranchPassword"
+            },
+            {
+              "value": "add_database_member",
+              "name": "AddDatabaseMember"
+            },
+            {
+              "value": "add_vercel_integration",
+              "name": "AddVercelIntegration"
+            },
+            {
+              "value": "approve_deploy_request",
+              "name": "ApproveDeployRequest"
+            },
+            {
+              "value": "connect_production_branch",
+              "name": "ConnectProductionBranch"
+            },
+            {
+              "value": "connect_production_branch_console",
+              "name": "ConnectProductionBranchConsole"
+            },
+            {
+              "value": "create_production_branch_keyspace",
+              "name": "CreateProductionBranchKeyspace"
+            },
+            {
+              "value": "create_production_branch_password",
+              "name": "CreateProductionBranchPassword"
+            },
+            {
+              "value": "create_read_only_region",
+              "name": "CreateReadOnlyRegion"
+            },
+            {
+              "value": "create_workflow",
+              "name": "CreateWorkflow"
+            },
+            {
+              "value": "delete_production_branch_backups",
+              "name": "DeleteProductionBranchBackups"
+            },
+            {
+              "value": "destroy_database",
+              "name": "DestroyDatabase"
+            },
+            {
+              "value": "destroy_production_branch",
+              "name": "DestroyProductionBranch"
+            },
+            {
+              "value": "destroy_production_branch_keyspace",
+              "name": "DestroyProductionBranchKeyspace"
+            },
+            {
+              "value": "destroy_production_branch_password",
+              "name": "DestroyProductionBranchPassword"
+            },
+            {
+              "value": "destroy_workflow",
+              "name": "DestroyWorkflow"
+            },
+            {
+              "value": "import_database",
+              "name": "ImportDatabase"
+            },
+            {
+              "value": "manage_branch_topology",
+              "name": "ManageBranchTopology"
+            },
+            {
+              "value": "manage_database_branches",
+              "name": "ManageDatabaseBranches"
+            },
+            {
+              "value": "manage_database_throttler",
+              "name": "ManageDatabaseThrottler"
+            },
+            {
+              "value": "manage_database_webhooks",
+              "name": "ManageDatabaseWebhooks"
+            },
+            {
+              "value": "manage_insights_agent",
+              "name": "ManageInsightsAgent"
+            },
+            {
+              "value": "manage_production_branch_password_cidrs",
+              "name": "ManageProductionBranchPasswordCidrs"
+            },
+            {
+              "value": "manage_production_branch_topology",
+              "name": "ManageProductionBranchTopology"
+            },
+            {
+              "value": "manage_production_live_connections",
+              "name": "ManageProductionLiveConnections"
+            },
+            {
+              "value": "remove_database_member",
+              "name": "RemoveDatabaseMember"
+            },
+            {
+              "value": "rename_production_branch",
+              "name": "RenameProductionBranch"
+            },
+            {
+              "value": "restore_production_branch_backup",
+              "name": "RestoreProductionBranchBackup"
+            },
+            {
+              "value": "update_database",
+              "name": "UpdateDatabase"
+            },
+            {
+              "value": "update_database_beta_feature",
+              "name": "UpdateDatabaseBetaFeature"
+            },
+            {
+              "value": "update_database_billing",
+              "name": "UpdateDatabaseBilling"
+            },
+            {
+              "value": "update_database_member",
+              "name": "UpdateDatabaseMember"
+            },
+            {
+              "value": "update_maintenance_schedule",
+              "name": "UpdateMaintenanceSchedule"
+            },
+            {
+              "value": "update_production_branch_vschema",
+              "name": "UpdateProductionBranchVschema"
+            },
+            {
+              "value": "write_backup_policies",
+              "name": "WriteBackupPolicies"
+            },
+            {
+              "value": "list_production_live_connections",
+              "name": "ListProductionLiveConnections"
+            }
+          ]
+        }
+      },
       "TrafficBudgetRulesItemTagsItemSource": {
         "enum": [
           "sql",
@@ -68277,1388 +69105,6 @@
             {
               "value": "read_write",
               "name": "ReadWrite"
-            }
-          ]
-        }
-      },
-      "CreateOrganizationCustomRoleRequestPermissionsItem": {
-        "enum": [
-          "add_billing_source",
-          "add_team_member",
-          "approve_planetscale_admin_access_request",
-          "cancel_organization_invite",
-          "create_baa_request",
-          "create_oauth_application",
-          "create_production_service_token_grant",
-          "create_team",
-          "delete_databases",
-          "delete_oauth_authorizations",
-          "delete_oauth_tokens",
-          "deny_planetscale_admin_access_request",
-          "destroy_organization",
-          "destroy_team",
-          "download_organization_invoice",
-          "export_auth_attempts",
-          "invite_organization_member",
-          "list_baa_requests",
-          "list_billing_sources",
-          "list_billing_summaries",
-          "list_organization_audit_logs",
-          "list_organization_invitations",
-          "list_organization_invoices",
-          "list_planetscale_admin_access_requests",
-          "manage_all_service_tokens",
-          "manage_organization_webhooks",
-          "pay_organization_invoice",
-          "read_oauth_authorizations",
-          "read_oauth_trusted_issuers",
-          "read_oidc_trusts",
-          "remove_organization_member",
-          "remove_team_member",
-          "revoke_planetscale_admin_access",
-          "update_billing_plan",
-          "update_bulk_database_accesses",
-          "update_integration",
-          "update_organization",
-          "update_organization_beta_feature",
-          "update_organization_member",
-          "update_sso",
-          "update_team",
-          "write_oauth_tokens",
-          "write_oauth_applications",
-          "create_databases",
-          "create_schema_recommendation_requests",
-          "create_service_token",
-          "create_service_token_grant",
-          "destroy_service_token",
-          "destroy_service_token_grant",
-          "list_databases",
-          "list_organization_members",
-          "list_service_token_grants",
-          "list_service_tokens",
-          "list_team_members",
-          "list_teams",
-          "list_vercel_projects",
-          "read_metrics_endpoints",
-          "read_oauth_applications",
-          "read_oauth_tokens",
-          "read_organization_webhooks",
-          "read_schema_recommendations",
-          "show_database",
-          "show_organization",
-          "show_organization_member",
-          "show_service_token",
-          "show_service_token_grant",
-          "show_team",
-          "show_team_member",
-          "update_service_token_grant",
-          "close_schema_recommendations",
-          "connect_branch_console",
-          "create_branch",
-          "create_branch_keyspace",
-          "create_branch_password",
-          "delete_backups",
-          "deploy_deploy_request",
-          "destroy_branch",
-          "destroy_branch_keyspace",
-          "destroy_branch_password",
-          "list_database_members",
-          "list_live_connections",
-          "list_query_stats",
-          "list_workflows",
-          "manage_branch_password_cidrs",
-          "manage_live_connections",
-          "read_backups",
-          "read_backup_policies",
-          "read_database_webhooks",
-          "read_maintenance_schedules",
-          "rename_branch",
-          "request_deploy",
-          "restore_backup",
-          "review_deploy_request",
-          "show_branch",
-          "show_database_member",
-          "update_branch_vschema",
-          "write_backups",
-          "connect_production_read_only_branch",
-          "connect_production_read_only_branch_console",
-          "create_production_read_only_branch_password",
-          "destroy_production_read_only_branch_password",
-          "add_database_member",
-          "add_vercel_integration",
-          "approve_deploy_request",
-          "connect_production_branch",
-          "connect_production_branch_console",
-          "create_production_branch_keyspace",
-          "create_production_branch_password",
-          "create_read_only_region",
-          "create_workflow",
-          "delete_production_branch_backups",
-          "destroy_database",
-          "destroy_production_branch",
-          "destroy_production_branch_keyspace",
-          "destroy_production_branch_password",
-          "destroy_workflow",
-          "import_database",
-          "manage_branch_topology",
-          "manage_database_branches",
-          "manage_database_throttler",
-          "manage_database_webhooks",
-          "manage_insights_agent",
-          "manage_production_branch_password_cidrs",
-          "manage_production_branch_topology",
-          "manage_production_live_connections",
-          "remove_database_member",
-          "rename_production_branch",
-          "restore_production_branch_backup",
-          "update_database",
-          "update_database_beta_feature",
-          "update_database_billing",
-          "update_database_member",
-          "update_maintenance_schedule",
-          "update_production_branch_vschema",
-          "write_backup_policies",
-          "list_production_live_connections"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "CreateOrganizationCustomRoleRequestPermissionsItem",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "add_billing_source",
-              "name": "AddBillingSource"
-            },
-            {
-              "value": "add_team_member",
-              "name": "AddTeamMember"
-            },
-            {
-              "value": "approve_planetscale_admin_access_request",
-              "name": "ApprovePlanetscaleAdminAccessRequest"
-            },
-            {
-              "value": "cancel_organization_invite",
-              "name": "CancelOrganizationInvite"
-            },
-            {
-              "value": "create_baa_request",
-              "name": "CreateBaaRequest"
-            },
-            {
-              "value": "create_oauth_application",
-              "name": "CreateOAuthApplication"
-            },
-            {
-              "value": "create_production_service_token_grant",
-              "name": "CreateProductionServiceTokenGrant"
-            },
-            {
-              "value": "create_team",
-              "name": "CreateTeam"
-            },
-            {
-              "value": "delete_databases",
-              "name": "DeleteDatabases"
-            },
-            {
-              "value": "delete_oauth_authorizations",
-              "name": "DeleteOAuthAuthorizations"
-            },
-            {
-              "value": "delete_oauth_tokens",
-              "name": "DeleteOAuthTokens"
-            },
-            {
-              "value": "deny_planetscale_admin_access_request",
-              "name": "DenyPlanetscaleAdminAccessRequest"
-            },
-            {
-              "value": "destroy_organization",
-              "name": "DestroyOrganization"
-            },
-            {
-              "value": "destroy_team",
-              "name": "DestroyTeam"
-            },
-            {
-              "value": "download_organization_invoice",
-              "name": "DownloadOrganizationInvoice"
-            },
-            {
-              "value": "export_auth_attempts",
-              "name": "ExportAuthAttempts"
-            },
-            {
-              "value": "invite_organization_member",
-              "name": "InviteOrganizationMember"
-            },
-            {
-              "value": "list_baa_requests",
-              "name": "ListBaaRequests"
-            },
-            {
-              "value": "list_billing_sources",
-              "name": "ListBillingSources"
-            },
-            {
-              "value": "list_billing_summaries",
-              "name": "ListBillingSummaries"
-            },
-            {
-              "value": "list_organization_audit_logs",
-              "name": "ListOrganizationAuditLogs"
-            },
-            {
-              "value": "list_organization_invitations",
-              "name": "ListOrganizationInvitations"
-            },
-            {
-              "value": "list_organization_invoices",
-              "name": "ListOrganizationInvoices"
-            },
-            {
-              "value": "list_planetscale_admin_access_requests",
-              "name": "ListPlanetscaleAdminAccessRequests"
-            },
-            {
-              "value": "manage_all_service_tokens",
-              "name": "ManageAllServiceTokens"
-            },
-            {
-              "value": "manage_organization_webhooks",
-              "name": "ManageOrganizationWebhooks"
-            },
-            {
-              "value": "pay_organization_invoice",
-              "name": "PayOrganizationInvoice"
-            },
-            {
-              "value": "read_oauth_authorizations",
-              "name": "ReadOAuthAuthorizations"
-            },
-            {
-              "value": "read_oauth_trusted_issuers",
-              "name": "ReadOAuthTrustedIssuers"
-            },
-            {
-              "value": "read_oidc_trusts",
-              "name": "ReadOidcTrusts"
-            },
-            {
-              "value": "remove_organization_member",
-              "name": "RemoveOrganizationMember"
-            },
-            {
-              "value": "remove_team_member",
-              "name": "RemoveTeamMember"
-            },
-            {
-              "value": "revoke_planetscale_admin_access",
-              "name": "RevokePlanetscaleAdminAccess"
-            },
-            {
-              "value": "update_billing_plan",
-              "name": "UpdateBillingPlan"
-            },
-            {
-              "value": "update_bulk_database_accesses",
-              "name": "UpdateBulkDatabaseAccesses"
-            },
-            {
-              "value": "update_integration",
-              "name": "UpdateIntegration"
-            },
-            {
-              "value": "update_organization",
-              "name": "UpdateOrganization"
-            },
-            {
-              "value": "update_organization_beta_feature",
-              "name": "UpdateOrganizationBetaFeature"
-            },
-            {
-              "value": "update_organization_member",
-              "name": "UpdateOrganizationMember"
-            },
-            {
-              "value": "update_sso",
-              "name": "UpdateSso"
-            },
-            {
-              "value": "update_team",
-              "name": "UpdateTeam"
-            },
-            {
-              "value": "write_oauth_tokens",
-              "name": "WriteOAuthTokens"
-            },
-            {
-              "value": "write_oauth_applications",
-              "name": "WriteOAuthApplications"
-            },
-            {
-              "value": "create_databases",
-              "name": "CreateDatabases"
-            },
-            {
-              "value": "create_schema_recommendation_requests",
-              "name": "CreateSchemaRecommendationRequests"
-            },
-            {
-              "value": "create_service_token",
-              "name": "CreateServiceToken"
-            },
-            {
-              "value": "create_service_token_grant",
-              "name": "CreateServiceTokenGrant"
-            },
-            {
-              "value": "destroy_service_token",
-              "name": "DestroyServiceToken"
-            },
-            {
-              "value": "destroy_service_token_grant",
-              "name": "DestroyServiceTokenGrant"
-            },
-            {
-              "value": "list_databases",
-              "name": "ListDatabases"
-            },
-            {
-              "value": "list_organization_members",
-              "name": "ListOrganizationMembers"
-            },
-            {
-              "value": "list_service_token_grants",
-              "name": "ListServiceTokenGrants"
-            },
-            {
-              "value": "list_service_tokens",
-              "name": "ListServiceTokens"
-            },
-            {
-              "value": "list_team_members",
-              "name": "ListTeamMembers"
-            },
-            {
-              "value": "list_teams",
-              "name": "ListTeams"
-            },
-            {
-              "value": "list_vercel_projects",
-              "name": "ListVercelProjects"
-            },
-            {
-              "value": "read_metrics_endpoints",
-              "name": "ReadMetricsEndpoints"
-            },
-            {
-              "value": "read_oauth_applications",
-              "name": "ReadOAuthApplications"
-            },
-            {
-              "value": "read_oauth_tokens",
-              "name": "ReadOAuthTokens"
-            },
-            {
-              "value": "read_organization_webhooks",
-              "name": "ReadOrganizationWebhooks"
-            },
-            {
-              "value": "read_schema_recommendations",
-              "name": "ReadSchemaRecommendations"
-            },
-            {
-              "value": "show_database",
-              "name": "ShowDatabase"
-            },
-            {
-              "value": "show_organization",
-              "name": "ShowOrganization"
-            },
-            {
-              "value": "show_organization_member",
-              "name": "ShowOrganizationMember"
-            },
-            {
-              "value": "show_service_token",
-              "name": "ShowServiceToken"
-            },
-            {
-              "value": "show_service_token_grant",
-              "name": "ShowServiceTokenGrant"
-            },
-            {
-              "value": "show_team",
-              "name": "ShowTeam"
-            },
-            {
-              "value": "show_team_member",
-              "name": "ShowTeamMember"
-            },
-            {
-              "value": "update_service_token_grant",
-              "name": "UpdateServiceTokenGrant"
-            },
-            {
-              "value": "close_schema_recommendations",
-              "name": "CloseSchemaRecommendations"
-            },
-            {
-              "value": "connect_branch_console",
-              "name": "ConnectBranchConsole"
-            },
-            {
-              "value": "create_branch",
-              "name": "CreateBranch"
-            },
-            {
-              "value": "create_branch_keyspace",
-              "name": "CreateBranchKeyspace"
-            },
-            {
-              "value": "create_branch_password",
-              "name": "CreateBranchPassword"
-            },
-            {
-              "value": "delete_backups",
-              "name": "DeleteBackups"
-            },
-            {
-              "value": "deploy_deploy_request",
-              "name": "DeployDeployRequest"
-            },
-            {
-              "value": "destroy_branch",
-              "name": "DestroyBranch"
-            },
-            {
-              "value": "destroy_branch_keyspace",
-              "name": "DestroyBranchKeyspace"
-            },
-            {
-              "value": "destroy_branch_password",
-              "name": "DestroyBranchPassword"
-            },
-            {
-              "value": "list_database_members",
-              "name": "ListDatabaseMembers"
-            },
-            {
-              "value": "list_live_connections",
-              "name": "ListLiveConnections"
-            },
-            {
-              "value": "list_query_stats",
-              "name": "ListQueryStats"
-            },
-            {
-              "value": "list_workflows",
-              "name": "ListWorkflows"
-            },
-            {
-              "value": "manage_branch_password_cidrs",
-              "name": "ManageBranchPasswordCidrs"
-            },
-            {
-              "value": "manage_live_connections",
-              "name": "ManageLiveConnections"
-            },
-            {
-              "value": "read_backups",
-              "name": "ReadBackups"
-            },
-            {
-              "value": "read_backup_policies",
-              "name": "ReadBackupPolicies"
-            },
-            {
-              "value": "read_database_webhooks",
-              "name": "ReadDatabaseWebhooks"
-            },
-            {
-              "value": "read_maintenance_schedules",
-              "name": "ReadMaintenanceSchedules"
-            },
-            {
-              "value": "rename_branch",
-              "name": "RenameBranch"
-            },
-            {
-              "value": "request_deploy",
-              "name": "RequestDeploy"
-            },
-            {
-              "value": "restore_backup",
-              "name": "RestoreBackup"
-            },
-            {
-              "value": "review_deploy_request",
-              "name": "ReviewDeployRequest"
-            },
-            {
-              "value": "show_branch",
-              "name": "ShowBranch"
-            },
-            {
-              "value": "show_database_member",
-              "name": "ShowDatabaseMember"
-            },
-            {
-              "value": "update_branch_vschema",
-              "name": "UpdateBranchVschema"
-            },
-            {
-              "value": "write_backups",
-              "name": "WriteBackups"
-            },
-            {
-              "value": "connect_production_read_only_branch",
-              "name": "ConnectProductionReadOnlyBranch"
-            },
-            {
-              "value": "connect_production_read_only_branch_console",
-              "name": "ConnectProductionReadOnlyBranchConsole"
-            },
-            {
-              "value": "create_production_read_only_branch_password",
-              "name": "CreateProductionReadOnlyBranchPassword"
-            },
-            {
-              "value": "destroy_production_read_only_branch_password",
-              "name": "DestroyProductionReadOnlyBranchPassword"
-            },
-            {
-              "value": "add_database_member",
-              "name": "AddDatabaseMember"
-            },
-            {
-              "value": "add_vercel_integration",
-              "name": "AddVercelIntegration"
-            },
-            {
-              "value": "approve_deploy_request",
-              "name": "ApproveDeployRequest"
-            },
-            {
-              "value": "connect_production_branch",
-              "name": "ConnectProductionBranch"
-            },
-            {
-              "value": "connect_production_branch_console",
-              "name": "ConnectProductionBranchConsole"
-            },
-            {
-              "value": "create_production_branch_keyspace",
-              "name": "CreateProductionBranchKeyspace"
-            },
-            {
-              "value": "create_production_branch_password",
-              "name": "CreateProductionBranchPassword"
-            },
-            {
-              "value": "create_read_only_region",
-              "name": "CreateReadOnlyRegion"
-            },
-            {
-              "value": "create_workflow",
-              "name": "CreateWorkflow"
-            },
-            {
-              "value": "delete_production_branch_backups",
-              "name": "DeleteProductionBranchBackups"
-            },
-            {
-              "value": "destroy_database",
-              "name": "DestroyDatabase"
-            },
-            {
-              "value": "destroy_production_branch",
-              "name": "DestroyProductionBranch"
-            },
-            {
-              "value": "destroy_production_branch_keyspace",
-              "name": "DestroyProductionBranchKeyspace"
-            },
-            {
-              "value": "destroy_production_branch_password",
-              "name": "DestroyProductionBranchPassword"
-            },
-            {
-              "value": "destroy_workflow",
-              "name": "DestroyWorkflow"
-            },
-            {
-              "value": "import_database",
-              "name": "ImportDatabase"
-            },
-            {
-              "value": "manage_branch_topology",
-              "name": "ManageBranchTopology"
-            },
-            {
-              "value": "manage_database_branches",
-              "name": "ManageDatabaseBranches"
-            },
-            {
-              "value": "manage_database_throttler",
-              "name": "ManageDatabaseThrottler"
-            },
-            {
-              "value": "manage_database_webhooks",
-              "name": "ManageDatabaseWebhooks"
-            },
-            {
-              "value": "manage_insights_agent",
-              "name": "ManageInsightsAgent"
-            },
-            {
-              "value": "manage_production_branch_password_cidrs",
-              "name": "ManageProductionBranchPasswordCidrs"
-            },
-            {
-              "value": "manage_production_branch_topology",
-              "name": "ManageProductionBranchTopology"
-            },
-            {
-              "value": "manage_production_live_connections",
-              "name": "ManageProductionLiveConnections"
-            },
-            {
-              "value": "remove_database_member",
-              "name": "RemoveDatabaseMember"
-            },
-            {
-              "value": "rename_production_branch",
-              "name": "RenameProductionBranch"
-            },
-            {
-              "value": "restore_production_branch_backup",
-              "name": "RestoreProductionBranchBackup"
-            },
-            {
-              "value": "update_database",
-              "name": "UpdateDatabase"
-            },
-            {
-              "value": "update_database_beta_feature",
-              "name": "UpdateDatabaseBetaFeature"
-            },
-            {
-              "value": "update_database_billing",
-              "name": "UpdateDatabaseBilling"
-            },
-            {
-              "value": "update_database_member",
-              "name": "UpdateDatabaseMember"
-            },
-            {
-              "value": "update_maintenance_schedule",
-              "name": "UpdateMaintenanceSchedule"
-            },
-            {
-              "value": "update_production_branch_vschema",
-              "name": "UpdateProductionBranchVschema"
-            },
-            {
-              "value": "write_backup_policies",
-              "name": "WriteBackupPolicies"
-            },
-            {
-              "value": "list_production_live_connections",
-              "name": "ListProductionLiveConnections"
-            }
-          ]
-        }
-      },
-      "UpdateOrganizationCustomRoleRequestPermissionsItem": {
-        "enum": [
-          "add_billing_source",
-          "add_team_member",
-          "approve_planetscale_admin_access_request",
-          "cancel_organization_invite",
-          "create_baa_request",
-          "create_oauth_application",
-          "create_production_service_token_grant",
-          "create_team",
-          "delete_databases",
-          "delete_oauth_authorizations",
-          "delete_oauth_tokens",
-          "deny_planetscale_admin_access_request",
-          "destroy_organization",
-          "destroy_team",
-          "download_organization_invoice",
-          "export_auth_attempts",
-          "invite_organization_member",
-          "list_baa_requests",
-          "list_billing_sources",
-          "list_billing_summaries",
-          "list_organization_audit_logs",
-          "list_organization_invitations",
-          "list_organization_invoices",
-          "list_planetscale_admin_access_requests",
-          "manage_all_service_tokens",
-          "manage_organization_webhooks",
-          "pay_organization_invoice",
-          "read_oauth_authorizations",
-          "read_oauth_trusted_issuers",
-          "read_oidc_trusts",
-          "remove_organization_member",
-          "remove_team_member",
-          "revoke_planetscale_admin_access",
-          "update_billing_plan",
-          "update_bulk_database_accesses",
-          "update_integration",
-          "update_organization",
-          "update_organization_beta_feature",
-          "update_organization_member",
-          "update_sso",
-          "update_team",
-          "write_oauth_tokens",
-          "write_oauth_applications",
-          "create_databases",
-          "create_schema_recommendation_requests",
-          "create_service_token",
-          "create_service_token_grant",
-          "destroy_service_token",
-          "destroy_service_token_grant",
-          "list_databases",
-          "list_organization_members",
-          "list_service_token_grants",
-          "list_service_tokens",
-          "list_team_members",
-          "list_teams",
-          "list_vercel_projects",
-          "read_metrics_endpoints",
-          "read_oauth_applications",
-          "read_oauth_tokens",
-          "read_organization_webhooks",
-          "read_schema_recommendations",
-          "show_database",
-          "show_organization",
-          "show_organization_member",
-          "show_service_token",
-          "show_service_token_grant",
-          "show_team",
-          "show_team_member",
-          "update_service_token_grant",
-          "close_schema_recommendations",
-          "connect_branch_console",
-          "create_branch",
-          "create_branch_keyspace",
-          "create_branch_password",
-          "delete_backups",
-          "deploy_deploy_request",
-          "destroy_branch",
-          "destroy_branch_keyspace",
-          "destroy_branch_password",
-          "list_database_members",
-          "list_live_connections",
-          "list_query_stats",
-          "list_workflows",
-          "manage_branch_password_cidrs",
-          "manage_live_connections",
-          "read_backups",
-          "read_backup_policies",
-          "read_database_webhooks",
-          "read_maintenance_schedules",
-          "rename_branch",
-          "request_deploy",
-          "restore_backup",
-          "review_deploy_request",
-          "show_branch",
-          "show_database_member",
-          "update_branch_vschema",
-          "write_backups",
-          "connect_production_read_only_branch",
-          "connect_production_read_only_branch_console",
-          "create_production_read_only_branch_password",
-          "destroy_production_read_only_branch_password",
-          "add_database_member",
-          "add_vercel_integration",
-          "approve_deploy_request",
-          "connect_production_branch",
-          "connect_production_branch_console",
-          "create_production_branch_keyspace",
-          "create_production_branch_password",
-          "create_read_only_region",
-          "create_workflow",
-          "delete_production_branch_backups",
-          "destroy_database",
-          "destroy_production_branch",
-          "destroy_production_branch_keyspace",
-          "destroy_production_branch_password",
-          "destroy_workflow",
-          "import_database",
-          "manage_branch_topology",
-          "manage_database_branches",
-          "manage_database_throttler",
-          "manage_database_webhooks",
-          "manage_insights_agent",
-          "manage_production_branch_password_cidrs",
-          "manage_production_branch_topology",
-          "manage_production_live_connections",
-          "remove_database_member",
-          "rename_production_branch",
-          "restore_production_branch_backup",
-          "update_database",
-          "update_database_beta_feature",
-          "update_database_billing",
-          "update_database_member",
-          "update_maintenance_schedule",
-          "update_production_branch_vschema",
-          "write_backup_policies",
-          "list_production_live_connections"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UpdateOrganizationCustomRoleRequestPermissionsItem",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "add_billing_source",
-              "name": "AddBillingSource"
-            },
-            {
-              "value": "add_team_member",
-              "name": "AddTeamMember"
-            },
-            {
-              "value": "approve_planetscale_admin_access_request",
-              "name": "ApprovePlanetscaleAdminAccessRequest"
-            },
-            {
-              "value": "cancel_organization_invite",
-              "name": "CancelOrganizationInvite"
-            },
-            {
-              "value": "create_baa_request",
-              "name": "CreateBaaRequest"
-            },
-            {
-              "value": "create_oauth_application",
-              "name": "CreateOAuthApplication"
-            },
-            {
-              "value": "create_production_service_token_grant",
-              "name": "CreateProductionServiceTokenGrant"
-            },
-            {
-              "value": "create_team",
-              "name": "CreateTeam"
-            },
-            {
-              "value": "delete_databases",
-              "name": "DeleteDatabases"
-            },
-            {
-              "value": "delete_oauth_authorizations",
-              "name": "DeleteOAuthAuthorizations"
-            },
-            {
-              "value": "delete_oauth_tokens",
-              "name": "DeleteOAuthTokens"
-            },
-            {
-              "value": "deny_planetscale_admin_access_request",
-              "name": "DenyPlanetscaleAdminAccessRequest"
-            },
-            {
-              "value": "destroy_organization",
-              "name": "DestroyOrganization"
-            },
-            {
-              "value": "destroy_team",
-              "name": "DestroyTeam"
-            },
-            {
-              "value": "download_organization_invoice",
-              "name": "DownloadOrganizationInvoice"
-            },
-            {
-              "value": "export_auth_attempts",
-              "name": "ExportAuthAttempts"
-            },
-            {
-              "value": "invite_organization_member",
-              "name": "InviteOrganizationMember"
-            },
-            {
-              "value": "list_baa_requests",
-              "name": "ListBaaRequests"
-            },
-            {
-              "value": "list_billing_sources",
-              "name": "ListBillingSources"
-            },
-            {
-              "value": "list_billing_summaries",
-              "name": "ListBillingSummaries"
-            },
-            {
-              "value": "list_organization_audit_logs",
-              "name": "ListOrganizationAuditLogs"
-            },
-            {
-              "value": "list_organization_invitations",
-              "name": "ListOrganizationInvitations"
-            },
-            {
-              "value": "list_organization_invoices",
-              "name": "ListOrganizationInvoices"
-            },
-            {
-              "value": "list_planetscale_admin_access_requests",
-              "name": "ListPlanetscaleAdminAccessRequests"
-            },
-            {
-              "value": "manage_all_service_tokens",
-              "name": "ManageAllServiceTokens"
-            },
-            {
-              "value": "manage_organization_webhooks",
-              "name": "ManageOrganizationWebhooks"
-            },
-            {
-              "value": "pay_organization_invoice",
-              "name": "PayOrganizationInvoice"
-            },
-            {
-              "value": "read_oauth_authorizations",
-              "name": "ReadOAuthAuthorizations"
-            },
-            {
-              "value": "read_oauth_trusted_issuers",
-              "name": "ReadOAuthTrustedIssuers"
-            },
-            {
-              "value": "read_oidc_trusts",
-              "name": "ReadOidcTrusts"
-            },
-            {
-              "value": "remove_organization_member",
-              "name": "RemoveOrganizationMember"
-            },
-            {
-              "value": "remove_team_member",
-              "name": "RemoveTeamMember"
-            },
-            {
-              "value": "revoke_planetscale_admin_access",
-              "name": "RevokePlanetscaleAdminAccess"
-            },
-            {
-              "value": "update_billing_plan",
-              "name": "UpdateBillingPlan"
-            },
-            {
-              "value": "update_bulk_database_accesses",
-              "name": "UpdateBulkDatabaseAccesses"
-            },
-            {
-              "value": "update_integration",
-              "name": "UpdateIntegration"
-            },
-            {
-              "value": "update_organization",
-              "name": "UpdateOrganization"
-            },
-            {
-              "value": "update_organization_beta_feature",
-              "name": "UpdateOrganizationBetaFeature"
-            },
-            {
-              "value": "update_organization_member",
-              "name": "UpdateOrganizationMember"
-            },
-            {
-              "value": "update_sso",
-              "name": "UpdateSso"
-            },
-            {
-              "value": "update_team",
-              "name": "UpdateTeam"
-            },
-            {
-              "value": "write_oauth_tokens",
-              "name": "WriteOAuthTokens"
-            },
-            {
-              "value": "write_oauth_applications",
-              "name": "WriteOAuthApplications"
-            },
-            {
-              "value": "create_databases",
-              "name": "CreateDatabases"
-            },
-            {
-              "value": "create_schema_recommendation_requests",
-              "name": "CreateSchemaRecommendationRequests"
-            },
-            {
-              "value": "create_service_token",
-              "name": "CreateServiceToken"
-            },
-            {
-              "value": "create_service_token_grant",
-              "name": "CreateServiceTokenGrant"
-            },
-            {
-              "value": "destroy_service_token",
-              "name": "DestroyServiceToken"
-            },
-            {
-              "value": "destroy_service_token_grant",
-              "name": "DestroyServiceTokenGrant"
-            },
-            {
-              "value": "list_databases",
-              "name": "ListDatabases"
-            },
-            {
-              "value": "list_organization_members",
-              "name": "ListOrganizationMembers"
-            },
-            {
-              "value": "list_service_token_grants",
-              "name": "ListServiceTokenGrants"
-            },
-            {
-              "value": "list_service_tokens",
-              "name": "ListServiceTokens"
-            },
-            {
-              "value": "list_team_members",
-              "name": "ListTeamMembers"
-            },
-            {
-              "value": "list_teams",
-              "name": "ListTeams"
-            },
-            {
-              "value": "list_vercel_projects",
-              "name": "ListVercelProjects"
-            },
-            {
-              "value": "read_metrics_endpoints",
-              "name": "ReadMetricsEndpoints"
-            },
-            {
-              "value": "read_oauth_applications",
-              "name": "ReadOAuthApplications"
-            },
-            {
-              "value": "read_oauth_tokens",
-              "name": "ReadOAuthTokens"
-            },
-            {
-              "value": "read_organization_webhooks",
-              "name": "ReadOrganizationWebhooks"
-            },
-            {
-              "value": "read_schema_recommendations",
-              "name": "ReadSchemaRecommendations"
-            },
-            {
-              "value": "show_database",
-              "name": "ShowDatabase"
-            },
-            {
-              "value": "show_organization",
-              "name": "ShowOrganization"
-            },
-            {
-              "value": "show_organization_member",
-              "name": "ShowOrganizationMember"
-            },
-            {
-              "value": "show_service_token",
-              "name": "ShowServiceToken"
-            },
-            {
-              "value": "show_service_token_grant",
-              "name": "ShowServiceTokenGrant"
-            },
-            {
-              "value": "show_team",
-              "name": "ShowTeam"
-            },
-            {
-              "value": "show_team_member",
-              "name": "ShowTeamMember"
-            },
-            {
-              "value": "update_service_token_grant",
-              "name": "UpdateServiceTokenGrant"
-            },
-            {
-              "value": "close_schema_recommendations",
-              "name": "CloseSchemaRecommendations"
-            },
-            {
-              "value": "connect_branch_console",
-              "name": "ConnectBranchConsole"
-            },
-            {
-              "value": "create_branch",
-              "name": "CreateBranch"
-            },
-            {
-              "value": "create_branch_keyspace",
-              "name": "CreateBranchKeyspace"
-            },
-            {
-              "value": "create_branch_password",
-              "name": "CreateBranchPassword"
-            },
-            {
-              "value": "delete_backups",
-              "name": "DeleteBackups"
-            },
-            {
-              "value": "deploy_deploy_request",
-              "name": "DeployDeployRequest"
-            },
-            {
-              "value": "destroy_branch",
-              "name": "DestroyBranch"
-            },
-            {
-              "value": "destroy_branch_keyspace",
-              "name": "DestroyBranchKeyspace"
-            },
-            {
-              "value": "destroy_branch_password",
-              "name": "DestroyBranchPassword"
-            },
-            {
-              "value": "list_database_members",
-              "name": "ListDatabaseMembers"
-            },
-            {
-              "value": "list_live_connections",
-              "name": "ListLiveConnections"
-            },
-            {
-              "value": "list_query_stats",
-              "name": "ListQueryStats"
-            },
-            {
-              "value": "list_workflows",
-              "name": "ListWorkflows"
-            },
-            {
-              "value": "manage_branch_password_cidrs",
-              "name": "ManageBranchPasswordCidrs"
-            },
-            {
-              "value": "manage_live_connections",
-              "name": "ManageLiveConnections"
-            },
-            {
-              "value": "read_backups",
-              "name": "ReadBackups"
-            },
-            {
-              "value": "read_backup_policies",
-              "name": "ReadBackupPolicies"
-            },
-            {
-              "value": "read_database_webhooks",
-              "name": "ReadDatabaseWebhooks"
-            },
-            {
-              "value": "read_maintenance_schedules",
-              "name": "ReadMaintenanceSchedules"
-            },
-            {
-              "value": "rename_branch",
-              "name": "RenameBranch"
-            },
-            {
-              "value": "request_deploy",
-              "name": "RequestDeploy"
-            },
-            {
-              "value": "restore_backup",
-              "name": "RestoreBackup"
-            },
-            {
-              "value": "review_deploy_request",
-              "name": "ReviewDeployRequest"
-            },
-            {
-              "value": "show_branch",
-              "name": "ShowBranch"
-            },
-            {
-              "value": "show_database_member",
-              "name": "ShowDatabaseMember"
-            },
-            {
-              "value": "update_branch_vschema",
-              "name": "UpdateBranchVschema"
-            },
-            {
-              "value": "write_backups",
-              "name": "WriteBackups"
-            },
-            {
-              "value": "connect_production_read_only_branch",
-              "name": "ConnectProductionReadOnlyBranch"
-            },
-            {
-              "value": "connect_production_read_only_branch_console",
-              "name": "ConnectProductionReadOnlyBranchConsole"
-            },
-            {
-              "value": "create_production_read_only_branch_password",
-              "name": "CreateProductionReadOnlyBranchPassword"
-            },
-            {
-              "value": "destroy_production_read_only_branch_password",
-              "name": "DestroyProductionReadOnlyBranchPassword"
-            },
-            {
-              "value": "add_database_member",
-              "name": "AddDatabaseMember"
-            },
-            {
-              "value": "add_vercel_integration",
-              "name": "AddVercelIntegration"
-            },
-            {
-              "value": "approve_deploy_request",
-              "name": "ApproveDeployRequest"
-            },
-            {
-              "value": "connect_production_branch",
-              "name": "ConnectProductionBranch"
-            },
-            {
-              "value": "connect_production_branch_console",
-              "name": "ConnectProductionBranchConsole"
-            },
-            {
-              "value": "create_production_branch_keyspace",
-              "name": "CreateProductionBranchKeyspace"
-            },
-            {
-              "value": "create_production_branch_password",
-              "name": "CreateProductionBranchPassword"
-            },
-            {
-              "value": "create_read_only_region",
-              "name": "CreateReadOnlyRegion"
-            },
-            {
-              "value": "create_workflow",
-              "name": "CreateWorkflow"
-            },
-            {
-              "value": "delete_production_branch_backups",
-              "name": "DeleteProductionBranchBackups"
-            },
-            {
-              "value": "destroy_database",
-              "name": "DestroyDatabase"
-            },
-            {
-              "value": "destroy_production_branch",
-              "name": "DestroyProductionBranch"
-            },
-            {
-              "value": "destroy_production_branch_keyspace",
-              "name": "DestroyProductionBranchKeyspace"
-            },
-            {
-              "value": "destroy_production_branch_password",
-              "name": "DestroyProductionBranchPassword"
-            },
-            {
-              "value": "destroy_workflow",
-              "name": "DestroyWorkflow"
-            },
-            {
-              "value": "import_database",
-              "name": "ImportDatabase"
-            },
-            {
-              "value": "manage_branch_topology",
-              "name": "ManageBranchTopology"
-            },
-            {
-              "value": "manage_database_branches",
-              "name": "ManageDatabaseBranches"
-            },
-            {
-              "value": "manage_database_throttler",
-              "name": "ManageDatabaseThrottler"
-            },
-            {
-              "value": "manage_database_webhooks",
-              "name": "ManageDatabaseWebhooks"
-            },
-            {
-              "value": "manage_insights_agent",
-              "name": "ManageInsightsAgent"
-            },
-            {
-              "value": "manage_production_branch_password_cidrs",
-              "name": "ManageProductionBranchPasswordCidrs"
-            },
-            {
-              "value": "manage_production_branch_topology",
-              "name": "ManageProductionBranchTopology"
-            },
-            {
-              "value": "manage_production_live_connections",
-              "name": "ManageProductionLiveConnections"
-            },
-            {
-              "value": "remove_database_member",
-              "name": "RemoveDatabaseMember"
-            },
-            {
-              "value": "rename_production_branch",
-              "name": "RenameProductionBranch"
-            },
-            {
-              "value": "restore_production_branch_backup",
-              "name": "RestoreProductionBranchBackup"
-            },
-            {
-              "value": "update_database",
-              "name": "UpdateDatabase"
-            },
-            {
-              "value": "update_database_beta_feature",
-              "name": "UpdateDatabaseBetaFeature"
-            },
-            {
-              "value": "update_database_billing",
-              "name": "UpdateDatabaseBilling"
-            },
-            {
-              "value": "update_database_member",
-              "name": "UpdateDatabaseMember"
-            },
-            {
-              "value": "update_maintenance_schedule",
-              "name": "UpdateMaintenanceSchedule"
-            },
-            {
-              "value": "update_production_branch_vschema",
-              "name": "UpdateProductionBranchVschema"
-            },
-            {
-              "value": "write_backup_policies",
-              "name": "WriteBackupPolicies"
-            },
-            {
-              "value": "list_production_live_connections",
-              "name": "ListProductionLiveConnections"
             }
           ]
         }
@@ -70163,7 +69609,6 @@
           "depot_ci",
           "cursor",
           "buildkite",
-          "laravel_cloud",
           "aws"
         ],
         "type": "string",
@@ -70189,12 +69634,25 @@
               "name": "Buildkite"
             },
             {
-              "value": "laravel_cloud",
-              "name": "LaravelCloud"
-            },
-            {
               "value": "aws",
               "name": "Aws"
+            }
+          ]
+        }
+      },
+      "RequireSslMode": {
+        "enum": [
+          "require"
+        ],
+        "type": "string",
+        "description": "The SSL mode. Only \u0060require\u0060 is accepted. Defaults to \u0060require\u0060.",
+        "x-ms-enum": {
+          "name": "RequireSslMode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "require",
+              "name": "Require"
             }
           ]
         }
@@ -72006,6 +71464,7 @@
           "max_egress_bytes",
           "max_ingress_bytes",
           "max_shard_queries",
+          "missing_statistics_count",
           "planetscale_dedicated_pgbouncer_cpu_usage",
           "planetscale_dedicated_pgbouncer_current_connections",
           "planetscale_dedicated_pgbouncer_memory_usage",
@@ -72096,6 +71555,9 @@
           "total_duration_millis",
           "traffic_control_throttled",
           "traffic_control_warnings",
+          "underestimated_1000x_count",
+          "underestimated_100x_count",
+          "underestimated_10x_count",
           "violations",
           "vtgate_cpu_avg_by_az",
           "vtgate_cpu_by_az",
@@ -72197,6 +71659,10 @@
             {
               "value": "max_shard_queries",
               "name": "MaxShardQueries"
+            },
+            {
+              "value": "missing_statistics_count",
+              "name": "MissingStatisticsCount"
             },
             {
               "value": "planetscale_dedicated_pgbouncer_cpu_usage",
@@ -72559,6 +72025,18 @@
               "name": "TrafficControlWarnings"
             },
             {
+              "value": "underestimated_1000x_count",
+              "name": "Underestimated1000XCount"
+            },
+            {
+              "value": "underestimated_100x_count",
+              "name": "Underestimated100XCount"
+            },
+            {
+              "value": "underestimated_10x_count",
+              "name": "Underestimated10XCount"
+            },
+            {
               "value": "violations",
               "name": "Violations"
             },
@@ -72796,6 +72274,7 @@
           "max_egress_bytes",
           "max_ingress_bytes",
           "max_shard_queries",
+          "missing_statistics_count",
           "plan_change_score",
           "queries",
           "query_errors",
@@ -72809,7 +72288,10 @@
           "rows_written",
           "total_duration_millis",
           "traffic_control_throttled",
-          "traffic_control_warnings"
+          "traffic_control_warnings",
+          "underestimated_1000x_count",
+          "underestimated_100x_count",
+          "underestimated_10x_count"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -72909,6 +72391,10 @@
               "name": "MaxShardQueries"
             },
             {
+              "value": "missing_statistics_count",
+              "name": "MissingStatisticsCount"
+            },
+            {
               "value": "plan_change_score",
               "name": "PlanChangeScore"
             },
@@ -72963,6 +72449,18 @@
             {
               "value": "traffic_control_warnings",
               "name": "TrafficControlWarnings"
+            },
+            {
+              "value": "underestimated_1000x_count",
+              "name": "Underestimated1000XCount"
+            },
+            {
+              "value": "underestimated_100x_count",
+              "name": "Underestimated100XCount"
+            },
+            {
+              "value": "underestimated_10x_count",
+              "name": "Underestimated10XCount"
             }
           ]
         }
@@ -73544,6 +73042,7 @@
           "max_egress_bytes",
           "max_ingress_bytes",
           "max_shard_queries",
+          "missing_statistics_count",
           "queries",
           "query_errors",
           "rows_affected_per_query",
@@ -73555,7 +73054,10 @@
           "rows_written",
           "total_duration_millis",
           "traffic_control_throttled",
-          "traffic_control_warnings"
+          "traffic_control_warnings",
+          "underestimated_1000x_count",
+          "underestimated_100x_count",
+          "underestimated_10x_count"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -73651,6 +73153,10 @@
               "name": "MaxShardQueries"
             },
             {
+              "value": "missing_statistics_count",
+              "name": "MissingStatisticsCount"
+            },
+            {
               "value": "queries",
               "name": "Queries"
             },
@@ -73697,6 +73203,18 @@
             {
               "value": "traffic_control_warnings",
               "name": "TrafficControlWarnings"
+            },
+            {
+              "value": "underestimated_1000x_count",
+              "name": "Underestimated1000XCount"
+            },
+            {
+              "value": "underestimated_100x_count",
+              "name": "Underestimated100XCount"
+            },
+            {
+              "value": "underestimated_10x_count",
+              "name": "Underestimated10XCount"
             }
           ]
         }
@@ -74462,10 +73980,6 @@
       "description": "Resources for managing OAuth tokens."
     },
     {
-      "name": "OAuth trusted issuers",
-      "description": "Resources for managing the issuers an organization trusts to sign identity assertions,\nwhich Claude exchanges for access tokens for the organization\u0027s members."
-    },
-    {
       "name": "OIDC trust providers",
       "description": "Resources for listing the OIDC providers supported for OIDC trusts and their token claims."
     },
@@ -74479,7 +73993,7 @@
     },
     {
       "name": "Organization custom roles",
-      "description": "Resources for managing custom roles in an organization. Organization members who can list\nmembers can list custom roles. Only organization administrators can create, update, and delete\nthem. Service tokens and OAuth applications cannot create, update, or delete custom roles.\nEvery custom role must include the show_organization permission. Custom roles cannot grant\ncustom-role management. A custom role cannot be deleted while an organization member or an\nactive invitation uses it."
+      "description": "Resources for listing custom roles in an organization. Organization members who can list\nmembers can list custom roles."
     },
     {
       "name": "Organization invitations",
