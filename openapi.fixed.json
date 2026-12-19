@@ -19303,6 +19303,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "component",
+            "in": "query",
+            "description": "Filter by component",
+            "schema": {
+              "$ref": "#/components/schemas/GetInstantBranchMetricsComponentParameter"
+            }
           }
         ],
         "responses": {
@@ -72156,7 +72164,9 @@
       "GetInstantBranchMetricsMetricsParameterItem": {
         "enum": [
           "planetscale_backup_fetch_percent",
+          "planetscale_backup_push_percent",
           "planetscale_backup_restore_active",
+          "planetscale_backup_wal_replay_percent",
           "planetscale_dedicated_pgbouncer_cpu_usage",
           "planetscale_dedicated_pgbouncer_current_client_connections",
           "planetscale_dedicated_pgbouncer_current_connections",
@@ -72183,8 +72193,16 @@
               "name": "PlanetscaleBackupFetchPercent"
             },
             {
+              "value": "planetscale_backup_push_percent",
+              "name": "PlanetscaleBackupPushPercent"
+            },
+            {
               "value": "planetscale_backup_restore_active",
               "name": "PlanetscaleBackupRestoreActive"
+            },
+            {
+              "value": "planetscale_backup_wal_replay_percent",
+              "name": "PlanetscaleBackupWalReplayPercent"
             },
             {
               "value": "planetscale_dedicated_pgbouncer_cpu_usage",
@@ -72245,6 +72263,27 @@
             {
               "value": "planetscale_volume_usage_percentage",
               "name": "PlanetscaleVolumeUsagePercentage"
+            }
+          ]
+        }
+      },
+      "GetInstantBranchMetricsComponentParameter": {
+        "enum": [
+          "hzinstance",
+          "hzbackupjob"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetInstantBranchMetricsComponentParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "hzinstance",
+              "name": "Hzinstance"
+            },
+            {
+              "value": "hzbackupjob",
+              "name": "Hzbackupjob"
             }
           ]
         }

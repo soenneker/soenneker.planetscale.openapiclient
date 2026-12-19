@@ -12,9 +12,17 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         #pragma warning disable CS1591
         PlanetscaleBackupFetchPercent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "planetscale_backup_push_percent")]
+        #pragma warning disable CS1591
+        PlanetscaleBackupPushPercent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_backup_restore_active")]
         #pragma warning disable CS1591
         PlanetscaleBackupRestoreActive,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "planetscale_backup_wal_replay_percent")]
+        #pragma warning disable CS1591
+        PlanetscaleBackupWalReplayPercent,
         #pragma warning restore CS1591
         [EnumMember(Value = "planetscale_dedicated_pgbouncer_cpu_usage")]
         #pragma warning disable CS1591

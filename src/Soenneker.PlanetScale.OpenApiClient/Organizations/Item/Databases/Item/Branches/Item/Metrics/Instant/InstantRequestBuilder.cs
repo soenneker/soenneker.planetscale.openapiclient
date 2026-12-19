@@ -22,7 +22,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public InstantRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/metrics/instant{?container*,metrics,pod*,role*,shard*,shard_config_profile*}", pathParameters)
+        public InstantRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/metrics/instant{?component*,container*,metrics,pod*,role*,shard*,shard_config_profile*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public InstantRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/metrics/instant{?container*,metrics,pod*,role*,shard*,shard_config_profile*}", rawUrl)
+        public InstantRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organization}/databases/{database}/branches/{branch}/metrics/instant{?component*,container*,metrics,pod*,role*,shard*,shard_config_profile*}", rawUrl)
         {
         }
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.HorizonInstantMetrics"/></returns>
@@ -78,6 +78,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.Databases.Item.
         public partial class InstantRequestBuilderGetQueryParameters 
         #pragma warning restore CS1591
         {
+            /// <summary>Filter by component</summary>
+            [QueryParameter("component")]
+            public global::Soenneker.PlanetScale.OpenApiClient.Models.GetInstantBranchMetricsComponentParameter? Component { get; set; }
             /// <summary>Filter by container</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
