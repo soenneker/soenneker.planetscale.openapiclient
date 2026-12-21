@@ -7269,6 +7269,83 @@
             ]
           }
         ]
+      },
+      "delete": {
+        "tags": [
+          "Branch changes"
+        ],
+        "summary": "Cancel a change request",
+        "description": "Canceling an unfinished authentication method change also requires the same access as \u0060update_branch_auth\u0060.\n",
+        "operationId": "CancelBranchChangeRequest",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "path",
+            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "The branch requires the pending change"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "204": {
+            "description": "Cancels a change request"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ]
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/changes/{id}": {
@@ -23809,83 +23886,6 @@
           },
           "204": {
             "description": "No changes to apply"
-          }
-        },
-        "security": [
-          {
-            "oauth2": [
-              "database:write_database"
-            ]
-          },
-          {
-            "oauth2": [
-              "organization:write_databases"
-            ]
-          },
-          {
-            "service_token": [
-              "write_database"
-            ]
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "Branch changes"
-        ],
-        "summary": "Cancel a change request",
-        "description": "Canceling an unfinished authentication method change also requires the same access as \u0060update_branch_auth\u0060.\n",
-        "operationId": "CancelBranchChangeRequest",
-        "parameters": [
-          {
-            "name": "organization",
-            "in": "path",
-            "description": "Organization name slug from \u0060list_organizations\u0060. Example: \u0060acme\u0060.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "database",
-            "in": "path",
-            "description": "Database name slug from \u0060list_databases\u0060. Example: \u0060app-db\u0060.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "branch",
-            "in": "path",
-            "description": "Branch name from \u0060list_branches\u0060. Example: \u0060main\u0060.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          },
-          "204": {
-            "description": "Cancels a change request"
           }
         },
         "security": [
