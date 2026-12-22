@@ -65,7 +65,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.SecurityGroups
             return await RequestAdapter.SendAsync<global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSecurityGroup>(requestInfo, global::Soenneker.PlanetScale.OpenApiClient.Models.PaginatedSecurityGroup.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Register an AWS security group for an organization in a region
+        /// Register an AWS security group for an organization in a region.Repeating the request with the same region, group ID, and owner ID returns the existing security group.If the repeated request includes `description`, it replaces the stored one. Pass `null` to clear it.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.PlanetScale.OpenApiClient.Models.SecurityGroup"/></returns>
         /// <param name="body">The request body</param>
@@ -104,7 +104,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Organizations.Item.SecurityGroups
             return requestInfo;
         }
         /// <summary>
-        /// Register an AWS security group for an organization in a region
+        /// Register an AWS security group for an organization in a region.Repeating the request with the same region, group ID, and owner ID returns the existing security group.If the repeated request includes `description`, it replaces the stored one. Pass `null` to clear it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

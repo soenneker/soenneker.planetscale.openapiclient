@@ -75,6 +75,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("multiple_admins_required_for_deletion") is { } nullNodeMultipleAdminsRequiredForDeletion && nullNodeMultipleAdminsRequiredForDeletion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MultipleAdminsRequiredForDeletion = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("open_deploy_requests_count") is null) { _explicitNullValueOpenDeployRequestsCount = default!; _explicitNullProperties?.Remove("open_deploy_requests_count"); }
+            else if (parseNode.GetChildNode("open_deploy_requests_count") is { } nullNodeOpenDeployRequestsCount && nullNodeOpenDeployRequestsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OpenDeployRequestsCount = null;
             if (parseNode.GetChildNode("open_schema_recommendations_count") is null) { _explicitNullValueOpenSchemaRecommendationsCount = default!; _explicitNullProperties?.Remove("open_schema_recommendations_count"); }
             else if (parseNode.GetChildNode("open_schema_recommendations_count") is { } nullNodeOpenSchemaRecommendationsCount && nullNodeOpenSchemaRecommendationsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OpenSchemaRecommendationsCount = null;
             if (parseNode.GetChildNode("plan") is null) { _explicitNullValuePlan = default!; _explicitNullProperties?.Remove("plan"); }
@@ -270,6 +272,9 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>The number of open deploy requests. Always 0 for PostgreSQL and Neki databases.</summary>
+        public int? OpenDeployRequestsCount { get => _explicitNullValueOpenDeployRequestsCount; set { _explicitNullValueOpenDeployRequestsCount = value; AdditionalData?.Remove("open_deploy_requests_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("open_deploy_requests_count"); else _explicitNullProperties?.Remove("open_deploy_requests_count"); } }
+        private int? _explicitNullValueOpenDeployRequestsCount = default!;
         /// <summary>The total number of schema recommendations</summary>
         public int? OpenSchemaRecommendationsCount { get => _explicitNullValueOpenSchemaRecommendationsCount; set { _explicitNullValueOpenSchemaRecommendationsCount = value; AdditionalData?.Remove("open_schema_recommendations_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("open_schema_recommendations_count"); else _explicitNullProperties?.Remove("open_schema_recommendations_count"); } }
         private int? _explicitNullValueOpenSchemaRecommendationsCount = default!;
@@ -379,7 +384,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(46)
+            return new Dictionary<string, Action<IParseNode>>(47)
             {
                 { "allow_data_branching", n => { AllowDataBranching = n.GetBoolValue(); } },
                 { "at_backup_restore_branches_limit", n => { AtBackupRestoreBranchesLimit = n.GetBoolValue(); } },
@@ -410,6 +415,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "migration_table_name", n => { MigrationTableName = n.GetStringValue(); } },
                 { "multiple_admins_required_for_deletion", n => { MultipleAdminsRequiredForDeletion = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "open_deploy_requests_count", n => { OpenDeployRequestsCount = n.GetIntValue(); } },
                 { "open_schema_recommendations_count", n => { OpenSchemaRecommendationsCount = n.GetIntValue(); } },
                 { "plan", n => { Plan = n.GetStringValue(); } },
                 { "prefer_instant", n => { PreferInstant = n.GetBoolValue(); } },
@@ -465,6 +471,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteStringValue("migration_table_name", MigrationTableName);
             writer.WriteBoolValue("multiple_admins_required_for_deletion", MultipleAdminsRequiredForDeletion);
             writer.WriteStringValue("name", Name);
+            writer.WriteIntValue("open_deploy_requests_count", OpenDeployRequestsCount);
             writer.WriteIntValue("open_schema_recommendations_count", OpenSchemaRecommendationsCount);
             writer.WriteStringValue("plan", Plan);
             writer.WriteBoolValue("prefer_instant", PreferInstant);

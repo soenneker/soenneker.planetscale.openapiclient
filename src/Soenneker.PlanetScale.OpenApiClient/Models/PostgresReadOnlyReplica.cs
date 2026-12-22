@@ -35,6 +35,8 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             else if (parseNode.GetChildNode("minimum_storage_bytes") is { } nullNodeMinimumStorageBytes && nullNodeMinimumStorageBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinimumStorageBytes = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("network_peering") is null) { _explicitNullValueNetworkPeering = default!; _explicitNullProperties?.Remove("network_peering"); }
+            else if (parseNode.GetChildNode("network_peering") is { } nullNodeNetworkPeering && nullNodeNetworkPeering.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NetworkPeering = null;
             if (parseNode.GetChildNode("parameters") is null) { _explicitNullValueParameters = default!; _explicitNullProperties?.Remove("parameters"); }
             else if (parseNode.GetChildNode("parameters") is { } nullNodeParameters && nullNodeParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parameters = null;
             if (parseNode.GetChildNode("private_access_host_url") is null) { _explicitNullValuePrivateAccessHostUrl = default!; _explicitNullProperties?.Remove("private_access_host_url"); }
@@ -142,6 +144,16 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>Direct read access over network peering, or null when the branch is not ready or peering is not reported</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering? NetworkPeering { get => _explicitNullValueNetworkPeering; set { _explicitNullValueNetworkPeering = value; AdditionalData?.Remove("network_peering"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network_peering"); else _explicitNullProperties?.Remove("network_peering"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering? _explicitNullValueNetworkPeering = default!;
+#nullable restore
+#else
+        public global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering NetworkPeering { get => _explicitNullValueNetworkPeering; set { _explicitNullValueNetworkPeering = value; AdditionalData?.Remove("network_peering"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network_peering"); else _explicitNullProperties?.Remove("network_peering"); } }
+        private global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering _explicitNullValueNetworkPeering = default!;
 #endif
         /// <summary>The configured parameters</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -264,7 +276,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "access_host_url", n => { AccessHostUrl = n.GetStringValue(); } },
                 { "actor", n => { Actor = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaActor>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaActor.CreateFromDiscriminatorValue); } },
@@ -275,6 +287,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
                 { "maximum_storage_bytes", n => { MaximumStorageBytes = n.GetIntValue(); } },
                 { "minimum_storage_bytes", n => { MinimumStorageBytes = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "network_peering", n => { NetworkPeering = n.GetObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering.CreateFromDiscriminatorValue); } },
                 { "parameters", n => { Parameters = n.GetCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaParametersItem>(global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaParametersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "private_access_host_url", n => { PrivateAccessHostUrl = n.GetStringValue(); } },
                 { "private_connection_service_name", n => { PrivateConnectionServiceName = n.GetStringValue(); } },
@@ -307,6 +320,7 @@ namespace Soenneker.PlanetScale.OpenApiClient.Models
             writer.WriteIntValue("maximum_storage_bytes", MaximumStorageBytes);
             writer.WriteIntValue("minimum_storage_bytes", MinimumStorageBytes);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaNetworkPeering>("network_peering", NetworkPeering);
             writer.WriteCollectionOfObjectValues<global::Soenneker.PlanetScale.OpenApiClient.Models.PostgresReadOnlyReplicaParametersItem>("parameters", Parameters);
             writer.WriteStringValue("private_access_host_url", PrivateAccessHostUrl);
             writer.WriteStringValue("private_connection_service_name", PrivateConnectionServiceName);

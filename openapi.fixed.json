@@ -36224,7 +36224,7 @@
           "Organization security groups"
         ],
         "summary": "Register a security group",
-        "description": "Register an AWS security group for an organization in a region\n",
+        "description": "Register an AWS security group for an organization in a region.\n\nRepeating the request with the same region, group ID, and owner ID returns the existing security group.\nIf the repeated request includes \u0060description\u0060, it replaces the stored one. Pass \u0060null\u0060 to clear it.\n\n",
         "operationId": "CreateOrganizationSecurityGroup",
         "parameters": [
           {
@@ -36258,7 +36258,7 @@
             "description": "Forbidden"
           },
           "422": {
-            "description": "Unprocessable Entity"
+            "description": "Invalid parameters, or the group is already registered for this region with a different owner"
           },
           "429": {
             "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
@@ -36267,7 +36267,7 @@
             "description": "Internal Server Error"
           },
           "201": {
-            "description": "Returns the registered security group",
+            "description": "Returns the newly registered security group",
             "content": {
               "application/json": {
                 "schema": {
@@ -36277,15 +36277,14 @@
             }
           },
           "200": {
-            "description": "Returns the registered security group",
+            "description": "Returns the existing security group when it is already registered",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SecurityGroup"
                 }
               }
-            },
-            "x-client-success-response-status": "201"
+            }
           }
         },
         "security": [
@@ -40128,6 +40127,7 @@
           "branches_url",
           "branches_count",
           "open_schema_recommendations_count",
+          "open_deploy_requests_count",
           "development_branches_count",
           "development_branches_limit",
           "production_branches_count",
@@ -40185,6 +40185,10 @@
           "open_schema_recommendations_count": {
             "type": "integer",
             "description": "The total number of schema recommendations"
+          },
+          "open_deploy_requests_count": {
+            "type": "integer",
+            "description": "The number of open deploy requests. Always 0 for PostgreSQL and Neki databases."
           },
           "development_branches_count": {
             "type": "integer",
@@ -48650,6 +48654,7 @@
           "access_host_url",
           "private_access_host_url",
           "private_connection_service_name",
+          "network_peering",
           "minimum_storage_bytes",
           "maximum_storage_bytes",
           "storage_autoscaling",
@@ -48704,6 +48709,9 @@
               "string"
             ],
             "description": "The service name to set up private connectivity for the dedicated read replica"
+          },
+          "network_peering": {
+            "$ref": "#/components/schemas/PostgresReadOnlyReplicaNetworkPeering"
           },
           "minimum_storage_bytes": {
             "type": [
@@ -56392,6 +56400,30 @@
           }
         },
         "description": "The actor who created the parameter"
+      },
+      "PostgresReadOnlyReplicaNetworkPeering": {
+        "required": [
+          "ready",
+          "hostname"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "ready": {
+            "type": "boolean",
+            "description": "Whether the dedicated replica is configured for direct reads, not a live DNS or health check"
+          },
+          "hostname": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The dedicated read replica\u0027s direct PostgreSQL hostname on port 5433"
+          }
+        },
+        "description": "Direct read access over network peering, or null when the branch is not ready or peering is not reported"
       },
       "PostgresReadOnlyReplicaActor": {
         "required": [
